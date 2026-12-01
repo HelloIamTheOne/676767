@@ -2589,6 +2589,13 @@ body.admin-mode #userProfileMenu
     transform-origin: left center;
 }
 
+/* MANTENER VISIBLE LA OPCIÓN SELECCIONADA */
+
+#userProfileMenu.open .profile-menu-options button.selected {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 #userProfileMenu.open .profile-menu-options button:nth-child(1) {
     animation-delay: .05s;
 }
@@ -2895,9 +2902,9 @@ body.admin-mode #userProfileMenu
         inset 0 0 14px rgba(135,206,250,.07),
         0 0 14px rgba(135,206,250,.13);
 
-    animation:
-    accountOptionEnter .35s ease forwards,
-    selectedOptionGlowAdmin 2.5s ease-in-out infinite alternate;
+    animation: selectedOptionGlowAdmin 2.5s ease-in-out infinite alternate;
+opacity: 1;
+transform: translateY(0);
 }
 
 @keyframes selectedOptionGlowAdmin {
