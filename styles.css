@@ -2696,6 +2696,13 @@ body.admin-mode #userProfileMenu
     filter: brightness(1.08);
 }
 
+/* PULSACIÓN DE OPCIÓN SELECCIONADA */
+
+#userProfileMenu .profile-menu-options button.selected:active {
+    transform: scale(.97) translateX(2px);
+    filter: brightness(1.15);
+}
+
 /* BRILLO DINÁMICO DE LOS ICONOS */
 
 #userProfileMenu .profile-menu-options button:hover
