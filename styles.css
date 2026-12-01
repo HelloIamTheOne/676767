@@ -2584,7 +2584,7 @@ body.admin-mode #userProfileMenu
     transform: translateY(9px);
 }
 
-#userProfileMenu.open .profile-menu-options button {
+#userProfileMenu.open .profile-menu-options button:not(.selected) {
     animation: accountOptionEnter .35s ease both;
     transform-origin: left center;
 }
