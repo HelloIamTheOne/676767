@@ -2689,6 +2689,12 @@ body.admin-mode #userProfileMenu
     opacity: 1;
 }
 
+/* HOVER DE OPCIÓN SELECCIONADA */
+
+#userProfileMenu .profile-menu-options button.selected:hover {
+    transform: translateX(3px);
+    filter: brightness(1.08);
+}
 
 /* BRILLO DINÁMICO DE LOS ICONOS */
 
