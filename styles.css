@@ -2585,7 +2585,7 @@ body.admin-mode #userProfileMenu
 }
 
 #userProfileMenu.open .profile-menu-options button {
-    animation: accountOptionEnter .35s ease forwards;
+    animation: accountOptionEnter .35s ease both;
     transform-origin: left center;
 }
 
