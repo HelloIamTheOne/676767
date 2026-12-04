@@ -1026,6 +1026,7 @@ function toggleProfileAuth() {
 
 window.toggleProfileAuth = toggleProfileAuth;
 
+
 /* =================================
    CERRAR SESIÓN
 ================================= */
@@ -1038,43 +1039,45 @@ async function logoutProfile() {
         return;
     }
 
-    document.getElementById("userProfileArea").style.display = "none";
-document.body.classList.remove("profile-session-active");
-    document.getElementById("profileAuthArea").style.display = "none";
-    document.getElementById("profileAuthForm").style.display = "block";
-
     closeProfileMenu();
 
-    document.querySelectorAll(".profile-section").forEach(panel => {
-        panel.classList.remove("active");
-    });
+    setTimeout(() => {
+        document.getElementById("userProfileArea").style.display = "none";
+        document.body.classList.remove("profile-session-active");
+        document.getElementById("profileAuthArea").style.display = "none";
+        document.getElementById("profileAuthForm").style.display = "block";
 
-    profileHistory = [];
-    window.currentProfile = null;
-    window.currentProfileUser = null;
-    window.currentUserSettings = {};
-    window.closeUserSettingsWindow();
-    renderUpdatesCustomFilterButton();
+        document.querySelectorAll(".profile-section").forEach(panel => {
+            panel.classList.remove("active");
+        });
 
-const settingsTrigger =
-    document.getElementById("userSettingsTrigger");
+        profileHistory = [];
+        window.currentProfile = null;
+        window.currentProfileUser = null;
+        window.currentUserSettings = {};
 
-if (settingsTrigger) {
-    settingsTrigger.style.display = "none";
-}
+        window.closeUserSettingsWindow();
+        renderUpdatesCustomFilterButton();
 
-const customWindowButtons = document.getElementById(
-    "updatesCustomWindowButtons"
-);
+        const settingsTrigger =
+            document.getElementById("userSettingsTrigger");
 
-if (customWindowButtons) {
-    customWindowButtons.replaceChildren();
-}
+        if (settingsTrigger) {
+            settingsTrigger.style.display = "none";
+        }
 
+        const customWindowButtons = document.getElementById(
+            "updatesCustomWindowButtons"
+        );
 
-    if (typeof window.show === "function") {
-        window.show("home");
-    }
+        if (customWindowButtons) {
+            customWindowButtons.replaceChildren();
+        }
+
+        if (typeof window.show === "function") {
+            window.show("home");
+        }
+    }, 200);
 }
 
 /* =================================
