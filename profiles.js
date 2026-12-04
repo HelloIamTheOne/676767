@@ -1043,8 +1043,7 @@ document.body.classList.remove("profile-session-active");
     document.getElementById("profileAuthArea").style.display = "none";
     document.getElementById("profileAuthForm").style.display = "block";
 
-    document.getElementById("userProfileMenu")
-        .classList.remove("open");
+    closeProfileMenu();
 
     document.querySelectorAll(".profile-section").forEach(panel => {
         panel.classList.remove("active");
