@@ -2369,7 +2369,19 @@ body.admin-mode #userSettingsTrigger {
 
     color: #d9efff;
     background:
-        linear-gradient(145deg, #0a1c2d, #030912 85%);
+    radial-gradient(
+        ellipse at 15% 0%,
+        rgba(57,255,20,.09),
+        transparent 55%
+    ),
+    linear-gradient(
+        145deg,
+        rgba(10,28,45,.97),
+        rgba(3,9,18,.98) 85%
+    );
+
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
 
     border: 1px solid #39ff14;
     border-radius: 14px;
