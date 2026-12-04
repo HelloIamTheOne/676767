@@ -457,6 +457,47 @@ body.admin-mode #updates{background:#050d19}body.admin-mode .updates-shell{backg
 }
 
 
+.profile-section button {
+    padding: 11px 17px;
+
+    color: #39ff14;
+    background: rgba(8,25,30,.9);
+
+    border: 1px solid rgba(57,255,20,.55);
+    border-radius: 10px;
+
+    font-weight: 700;
+    letter-spacing: .5px;
+
+    box-shadow: 0 0 12px rgba(57,255,20,.08);
+
+    transition: .25s ease;
+}
+
+.profile-section button:hover {
+    background: rgba(57,255,20,.12);
+    border-color: #39ff14;
+
+    box-shadow: 0 0 16px rgba(57,255,20,.2);
+    transform: translateY(-2px);
+}
+
+body.admin-mode .profile-section button {
+    color: #87cefa;
+    background: rgba(5,20,35,.9);
+
+    border-color: rgba(135,206,250,.55);
+
+    box-shadow: 0 0 12px rgba(135,206,250,.08);
+}
+
+body.admin-mode .profile-section button:hover {
+    background: rgba(135,206,250,.12);
+    border-color: #87cefa;
+
+    box-shadow: 0 0 16px rgba(135,206,250,.2);
+}
+
 .secret-badge {
     display: inline-block;
     position: relative;
