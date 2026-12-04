@@ -2385,7 +2385,7 @@ body.admin-mode #userSettingsTrigger {
 
 #userProfileMenu.open {
     display: block;
-    animation: accountMenuOpen .25s ease-out;
+    animation: accountMenuOpen .35s ease-out;
 }
 
 /* OPCIÓN SELECCIONADA */
