@@ -396,9 +396,25 @@ body.admin-mode #updates{background:#050d19}body.admin-mode .updates-shell{backg
     display:block;
 }
 
+
 .profile-section h2,
-.profile-section h3{
-    color:#39ff14;
+.profile-section h3 {
+    color: #39ff14;
+    text-shadow: 0 0 12px rgba(57,255,20,.35);
+
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.profile-section h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid rgba(57,255,20,.25);
+}
+
+.profile-section h3 {
+    margin-top: 22px;
 }
 
 .profile-stat{
