@@ -1092,10 +1092,16 @@ profileDB.auth.onAuthStateChange((event, session) => {
         } else if (event === "SIGNED_OUT") {
         document.body.classList.remove("profile-session-active");
 
-        const profileArea = document.getElementById("userProfileArea");
-        if (profileArea) {
-            profileArea.style.display = "none";
-        }
+        
+const profileArea = document.getElementById("userProfileArea");
+
+if (profileArea) {
+    closeProfileMenu();
+
+    setTimeout(() => {
+        profileArea.style.display = "none";
+    }, 200);
+}
 
         window.currentProfile = null;
         window.currentProfileUser = null;
