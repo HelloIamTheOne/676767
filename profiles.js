@@ -995,8 +995,27 @@ function closeProfileSection() {
 }
 
 function toggleProfileMenu() {
-    document.getElementById("userProfileMenu")
-        .classList.toggle("open");
+    const menu = document.getElementById("userProfileMenu");
+    if (!menu) return;
+
+    if (menu.classList.contains("open")) {
+        closeProfileMenu();
+    } else {
+        menu.classList.remove("closing");
+        menu.classList.add("open");
+    }
+}
+
+function closeProfileMenu() {
+    const menu = document.getElementById("userProfileMenu");
+    if (!menu || !menu.classList.contains("open")) return;
+
+    menu.classList.add("closing");
+    menu.classList.remove("open");
+
+    setTimeout(() => {
+        menu.classList.remove("closing");
+    }, 200);
 }
 
 function toggleProfileAuth() {
