@@ -2696,6 +2696,15 @@ body.admin-mode #userProfileMenu
     opacity: 1;
 }
 
+/* EFECTO AL PRESIONAR */
+
+#userProfileMenu .profile-menu-options button:active {
+    transform: scale(.96);
+    filter: brightness(1.25);
+    background: rgba(57,255,20,.12);
+    border-color: rgba(57,255,20,.65);
+}
+
 /* HOVER DE OPCIÓN SELECCIONADA */
 
 #userProfileMenu .profile-menu-options button.selected:hover {
