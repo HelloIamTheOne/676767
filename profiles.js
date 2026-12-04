@@ -974,8 +974,7 @@ if (selectedButton) {
 
     document.getElementById(target).classList.add("active");
 
-    document.getElementById("userProfileMenu")
-        .classList.remove("open");
+    closeProfileMenu();
 
     loadProfileHistory();
 
