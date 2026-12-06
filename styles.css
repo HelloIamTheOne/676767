@@ -510,9 +510,11 @@ body.admin-mode .profile-section button:hover {
     width: 100%;
 }
 
+/* TARJETAS */
+
 .secret-badge {
     display: block;
-width: 100%;
+    width: 100%;
     position: relative;
 
     margin: 0;
@@ -542,7 +544,12 @@ width: 100%;
         transform .25s ease,
         box-shadow .25s ease,
         border-color .25s ease;
+
+    transform: translateY(0);
+    animation: secretCardAppear .22s ease-out both;
 }
+
+/* TEXTO */
 
 .secret-badge strong {
     display: block;
@@ -563,6 +570,22 @@ width: 100%;
     color: #858d94;
 }
 
+/* ANIMACIÓN */
+
+@keyframes secretCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INTERACCIÓN */
+
 .secret-badge:hover {
     transform: translateY(-3px);
 
@@ -573,6 +596,14 @@ width: 100%;
         0 0 15px rgba(57,255,20,.2);
 }
 
+.secret-badge.locked {
+    color: #858d94;
+
+    background: rgba(15,20,25,.7);
+    border-color: rgba(130,140,150,.25);
+
+    box-shadow: none;
+}
 
 body.admin-mode .secret-badge:not(.locked) {
     color: #87cefa;
