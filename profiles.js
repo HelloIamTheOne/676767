@@ -576,6 +576,16 @@ function renderProfileSecrets() {
 
         card.appendChild(title);
 
+        const status = document.createElement("span");
+
+status.className = "secret-status";
+
+status.textContent = records.length
+    ? "DESBLOQUEADO"
+    : "BLOQUEADO";
+
+card.appendChild(status);
+
         const count = document.createElement("p");
         count.textContent =
             records.length + " desbloqueo(s)";
