@@ -383,7 +383,7 @@ body.admin-mode #updates{background:#050d19}body.admin-mode .updates-shell{backg
 @keyframes profileSectionOpen {
     from {
         opacity: 0;
-        transform: translateY(12px) scale(.98);
+        transform: translateY(6px) scale(.99);
     }
 
     to {
