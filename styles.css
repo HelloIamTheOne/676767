@@ -511,10 +511,11 @@ body.admin-mode .profile-section button:hover {
 }
 
 .secret-badge {
-    display: inline-block;
+    display: block;
+width: 100%;
     position: relative;
 
-    margin: 6px;
+    margin: 0;
     padding: 10px 14px;
 
     color: #39ff14;
