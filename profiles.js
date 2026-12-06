@@ -590,6 +590,8 @@ card.appendChild(status);
         count.textContent =
             records.length + " desbloqueo(s)";
 
+        count.className = "secret-count";
+
         card.appendChild(count);
 
         if (records.length) {
