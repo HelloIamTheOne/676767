@@ -558,6 +558,34 @@ body.admin-mode .profile-section button:hover {
     letter-spacing: 1px;
 }
 
+.secret-status {
+    display: inline-block;
+    margin: 3px 0 7px;
+    padding: 4px 7px;
+
+    color: #39ff14;
+    background: rgba(57,255,20,.08);
+
+    border: 1px solid rgba(57,255,20,.3);
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.secret-badge.locked .secret-status {
+    color: #858d94;
+    background: rgba(130,140,150,.07);
+    border-color: rgba(130,140,150,.25);
+}
+
+body.admin-mode .secret-status {
+    color: #87cefa;
+    background: rgba(135,206,250,.08);
+    border-color: rgba(135,206,250,.3);
+}
+
 .secret-badge p {
     margin: 5px 0 0;
     color: #a9c5ad;
