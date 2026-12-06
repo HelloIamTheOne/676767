@@ -587,15 +587,24 @@ body.admin-mode .secret-status {
 }
 
 .secret-badge p {
-    margin: 5px 0 0;
+    margin: 7px 0 0;
+    padding-top: 6px;
+
     color: #a9c5ad;
     font-size: 11px;
     font-weight: 400;
     line-height: 1.5;
+
+    border-top: 1px solid rgba(57,255,20,.12);
 }
 
 .secret-badge.locked p {
     color: #858d94;
+    border-top-color: rgba(130,140,150,.12);
+}
+
+body.admin-mode .secret-badge p {
+    border-top-color: rgba(135,206,250,.15);
 }
 
 /* ANIMACIÓN */
