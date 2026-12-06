@@ -498,6 +498,18 @@ body.admin-mode .profile-section button:hover {
     box-shadow: 0 0 16px rgba(135,206,250,.2);
 }
 
+/* DISTRIBUCIÓN DE SECRETOS */
+
+#profileSecretsList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(145px, 1fr)
+    );
+    gap: 10px;
+    width: 100%;
+}
+
 .secret-badge {
     display: inline-block;
     position: relative;
