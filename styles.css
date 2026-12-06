@@ -617,6 +617,34 @@ body.admin-mode .secret-badge p + p {
     border-top-color: rgba(135,206,250,.2);
 }
 
+.secret-badge .secret-count {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 4px 7px;
+
+    color: #b9dcae;
+    background: rgba(57,255,20,.06);
+
+    border: 1px solid rgba(57,255,20,.18);
+    border-radius: 4px;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.secret-badge.locked .secret-count {
+    color: #858d94;
+    background: rgba(130,140,150,.06);
+    border-color: rgba(130,140,150,.2);
+}
+
+body.admin-mode .secret-badge .secret-count {
+    color: #87cefa;
+    background: rgba(135,206,250,.07);
+    border-color: rgba(135,206,250,.22);
+}
+
 /* ANIMACIÓN */
 
 @keyframes secretCardAppear {
