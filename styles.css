@@ -607,6 +607,16 @@ body.admin-mode .secret-badge p {
     border-top-color: rgba(135,206,250,.15);
 }
 
+.secret-badge p + p {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(57,255,20,.16);
+}
+
+body.admin-mode .secret-badge p + p {
+    border-top-color: rgba(135,206,250,.2);
+}
+
 /* ANIMACIÓN */
 
 @keyframes secretCardAppear {
