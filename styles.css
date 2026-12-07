@@ -3526,3 +3526,198 @@ body.admin-mode #userProfileMenu
         height: 34px;
     }
 }
+
+
+/* =====================================
+   VENTANA DEL CÓDIGO DE CUENTA KC
+===================================== */
+
+#accountCodeOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+#accountCodeOverlay.open {
+    display: flex;
+}
+
+#accountCodeWindow {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(57, 255, 20, .12),
+            transparent 55%
+        ),
+        rgba(5, 15, 20, .97);
+    color: #fff;
+    border: 2px solid #39ff14;
+    border-radius: 16px;
+    box-shadow:
+        0 0 20px rgba(57, 255, 20, .25),
+        inset 0 0 20px rgba(57, 255, 20, .04);
+    animation: accountCodeAppear .3s ease;
+}
+
+#accountCodeHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(57, 255, 20, .35);
+}
+
+#accountCodeHeader h2 {
+    margin: 0;
+    color: #39ff14;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+#accountCodeHeader p {
+    margin: 6px 0 0;
+    color: #9ab5a0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#accountCodeClose {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: #39ff14;
+    background: rgba(57, 255, 20, .08);
+    border: 1px solid #39ff14;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#accountCodeClose:hover {
+    background: rgba(57, 255, 20, .2);
+    box-shadow: 0 0 12px rgba(57, 255, 20, .35);
+}
+
+#accountCodeContent {
+    padding: 25px 8px 15px;
+    text-align: center;
+}
+
+.account-code-label {
+    color: #9ab5a0;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+#accountCodeDisplay {
+    margin: 20px 0;
+    padding: 18px 8px;
+    color: #39ff14;
+    background: rgba(57, 255, 20, .06);
+    border: 1px solid rgba(57, 255, 20, .4);
+    border-radius: 10px;
+    font-size: clamp(17px, 5vw, 25px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 10px rgba(57, 255, 20, .45);
+}
+
+#accountCodeDescription {
+    color: #aab8b0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@keyframes accountCodeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MODO ADMINISTRADOR */
+
+body.admin-mode #accountCodeWindow {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(135, 206, 250, .16),
+            transparent 55%
+        ),
+        rgba(4, 13, 25, .98);
+    color: #87cefa;
+    border-color: #87cefa;
+    box-shadow:
+        0 0 25px rgba(135, 206, 250, .3),
+        inset 0 0 20px rgba(135, 206, 250, .05);
+}
+
+body.admin-mode #accountCodeHeader {
+    border-bottom-color: rgba(135, 206, 250, .4);
+}
+
+body.admin-mode #accountCodeHeader h2,
+body.admin-mode #accountCodeClose {
+    color: #87cefa;
+}
+
+body.admin-mode #accountCodeClose {
+    background: rgba(135, 206, 250, .08);
+    border-color: #87cefa;
+}
+
+body.admin-mode #accountCodeClose:hover {
+    background: rgba(135, 206, 250, .2);
+    box-shadow: 0 0 12px rgba(135, 206, 250, .4);
+}
+
+body.admin-mode #accountCodeDisplay {
+    color: #87cefa;
+    background: rgba(135, 206, 250, .06);
+    border-color: rgba(135, 206, 250, .45);
+    text-shadow: 0 0 10px rgba(135, 206, 250, .45);
+}
+
+body.admin-mode .account-code-label,
+body.admin-mode #accountCodeDescription {
+    color: #a9d9f5;
+}
+
+/* ADAPTACIÓN PARA MÓVILES */
+
+@media (max-width: 480px) {
+    #accountCodeOverlay {
+        padding: 8px;
+    }
+
+    #accountCodeWindow {
+        max-height: 94vh;
+        padding: 13px;
+    }
+
+    #accountCodeHeader h2 {
+        font-size: 16px;
+    }
+
+    #accountCodeContent {
+        padding: 20px 4px 12px;
+    }
+}
