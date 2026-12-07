@@ -3065,3 +3065,55 @@ if (document.readyState === "loading") {
 } else {
     setupUserSettingsWindow();
 }
+
+
+/* =====================================
+   VENTANA DEL CÓDIGO DE CUENTA KC
+===================================== */
+
+window.openAccountCodeWindow = function () {
+    if (!window.currentProfileUser) return;
+
+    const overlay = document.getElementById("accountCodeOverlay");
+    const menu = document.getElementById("userProfileMenu");
+
+    if (!overlay) return;
+
+    if (menu) {
+        menu.classList.remove("open");
+    }
+
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+};
+
+window.closeAccountCodeWindow = function () {
+    const overlay = document.getElementById("accountCodeOverlay");
+
+    if (!overlay) return;
+
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+};
+
+/* Cerrar al tocar fuera de la ventana */
+
+document.addEventListener("click", function (event) {
+    const overlay = document.getElementById("accountCodeOverlay");
+
+    if (
+        overlay &&
+        event.target === overlay &&
+        overlay.classList.contains("open")
+    ) {
+        window.closeAccountCodeWindow();
+    }
+});
+
+/* Cerrar con la tecla Escape */
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        window.closeAccountCodeWindow();
+    }
+});
