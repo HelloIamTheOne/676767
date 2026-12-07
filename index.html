@@ -127,6 +127,40 @@
     </div>
 </div>
 
+
+<!-- VENTANA DEL CÓDIGO DE CUENTA KC -->
+<div id="accountCodeOverlay" aria-hidden="true">
+    <div id="accountCodeWindow">
+
+        <header id="accountCodeHeader">
+            <div>
+                <h2>CÓDIGO DE CUENTA</h2>
+                <p>IDENTIFICADOR PERSONAL / ARCHIVO CLASIFICADO</p>
+            </div>
+
+            <button
+                type="button"
+                id="accountCodeClose"
+                onclick="closeAccountCodeWindow()"
+                aria-label="Cerrar Código de Cuenta"
+            >X</button>
+        </header>
+
+        <div id="accountCodeContent">
+            <p class="account-code-label">IDENTIFICADOR KC</p>
+
+            <div id="accountCodeDisplay">
+                CARGANDO CÓDIGO...
+            </div>
+
+            <p id="accountCodeDescription">
+                Código identificador de esta cuenta.
+            </p>
+        </div>
+
+    </div>
+</div>
+
 <!-- VENTANA DE CONFIGURACIONES DEL USUARIO -->
 <div id="userSettingsOverlay" aria-hidden="true">
 
