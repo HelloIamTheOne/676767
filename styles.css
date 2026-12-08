@@ -3033,7 +3033,7 @@ body.admin-mode #userProfileMenu
 @keyframes accountMenuOpen {
     from {
         opacity: 0;
-        transform: translateY(-7px) scale(.98);
+        transform: translateY(-5px) scale(.985);
     }
 
     to {
