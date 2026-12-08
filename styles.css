@@ -4616,6 +4616,12 @@ padding: clamp(20px, 4vw, 38px);
         gap: 18px;
     }
 
+    .github-preview-header h2 {
+        font-size: clamp(20px, 6vw, 26px);
+        letter-spacing: 1px;
+        line-height: 1.25;
+    }
+
     .github-preview-back {
         width: 100%;
         box-sizing: border-box;
