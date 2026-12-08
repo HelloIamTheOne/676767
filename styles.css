@@ -4425,15 +4425,27 @@ padding: clamp(20px, 4vw, 38px);
 
 .github-preview-result-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    color: #87cefa;
+    gap: 14px;
+
+    padding: 15px 18px;
+
+    border: 1px solid rgba(135, 206, 250, 0.24);
+    border-radius: 13px;
+
+    background: rgba(5, 23, 39, 0.78);
+
+    color: #bfeaff;
     font-size: 11px;
+    font-weight: 600;
     letter-spacing: 2px;
 }
 
 #githubPreviewStatus {
-    color: #a9dff7;
+    color: #87cefa;
+    text-align: right;
+    text-shadow: 0 0 10px rgba(135, 206, 250, 0.3);
 }
 
 #githubPreviewFrame {
