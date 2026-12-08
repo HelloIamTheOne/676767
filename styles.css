@@ -5186,6 +5186,41 @@ padding: clamp(20px, 4vw, 38px);
     pointer-events: none;
 }
 
+
+.secret57-sign::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    pointer-events: none;
+    background:
+        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(
+            120deg,
+            #ff4b16,
+            transparent 25%,
+            #8b0000 50%,
+            transparent 75%,
+            #ff2600
+        ) border-box;
+    opacity: .75;
+    filter: blur(1px);
+    animation: secret57BurnEdge 3s ease-in-out infinite alternate;
+}
+
+@keyframes secret57BurnEdge {
+    from {
+        opacity: .25;
+        filter: blur(1px) brightness(.7);
+    }
+    to {
+        opacity: .9;
+        filter: blur(2px) brightness(1.5);
+    }
+}
+
+
 .secret57-sign::after {
     content: "";
     position: absolute;
