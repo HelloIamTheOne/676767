@@ -3430,6 +3430,17 @@ body.admin-mode #userProfileMenu .profile-menu-header {
     border-color: rgba(135,206,250,.25);
 }
 
+body.admin-mode #userProfileMenu .profile-menu-header::before {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(135,206,250,.75),
+        transparent
+    );
+
+    box-shadow: 0 0 9px rgba(135,206,250,.4);
+}
+
 body.admin-mode #userProfileMenu .profile-menu-header::after {
     border-color: rgba(135,206,250,.12);
     box-shadow:
