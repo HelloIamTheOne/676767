@@ -4099,3 +4099,10 @@ body.admin-mode #home #updatesEntryButton:hover {
     padding-left: 58px;
     padding-right: 58px;
 }
+
+
+/* AJUSTE FINAL DE POSICIÓN DE !!! */
+
+#home .updates-entry-alert {
+    right: 48px !important;
+}
