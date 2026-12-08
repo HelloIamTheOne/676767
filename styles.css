@@ -4158,54 +4158,278 @@ body.admin-mode #home #updatesEntryButton:hover {
 }
 
 
+
 /* =========================================
-   VISTA PREVIA DE CÓDIGO — GITHUB CONSOLE
+   VISTA PREVIA DE CÓDIGO — GLASS CYAN
 ========================================= */
 
 #githubConsolePreview {
     display: none;
     flex-direction: column;
-    gap: 18px;
-
+    gap: 20px;
     width: 100%;
     min-height: 85vh;
-    margin: 0;
-    padding: 25px;
+    padding: clamp(18px, 3vw, 32px);
     box-sizing: border-box;
+
+    color: #dff7ff;
 
     background:
         radial-gradient(
-            circle at top right,
-            rgba(135, 206, 250, 0.14),
-            transparent 45%
+            circle at 12% 0%,
+            rgba(135, 206, 250, 0.18),
+            transparent 38%
         ),
-        #030b15;
+        radial-gradient(
+            circle at 100% 30%,
+            rgba(0, 190, 255, 0.10),
+            transparent 36%
+        ),
+        rgba(3, 13, 25, 0.82);
 
-    border: 1px solid rgba(135, 206, 250, 0.45);
-    border-radius: 14px;
+    border: 1px solid rgba(135, 206, 250, 0.42);
+    border-radius: 22px;
 
     box-shadow:
-        0 0 25px rgba(135, 206, 250, 0.12),
-        inset 0 0 30px rgba(135, 206, 250, 0.04);
+        0 18px 55px rgba(0, 0, 0, 0.35),
+        0 0 28px rgba(70, 190, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
-    color: #d9f2ff;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
     overflow: hidden;
 }
 
-#githubPreviewCodeEditor {
-    width: 100%;
-    min-height: 320px;
+.github-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.github-preview-kicker {
+    color: #87cefa;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.github-preview-header h2 {
+    margin: 9px 0 5px;
+    font-size: clamp(19px, 3vw, 27px);
+    letter-spacing: 1.5px;
+}
+
+.github-preview-header p {
+    margin: 0;
+    color: #7899ae;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.github-preview-back {
+    padding: 11px 16px;
+    border: 1px solid rgba(135, 206, 250, 0.35);
+    border-radius: 12px;
+    background: rgba(135, 206, 250, 0.08);
+    color: #c9efff;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.github-preview-back:hover {
+    background: rgba(135, 206, 250, 0.18);
+    border-color: #87cefa;
+    box-shadow: 0 0 18px rgba(135, 206, 250, 0.18);
+}
+
+.github-preview-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid rgba(135, 206, 250, 0.20);
+    background: rgba(5, 22, 37, 0.65);
+    border-radius: 14px;
+}
+
+.github-preview-tab {
     flex: 1;
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #8daebe;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.github-preview-tab span {
+    color: #87cefa;
+    margin-right: 8px;
+}
+
+.github-preview-tab.active {
+    background: rgba(135, 206, 250, 0.14);
+    border-color: rgba(135, 206, 250, 0.42);
+    color: #e6f8ff;
+    box-shadow:
+        0 0 18px rgba(80, 190, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.github-preview-panel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.github-preview-panel.active {
+    display: flex;
+}
+
+.github-preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid rgba(135, 206, 250, 0.22);
+    background: rgba(8, 27, 43, 0.58);
+    border-radius: 14px;
+}
+
+.github-preview-toolbar label {
+    color: #87cefa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#githubPreviewLanguage {
+    padding: 10px 12px;
+    border: 1px solid rgba(135, 206, 250, 0.30);
+    border-radius: 9px;
+    background: rgba(1, 12, 23, 0.85);
+    color: #dff7ff;
+    outline: none;
+}
+
+.github-preview-toolbar button {
+    padding: 10px 15px;
+    border: 1px solid rgba(135, 206, 250, 0.35);
+    border-radius: 9px;
+    background: rgba(135, 206, 250, 0.10);
+    color: #dff7ff;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.github-preview-toolbar button:hover {
+    background: rgba(135, 206, 250, 0.20);
+    border-color: #87cefa;
+    box-shadow: 0 0 15px rgba(135, 206, 250, 0.15);
+}
+
+#githubPreviewCodeEditor {
+    display: block;
+    width: 100%;
+    min-height: 55vh;
+    padding: 20px;
+    box-sizing: border-box;
+    resize: vertical;
+
+    border: 1px solid rgba(135, 206, 250, 0.30);
+    border-radius: 14px;
+    outline: none;
+
+    background: rgba(1, 8, 16, 0.82);
+    color: #dff7ff;
+
+    font: 13px/1.65 monospace;
+
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+#githubPreviewCodeEditor:focus {
+    border-color: #87cefa;
+    box-shadow:
+        0 0 20px rgba(135, 206, 250, 0.12),
+        inset 0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.github-preview-result-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #87cefa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#githubPreviewStatus {
+    color: #a9dff7;
 }
 
 #githubPreviewFrame {
     display: block;
     width: 100%;
-    height: 70vh;
+    height: 72vh;
     min-height: 550px;
-    max-height: none;
-    flex: none;
-    border: 1px solid rgba(135, 206, 250, 0.5);
-    border-radius: 12px;
+    border: 1px solid rgba(135, 206, 250, 0.42);
+    border-radius: 14px;
     background: #ffffff;
+}
+
+.github-preview-warning {
+    margin: 0;
+    color: #7899ae;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+    #githubConsolePreview {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .github-preview-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .github-preview-tabs {
+        gap: 5px;
+    }
+
+    .github-preview-tab {
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+
+    .github-preview-toolbar {
+        align-items: stretch;
+    }
+
+    .github-preview-toolbar button,
+    #githubPreviewLanguage {
+        flex: 1 1 100%;
+    }
+
+    #githubPreviewCodeEditor {
+        min-height: 48vh;
+        font-size: 12px;
+    }
+
+    #githubPreviewFrame {
+        height: 65vh;
+        min-height: 450px;
+    }
+
+    .github-preview-result-header {
+        flex-direction: column;
+    }
 }
