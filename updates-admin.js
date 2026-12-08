@@ -913,6 +913,14 @@ window.switchGithubPreviewTab = function (tab) {
 
     editorTab.classList.toggle("active", showEditor);
     resultTab.classList.toggle("active", !showEditor);
+
+    if (tab === "preview") {
+        const alert = document.getElementById("githubPreviewPendingAlert");
+
+        if (alert) {
+            alert.hidden = true;
+        }
+    }
 };
 
 window.openGithubCodePreview = function () {
