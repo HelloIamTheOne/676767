@@ -4484,6 +4484,16 @@ padding: clamp(20px, 4vw, 38px);
     background: #b5e7ff;
 }
 
+#githubPreviewCodeEditor::placeholder {
+    color: rgba(135, 206, 250, 0.42);
+    opacity: 1;
+}
+
+#githubPreviewCodeEditor::selection {
+    background: rgba(135, 206, 250, 0.35);
+    color: #ffffff;
+}
+
 .github-preview-result-header {
     display: flex;
     align-items: center;
