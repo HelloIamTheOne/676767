@@ -4347,19 +4347,23 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .github-preview-toolbar button {
-    padding: 10px 15px;
-    border: 1px solid rgba(135, 206, 250, 0.35);
-    border-radius: 9px;
+    padding: 12px 18px;
+    border: 1px solid rgba(135, 206, 250, 0.38);
+    border-radius: 10px;
     background: rgba(135, 206, 250, 0.10);
-    color: #dff7ff;
+    color: #e2f7ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .github-preview-toolbar button:hover {
+    transform: translateY(-2px);
     background: rgba(135, 206, 250, 0.20);
     border-color: #87cefa;
-    box-shadow: 0 0 15px rgba(135, 206, 250, 0.15);
+    box-shadow: 0 0 18px rgba(135, 206, 250, 0.22);
 }
 
 #githubPreviewCodeEditor {
