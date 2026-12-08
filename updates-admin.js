@@ -766,6 +766,11 @@ window.addEventListener(
     refreshUpdatesAlert
 );
 
+window.addEventListener(
+    "admin-session-ready",
+    refreshUpdatesAlert
+);
+
     refreshUpdatesAlert();
 
     window.refreshUpdatesEntryAlert = refreshUpdatesAlert;
