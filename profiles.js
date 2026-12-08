@@ -3161,7 +3161,12 @@ async function loadAccountCode() {
             highest_level: data.highest_level
         };
 
-        if (display) display.textContent = data.account_code;
+        if (display) {
+    display.textContent = data.account_code.replace(
+        /^KC-/,
+        "KC" + data.highest_level + "-"
+    );
+}
 
         if (description) {
             description.textContent =
