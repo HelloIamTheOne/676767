@@ -3162,10 +3162,28 @@ async function loadAccountCode() {
         };
 
         if (display) {
-    display.textContent = data.account_code.replace(
+    const levelColors = {
+        2: "#39ff14",
+        3: "#ff3030",
+        4: "#ffffff",
+        5: "#87cefa"
+    };
+
+    const color = levelColors[data.highest_level];
+
+    const visibleCode = data.account_code.replace(
         /^KC-/,
         "KC" + data.highest_level + "-"
     );
+
+    display.innerHTML = color
+        ? visibleCode.replace(
+            "KC" + data.highest_level,
+            'KC<span style="color:' + color +
+            '; text-shadow: 0 0 8px ' + color +
+            ';">' + data.highest_level + '</span>'
+          )
+        : visibleCode;
 }
 
        if (description) {
