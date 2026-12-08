@@ -4321,13 +4321,27 @@ padding: clamp(20px, 4vw, 38px);
 
 .github-preview-panel {
     display: none;
-    flex-direction: column;
-    gap: 16px;
+    width: 100%;
     min-width: 0;
+    animation: githubPreviewFade 0.3s ease;
 }
 
 .github-preview-panel.active {
     display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+@keyframes githubPreviewFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .github-preview-toolbar {
