@@ -5405,6 +5405,43 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 
+.secret57-burn::before,
+.secret57-burn::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ff4b00;
+    box-shadow:
+        0 0 8px #ff2600,
+        0 0 16px #ff6a00;
+    animation: secret57Ember 1.8s ease-in-out infinite alternate;
+}
+
+.secret57-burn::before {
+    top: 15%;
+    left: 20%;
+}
+
+.secret57-burn::after {
+    right: 18%;
+    bottom: 18%;
+    animation-delay: .9s;
+}
+
+@keyframes secret57Ember {
+    from {
+        opacity: .15;
+        transform: scale(.5) translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.6) translateY(-9px);
+    }
+}
+
+
 /* ESPACIO DE ESCRITURA */
 
 .secret57-input {
