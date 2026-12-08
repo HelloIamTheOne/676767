@@ -3596,13 +3596,22 @@ body.admin-mode #userProfileMenu
 }
 
 #accountCodeClose {
-    flex-shrink: 0;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 34px;
     height: 34px;
+    padding: 0;
     color: #39ff14;
     background: rgba(57, 255, 20, .08);
     border: 1px solid #39ff14;
     border-radius: 8px;
+    font-size: 20px;
+    line-height: 1;
     cursor: pointer;
 }
 
