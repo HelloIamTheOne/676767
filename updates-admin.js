@@ -800,3 +800,95 @@ window.addEventListener(
 
     setInterval(refreshUpdatesAlert, 20000);
 })();
+
+
+
+/* =========================================
+   VISTA PREVIA DE CÓDIGO — GITHUB CONSOLE
+========================================= */
+
+window.runGithubCodePreview = function () {
+    const editor = document.getElementById("githubPreviewCodeEditor");
+    const language = document.getElementById("githubPreviewLanguage");
+    const frame = document.getElementById("githubPreviewFrame");
+    const status = document.getElementById("githubPreviewStatus");
+
+    if (!editor || !language || !frame || !status) return;
+
+    const code = editor.value;
+    const selectedLanguage = language.value;
+
+    if (!code.trim()) {
+        status.textContent = "NO HAY CÓDIGO";
+        return;
+    }
+
+    if (
+        selectedLanguage !== "html" &&
+        selectedLanguage !== "css" &&
+        selectedLanguage !== "javascript"
+    ) {
+        frame.srcdoc = "";
+        status.textContent = "LENGUAJE NO EJECUTABLE AQUÍ";
+        return;
+    }
+
+    let previewHTML = "";
+
+    if (selectedLanguage === "html") {
+        previewHTML = code;
+    }
+
+    if (selectedLanguage === "css") {
+        previewHTML = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <style>${code}</style>
+            </head>
+            <body>
+                <h2>VISTA PREVIA CSS</h2>
+                <p>Este es un elemento de prueba.</p>
+                <button>Botón de prueba</button>
+            </body>
+            </html>
+        `;
+    }
+
+    if (selectedLanguage === "javascript") {
+        previewHTML = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+            </head>
+            <body>
+                <div id="previewContent"></div>
+                <script>
+                    try {
+                        ${code}
+                    } catch (error) {
+                        document.getElementById("previewContent").textContent =
+                            "ERROR: " + error.message;
+                    }
+                <\/script>
+            </body>
+            </html>
+        `;
+    }
+
+    frame.srcdoc = previewHTML;
+    status.textContent = "VISTA PREVIA GENERADA";
+};
+
+
+window.clearGithubCodePreview = function () {
+    const editor = document.getElementById("githubPreviewCodeEditor");
+    const frame = document.getElementById("githubPreviewFrame");
+    const status = document.getElementById("githubPreviewStatus");
+
+    if (editor) editor.value = "";
+    if (frame) frame.srcdoc = "";
+    if (status) status.textContent = "ESPERANDO CÓDIGO";
+};
