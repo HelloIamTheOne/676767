@@ -5133,6 +5133,32 @@ padding: clamp(20px, 4vw, 38px);
     transform: rotate(7deg);
 }
 
+.secret57-chain-left {
+    animation: secret57LeftChain 3s ease-in-out infinite alternate;
+}
+
+.secret57-chain-right {
+    animation: secret57RightChain 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes secret57LeftChain {
+    from {
+        transform: rotate(-7deg) rotateY(-12deg);
+    }
+    to {
+        transform: rotate(-3deg) rotateY(12deg);
+    }
+}
+
+@keyframes secret57RightChain {
+    from {
+        transform: rotate(7deg) rotateY(12deg);
+    }
+    to {
+        transform: rotate(3deg) rotateY(-12deg);
+    }
+}
+
 /* CARTEL 3D */
 
 .secret57-sign {
