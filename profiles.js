@@ -2404,8 +2404,24 @@ if (category === "appearance") {
     });
 
     options.appendChild(resetButton);
-    content.appendChild(options);
-    return;
+
+// CÓDIGO OCULTO 57
+if (
+    settings.shadow === 89 &&
+    settings.glow === 89 &&
+    settings.backgroundOpacity === 89 &&
+    settings.effects === 89
+) {
+    const secretCode = document.createElement("div");
+    secretCode.id = "appearanceSecretCode57";
+    secretCode.className = "appearance-secret-code";
+    secretCode.textContent = "57";
+
+    options.appendChild(secretCode);
+}
+
+content.appendChild(options);
+return;
 }
 
 
