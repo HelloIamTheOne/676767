@@ -994,6 +994,74 @@
 
     </div>
 
+<!-- VISTA PREVIA DE CÓDIGO -->
+<section id="githubConsolePreview">
+
+    <header class="github-preview-header">
+        <div>
+            <span>CODE TERMINAL / LABORATORIO</span>
+            <h2>VISTA PREVIA DE CÓDIGO</h2>
+            <p>ENTORNO DE PRUEBAS INDEPENDIENTE</p>
+        </div>
+    </header>
+
+    <div class="github-preview-toolbar">
+
+        <label for="githubPreviewLanguage">
+            LENGUAJE
+        </label>
+
+        <select id="githubPreviewLanguage">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="php">PHP</option>
+            <option value="sql">SQL</option>
+            <option value="other">Otro</option>
+        </select>
+
+        <button
+            type="button"
+            onclick="runGithubCodePreview()"
+        >
+            EJECUTAR VISTA PREVIA
+        </button>
+
+        <button
+            type="button"
+            onclick="clearGithubCodePreview()"
+        >
+            LIMPIAR
+        </button>
+
+    </div>
+
+    <textarea
+        id="githubPreviewCodeEditor"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="Pega aquí el nuevo código..."
+    ></textarea>
+
+    <div class="github-preview-result-header">
+        <span>RESULTADO</span>
+        <span id="githubPreviewStatus">ESPERANDO CÓDIGO</span>
+    </div>
+
+    <iframe
+        id="githubPreviewFrame"
+        title="Vista previa aislada"
+        sandbox="allow-scripts"
+        referrerpolicy="no-referrer"
+    ></iframe>
+
+    <p class="github-preview-warning">
+        ENTORNO AISLADO · LOS CAMBIOS NO SE APLICAN AL SITIO REAL.
+    </p>
+
+</section>
+
     <footer id="githubConsolePageStatus">
         SISTEMA PREPARADO.
     </footer>
