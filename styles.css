@@ -4387,28 +4387,40 @@ padding: clamp(20px, 4vw, 38px);
 #githubPreviewCodeEditor {
     display: block;
     width: 100%;
-    min-height: 55vh;
-    padding: 20px;
+    min-height: 62vh;
+    padding: 24px;
     box-sizing: border-box;
     resize: vertical;
 
-    border: 1px solid rgba(135, 206, 250, 0.30);
-    border-radius: 14px;
+    border: 1px solid rgba(135, 206, 250, 0.32);
+    border-radius: 16px;
     outline: none;
 
-    background: rgba(1, 8, 16, 0.82);
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(30, 85, 120, 0.16),
+            transparent 45%
+        ),
+        rgba(1, 8, 16, 0.96);
+
     color: #dff7ff;
 
-    font: 13px/1.65 monospace;
+    font: 14px/1.8 "Consolas", "Courier New", monospace;
+    tab-size: 4;
 
-    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.25);
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(70, 190, 255, 0.06);
+
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 #githubPreviewCodeEditor:focus {
     border-color: #87cefa;
     box-shadow:
-        0 0 20px rgba(135, 206, 250, 0.12),
-        inset 0 0 25px rgba(0, 0, 0, 0.25);
+        0 0 22px rgba(135, 206, 250, 0.16),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
 }
 
 .github-preview-result-header {
