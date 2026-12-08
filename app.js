@@ -2508,3 +2508,40 @@ async function saveRecoveredAdminPassword() {
     button.disabled = false;
   }
 }
+
+async function requestAdminPasswordRecovery() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const message = document.getElementById('passwordRequestMessage');
+  const button = document.getElementById('requestPasswordRecoveryButton');
+
+  message.textContent = '';
+
+  if (!email) {
+    message.textContent = 'Introduce el correo de la cuenta administradora.';
+    return;
+  }
+
+  if (!db) {
+    message.textContent = 'No se pudo conectar con Supabase.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Solicitando recuperación...';
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://helloiamtheone.github.io/XD/'
+    });
+
+    if (error) throw error;
+
+    message.textContent =
+      'Si la dirección corresponde a una cuenta, recibirás un correo con las instrucciones de recuperación.';
+  } catch (error) {
+    message.textContent =
+      'No se pudo solicitar la recuperación: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
