@@ -1,4 +1,4 @@
-p
+
 window.profileScriptLoaded = true;
 
 const profileDB = window.supabase.createClient(
