@@ -944,3 +944,31 @@ window.openGithubCodePreview = function () {
         switchGithubPreviewTab("editor");
     }
 };
+
+window.closeGithubCodePreview = function () {
+    const preview = document.getElementById("githubConsolePreview");
+
+    if (preview) {
+        preview.style.display = "none";
+    }
+
+    const elementsToShow = [
+        "githubConsolePageHeader",
+        "githubConsolePageTopbar",
+        "githubConsolePageWorkspace",
+        "githubConsolePageStatus"
+    ];
+
+    elementsToShow.forEach(id => {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.style.display = "";
+        }
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
