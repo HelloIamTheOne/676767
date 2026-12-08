@@ -887,6 +887,12 @@ if (alert) {
     alert.hidden = false;
 }
 
+const tabAlert = document.getElementById("githubPreviewTabPendingAlert");
+
+if (tabAlert) {
+    tabAlert.hidden = false;
+}
+
 };
 
 window.clearGithubCodePreview = function () {
