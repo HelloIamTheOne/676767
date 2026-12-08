@@ -176,6 +176,7 @@ document.body.classList.add("profile-session-active");
         document.getElementById("userProfileName").textContent =
             data.username;
 
+await loadAccountCode();
 await loadProfileAvatar();
 await loadProfileHistory();
 await loadUserSettings();
