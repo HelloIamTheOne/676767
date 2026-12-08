@@ -660,7 +660,7 @@ if (updatesButton) {
         profileLevel >= 2 ? 'inline-block' : 'none';
 }
     if(!status)return;
-    if(level2Unlocked()){
+      if(profileLevel >= 2 || level2Unlocked()){
       status.className='green';
       status.textContent='Desbloqueado';
       status.onclick=null;
