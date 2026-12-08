@@ -204,6 +204,7 @@ db&&db['auth'][_0xc299a(0x215)]((_0xe76c13,_0x57d10a)=>{
     isPasswordRecovery = true;
     isAdmin = false;
     updateAdmin();
+    show('docs');
 
     const loginPanel = document.getElementById('loginPanel');
     const recoveryPanel = document.getElementById('passwordRecoveryPanel');
