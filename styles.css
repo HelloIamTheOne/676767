@@ -4675,3 +4675,17 @@ padding: clamp(20px, 4vw, 38px);
     #githubPreviewStatus {
         text-align: left;
     }
+
+/* INDICADOR DE VISTA PREVIA PENDIENTE */
+
+#githubConsolePreviewAccess {
+    position: relative;
+}
+
+#githubConsolePreviewAccess #githubPreviewPendingAlert {
+    position: absolute;
+    top: -9px;
+    right: -7px;
+    margin: 0;
+    z-index: 5;
+}
