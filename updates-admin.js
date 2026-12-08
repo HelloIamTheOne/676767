@@ -734,11 +734,13 @@ if (technicalDetails) {
     alertElement.hidden = true;
     return;
 }
-        const seenId = localStorage.getItem(
-            STORAGE_PREFIX + viewerKey
-        );
+                const seenId = localStorage.getItem(STORAGE_PREFIX + viewerKey);
 
-        applyAlertColor();
+        if (!applyAlertColor()) {
+            alertElement.hidden = true;
+            button.parentElement.classList.remove("has-alert");
+            return;
+        }
 
         alertElement.hidden = seenId === latest.update_id;
 button.parentElement.classList.toggle(
