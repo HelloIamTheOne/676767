@@ -3168,10 +3168,9 @@ async function loadAccountCode() {
     );
 }
 
-        if (description) {
-            description.textContent =
-                "CLASIFICACIÓN HISTÓRICA: KC" + data.highest_level;
-        }
+       description.textContent =
+    "NIVEL MÁXIMO HISTÓRICO: " + data.highest_level;
+       }
 
     } catch (error) {
         console.error("Error cargando Código de Cuenta:", error);
