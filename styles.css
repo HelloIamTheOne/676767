@@ -5479,6 +5479,17 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 
+.secret57-input {
+    background:
+        linear-gradient(145deg, rgba(35, 0, 0, .95), rgba(5, 0, 0, .98));
+    border-top-color: rgba(255, 90, 50, .8);
+    border-left-color: rgba(120, 15, 0, .8);
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, .95),
+        0 0 12px rgba(255, 35, 0, .45);
+}
+
+
 /* ENTRADA CAMUFLADA */
 
 .secret57-trigger {
