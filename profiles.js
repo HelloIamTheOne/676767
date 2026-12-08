@@ -486,8 +486,14 @@ window.profileHistoryReady = true;
     renderProfileLevels();
     updateUserSettingsAccess();
 
-    if (typeof window.updateLevel2UI === "function") {
+        if (typeof window.updateLevel2UI === "function") {
         window.updateLevel2UI();
+    }
+
+    if (window.profileHistoryReady === true) {
+        window.dispatchEvent(
+            new Event("profile-history-loaded")
+        );
     }
 }
 
