@@ -5435,6 +5435,20 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
 
+
+.secret57-fire-area {
+    position: relative;
+}
+
+.secret57-fire-area {
+    --secret57-fire-particle: #ffb000;
+}
+
+.secret57-fire-area .secret57-extra-symbol {
+    z-index: 4;
+}
+
+
 @keyframes secret57FireRotate {
     to { transform: rotate(360deg); }
 }
