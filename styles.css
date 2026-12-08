@@ -4909,3 +4909,22 @@ padding: clamp(20px, 4vw, 38px);
 #githubPreviewPendingAlert[hidden] {
     display: none !important;
 }
+
+
+/* INDICADOR DE VISTA PREVIA INTERNA */
+
+#githubPreviewResultTab {
+    position: relative;
+}
+
+#githubPreviewResultTab #githubPreviewTabPendingAlert {
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    margin: 0;
+    z-index: 5;
+}
+
+#githubPreviewTabPendingAlert[hidden] {
+    display: none !important;
+}
