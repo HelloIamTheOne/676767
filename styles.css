@@ -4266,15 +4266,39 @@ padding: clamp(20px, 4vw, 38px);
 
 .github-preview-tab {
     flex: 1;
-    padding: 14px;
+    padding: 16px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 11px;
     background: transparent;
-    color: #8daebe;
+    color: #829eaf;
     font-size: 12px;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
+}
+
+.github-preview-tab:hover {
+    color: #dff7ff;
+    background: rgba(135, 206, 250, 0.07);
+}
+
+.github-preview-tab span {
+    color: #87cefa;
+    margin-right: 9px;
+}
+
+.github-preview-tab.active {
+    background: linear-gradient(
+        135deg,
+        rgba(135, 206, 250, 0.20),
+        rgba(0, 160, 230, 0.08)
+    );
+    border-color: rgba(135, 206, 250, 0.55);
+    color: #effaff;
+    box-shadow:
+        0 0 20px rgba(80, 190, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .github-preview-tab span {
