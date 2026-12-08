@@ -4653,6 +4653,13 @@ padding: clamp(20px, 4vw, 38px);
         box-sizing: border-box;
     }
 
+    #githubPreviewCodeEditor {
+        min-height: 55vh;
+        padding: 16px;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
     .github-preview-result-header {
         align-items: flex-start;
         flex-direction: column;
