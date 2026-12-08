@@ -196,8 +196,14 @@ async function checkSession() {
     isAdmin = false;
   }
 
-  updateAdmin();
-  await loadDocs();}
+    updateAdmin();
+
+  window.dispatchEvent(
+    new Event("admin-session-ready")
+  );
+
+  await loadDocs();
+}
 db&&db['auth'][_0xc299a(0x215)]((_0xe76c13,_0x57d10a)=>{
 
   if (_0xe76c13 === 'PASSWORD_RECOVERY') {
