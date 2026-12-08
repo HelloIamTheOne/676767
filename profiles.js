@@ -3168,9 +3168,24 @@ async function loadAccountCode() {
     );
 }
 
-       description.textContent =
-    "NIVEL MÁXIMO HISTÓRICO: " + data.highest_level;
-       }
+       if (description) {
+    const levelColors = {
+        2: "#39ff14",
+        3: "#ff3030",
+        4: "#ffffff",
+        5: "#87cefa"
+    };
+
+    const color = levelColors[data.highest_level];
+
+    description.innerHTML =
+        "NIVEL MÁXIMO HISTÓRICO: " +
+        (color
+            ? '<span style="color:' + color +
+              '; text-shadow: 0 0 8px ' + color +
+              ';">' + data.highest_level + '</span>'
+            : "1");
+}
 
     } catch (error) {
         console.error("Error cargando Código de Cuenta:", error);
