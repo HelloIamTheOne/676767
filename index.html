@@ -541,8 +541,18 @@
 <input id="adminPassword" type="password" placeholder="Contraseña">
 <button class="green" id="loginButton" onclick="adminLogin()">INICIAR SESIÓN</button>
 <button class="red" onclick="toggleLogin()">Cancelar</button>
-<p id="loginMessage">
-</p>
+
+<button
+  class="blue"
+  id="requestPasswordRecoveryButton"
+  onclick="requestAdminPasswordRecovery()"
+>
+  RECUPERAR CONTRASEÑA
+</button>
+
+<p id="passwordRequestMessage"></p>
+
+<p id="loginMessage"></p>
 </div>
 <div id="passwordRecoveryPanel" class="card" style="display:none">
   <h3>RESTABLECER CONTRASEÑA</h3>
