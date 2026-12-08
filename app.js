@@ -660,6 +660,14 @@ window.updates67Audio.preload='auto';
   
 
   window.updateLevel2UI=function(){
+
+    if (
+        window.profileHistoryReady !== true ||
+        typeof window.getProfileClassificationLevel !== 'function'
+    ) {
+        return;
+    }
+
     const status=document.getElementById('level2Status');
     const updatesButton=document.getElementById('updatesEntryButton');
     const profileLevel =
