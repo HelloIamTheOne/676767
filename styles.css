@@ -5145,6 +5145,23 @@ padding: clamp(20px, 4vw, 38px);
     filter: blur(3px);
 }
 
+
+.secret57-chain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 7px,
+        rgba(255, 110, 110, .8) 8px,
+        transparent 10px
+    );
+    opacity: .7;
+    pointer-events: none;
+}
+
+
 .secret57-chain-right {
     right: 24%;
     transform: rotate(7deg);
