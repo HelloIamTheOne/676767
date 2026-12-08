@@ -1039,13 +1039,19 @@
     </button>
 
     <button
-        type="button"
-        id="githubPreviewResultTab"
-        class="github-preview-tab"
-        onclick="switchGithubPreviewTab('preview')"
-    >
-        <span>02</span> VISTA PREVIA
-    </button>
+    type="button"
+    id="githubPreviewResultTab"
+    class="github-preview-tab"
+    onclick="switchGithubPreviewTab('preview')"
+>
+    <span>02</span> VISTA PREVIA
+
+    <span
+        id="githubPreviewTabPendingAlert"
+        class="github-console-tab-warning"
+        hidden
+    >!</span>
+</button>
 </nav>
 
 <div id="githubPreviewEditorPanel" class="github-preview-panel active">
