@@ -544,6 +544,35 @@
 <p id="loginMessage">
 </p>
 </div>
+<div id="passwordRecoveryPanel" class="card" style="display:none">
+  <h3>RESTABLECER CONTRASEÑA</h3>
+
+  <p>Introduce y confirma tu nueva contraseña administrativa.</p>
+
+  <input
+    id="newAdminPassword"
+    type="password"
+    autocomplete="new-password"
+    placeholder="Nueva contraseña"
+  >
+
+  <input
+    id="confirmAdminPassword"
+    type="password"
+    autocomplete="new-password"
+    placeholder="Confirmar contraseña"
+  >
+
+  <button
+    class="green"
+    id="saveAdminPasswordButton"
+    onclick="saveRecoveredAdminPassword()"
+  >
+    GUARDAR CONTRASEÑA
+  </button>
+
+  <p id="passwordRecoveryMessage"></p>
+</div>
 </section>
 <section id="class" class="page">
 <h1 id="classTitle">CLASIFICACIÓN</h1>
