@@ -2563,3 +2563,67 @@ async function requestAdminPasswordRecovery() {
     button.disabled = false;
   }
 }
+
+
+
+/* =================================
+   ACCESO DINÁMICO A SECRET57
+================================= */
+
+(function () {
+    const originalShow = window.show;
+
+    window.areSecret57CodesVisible = function () {
+        const code87 = document.getElementById("profile87");
+        const code57 = document.getElementById("appearanceSecretCode57");
+
+        const visible87 =
+            code87 &&
+            code87.style.display !== "none" &&
+            getComputedStyle(code87).display !== "none";
+
+        const visible57 =
+            code57 &&
+            code57.style.display !== "none" &&
+            getComputedStyle(code57).display !== "none";
+
+        return Boolean(visible87 && visible57);
+    };
+
+    window.show = function (id) {
+        if (id === "secret57") {
+            if (!window.areSecret57CodesVisible()) return;
+
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+
+            const section = document.getElementById("secret57");
+
+            if (!section) return;
+
+            section.classList.add("active");
+
+            document.body.classList.remove(
+                "secret2-mode",
+                "secret3-mode",
+                "secret3-final-mode"
+            );
+
+            document.body.classList.add("secret-mode");
+            return;
+        }
+
+        originalShow(id);
+    };
+
+    const trigger = document.getElementById("secret57Trigger");
+
+    if (trigger) {
+        trigger.addEventListener("click", function () {
+            if (window.areSecret57CodesVisible()) {
+                window.show("secret57");
+            }
+        });
+    }
+})();
