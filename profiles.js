@@ -129,17 +129,47 @@ async function loginProfile() {
 
     profileMessage("Verificando acceso...");
 
-    const { data, error } = await profileDB.auth.signInWithPassword({
-        email: profileEmail(username),
-        password
-    });
+    let data;
 
-    if (error) {
-        profileMessage("Usuario o contraseña incorrectos.");
+    try {
+        const response = await profileDB.auth.signInWithPassword({
+            email: profileEmail(username),
+            password
+        });
+
+        if (response.error) {
+            console.error("Error de autenticación:", response.error);
+            profileMessage(
+                "Error de acceso: " + response.error.message
+            );
+            return;
+        }
+
+        data = response.data;
+
+    } catch (error) {
+        console.error("Error al iniciar sesión:", error);
+        profileMessage(
+            "No se pudo verificar el acceso. Comprueba tu conexión."
+        );
         return;
     }
 
-    await loadProfile(data.user);
+    if (!data || !data.user) {
+        profileMessage(
+            "No se recibió la información de la cuenta."
+        );
+        return;
+    }
+
+    try {
+        await loadProfile(data.user);
+    } catch (error) {
+        console.error("Error al cargar el perfil:", error);
+        profileMessage(
+            "Acceso correcto, pero no se pudo completar la carga del perfil."
+        );
+    }
 }
 
 /* =================================
