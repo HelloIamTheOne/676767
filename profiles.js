@@ -147,11 +147,16 @@ async function loginProfile() {
 
         data = response.data;
 
-    } catch (error) {
+        } catch (error) {
         console.error("Error al iniciar sesión:", error);
+
         profileMessage(
-            "No se pudo verificar el acceso. Comprueba tu conexión."
+            "ERROR: " +
+            (error.name || "Desconocido") +
+            " — " +
+            (error.message || "Sin información adicional")
         );
+
         return;
     }
 
