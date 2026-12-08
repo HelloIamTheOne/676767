@@ -5027,6 +5027,35 @@ padding: clamp(20px, 4vw, 38px);
     animation: secret57Symbol 3s ease-in-out infinite;
 }
 
+
+.secret57-symbols::after {
+    content: "!?";
+    position: absolute;
+    top: 68%;
+    right: 9%;
+    color: #ff1717;
+    font-size: 29px;
+    font-weight: 900;
+    text-shadow:
+        0 0 8px #ff0000,
+        0 0 20px #ff2020;
+    animation: secret57Symbol 4s ease-in-out infinite 1.5s;
+}
+
+.secret57-scene::before {
+    content: "!?";
+    position: absolute;
+    top: 30%;
+    right: 2%;
+    color: #ff1717;
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 0 12px #ff0000;
+    animation: secret57Symbol 3.5s ease-in-out infinite 0.8s;
+    pointer-events: none;
+}
+
+
 @keyframes secret57Symbol {
     0%, 100% {
         opacity: 0;
