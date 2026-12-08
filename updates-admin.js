@@ -898,6 +898,23 @@ window.clearGithubCodePreview = function () {
    NAVEGACIÓN DE VISTA PREVIA
 ========================================= */
 
+window.switchGithubPreviewTab = function (tab) {
+    const editorPanel = document.getElementById("githubPreviewEditorPanel");
+    const resultPanel = document.getElementById("githubPreviewResultPanel");
+    const editorTab = document.getElementById("githubPreviewEditorTab");
+    const resultTab = document.getElementById("githubPreviewResultTab");
+
+    if (!editorPanel || !resultPanel || !editorTab || !resultTab) return;
+
+    const showEditor = tab === "editor";
+
+    editorPanel.classList.toggle("active", showEditor);
+    resultPanel.classList.toggle("active", !showEditor);
+
+    editorTab.classList.toggle("active", showEditor);
+    resultTab.classList.toggle("active", !showEditor);
+};
+
 window.openGithubCodePreview = function () {
     const elementsToHide = [
         "githubConsolePageHeader",
