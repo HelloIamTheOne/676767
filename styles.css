@@ -5249,6 +5249,31 @@ padding: clamp(20px, 4vw, 38px);
         inset 0 0 12px rgba(255, 30, 0, .2);
 }
 
+
+.secret57-sign-title {
+    animation: secret57TitleFlicker 2.8s ease-in-out infinite;
+}
+
+@keyframes secret57TitleFlicker {
+    0%, 100% {
+        opacity: 1;
+        text-shadow:
+            0 0 5px #ff0000,
+            0 0 15px #ff2020;
+    }
+    45% {
+        opacity: .75;
+        text-shadow: 0 0 3px #ff0000;
+    }
+    55% {
+        opacity: 1;
+        text-shadow:
+            0 0 9px #ff0000,
+            0 0 24px #ff2020;
+    }
+}
+
+
 .secret57-sign-title {
     margin-bottom: 12px;
     color: #ff2929;
