@@ -4156,3 +4156,168 @@ body.admin-mode #home #updatesEntryButton:hover {
         box-shadow: 0 0 14px currentColor;
     }
 }
+
+
+/* =========================================
+   VISTA PREVIA DE CÓDIGO — GITHUB CONSOLE
+========================================= */
+
+#githubConsolePreview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    margin: 25px 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(135, 206, 250, 0.12),
+            transparent 45%
+        ),
+        rgba(3, 12, 23, 0.94);
+    border: 1px solid rgba(135, 206, 250, 0.45);
+    border-radius: 16px;
+    box-shadow:
+        0 0 20px rgba(135, 206, 250, 0.10),
+        inset 0 0 25px rgba(135, 206, 250, 0.035);
+    color: #d9f2ff;
+    overflow: hidden;
+}
+
+.github-preview-header span {
+    color: #87CEFA;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.github-preview-header h2 {
+    margin: 8px 0;
+    color: #ffffff;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.github-preview-header p {
+    margin: 0;
+    color: #7898ad;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.github-preview-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.github-preview-toolbar label {
+    color: #87CEFA;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#githubPreviewLanguage {
+    min-height: 38px;
+    padding: 0 12px;
+    color: #d9f2ff;
+    background: #071827;
+    border: 1px solid #315a75;
+    border-radius: 7px;
+}
+
+.github-preview-toolbar button {
+    min-height: 38px;
+    padding: 0 14px;
+    color: #dff5ff;
+    background: rgba(21, 75, 105, 0.45);
+    border: 1px solid #87CEFA;
+    border-radius: 7px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.github-preview-toolbar button:hover {
+    background: rgba(135, 206, 250, 0.2);
+    box-shadow: 0 0 12px rgba(135, 206, 250, 0.35);
+}
+
+#githubPreviewCodeEditor {
+    width: 100%;
+    min-height: 260px;
+    padding: 16px;
+    box-sizing: border-box;
+    resize: vertical;
+    color: #bde7ff;
+    background: #020811;
+    border: 1px solid #23445c;
+    border-radius: 9px;
+    outline: none;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+#githubPreviewCodeEditor:focus {
+    border-color: #87CEFA;
+    box-shadow: 0 0 12px rgba(135, 206, 250, 0.15);
+}
+
+.github-preview-result-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #87CEFA;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#githubPreviewStatus {
+    color: #8ba9bd;
+}
+
+#githubPreviewFrame {
+    display: block;
+    width: 100%;
+    min-height: 320px;
+    background: #ffffff;
+    border: 1px solid rgba(135, 206, 250, 0.55);
+    border-radius: 9px;
+}
+
+.github-preview-warning {
+    margin: 0;
+    color: #6f91a8;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    #githubConsolePreview {
+        padding: 14px;
+    }
+
+    .github-preview-toolbar {
+        align-items: stretch;
+    }
+
+    .github-preview-toolbar button,
+    #githubPreviewLanguage {
+        flex: 1 1 100%;
+    }
+
+    #githubPreviewCodeEditor {
+        min-height: 220px;
+        font-size: 12px;
+    }
+
+    #githubPreviewFrame {
+        min-height: 260px;
+    }
+}
