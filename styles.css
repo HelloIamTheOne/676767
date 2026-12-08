@@ -4106,3 +4106,15 @@ body.admin-mode #home #updatesEntryButton:hover {
 #home .updates-entry-alert {
     right: 48px !important;
 }
+
+
+/* CENTRADO VERTICAL DE LA FLECHA */
+
+#home #updatesEntryButton::after {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#home #updatesEntryButton:hover::after {
+    transform: translate(4px, -50%);
+}
