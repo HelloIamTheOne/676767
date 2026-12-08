@@ -170,7 +170,35 @@ if (typeof window.updateLevel2UI === 'function') {
 
 
 
-function toggleLogin(){const _0x3d677c=_0xc299a,_0xcb7955=document[_0x3d677c(0x27d)]('loginPanel');_0xcb7955[_0x3d677c(0x24c)][_0x3d677c(0x21d)]=_0xcb7955['style'][_0x3d677c(0x21d)]==='block'?'none':_0x3d677c(0x241);}function loginMessage(_0x2a1397,_0x140c54=_0xc299a(0x25a)){const _0x1e3145=_0xc299a,_0x152420=document[_0x1e3145(0x27d)]('loginMessage');_0x152420[_0x1e3145(0x260)]=_0x2a1397,_0x152420['style'][_0x1e3145(0x22c)]=_0x140c54;}async function adminLogin(){const _0x31e6b9=_0xc299a,_0xc819e1=document[_0x31e6b9(0x27d)]('adminEmail')['value'],_0xf252ca=document[_0x31e6b9(0x27d)](_0x31e6b9(0x27e))['value'];if(_0xc819e1['trim']()[_0x31e6b9(0x28a)]()==='celeste'&&_0xf252ca[_0x31e6b9(0x1f1)]()['toLowerCase']()===_0x31e6b9(0x24b)){document[_0x31e6b9(0x27d)](_0x31e6b9(0x26e))[_0x31e6b9(0x234)]='',document['getElementById']('adminPassword')['value']='',document[_0x31e6b9(0x27d)](_0x31e6b9(0x261))['style'][_0x31e6b9(0x21d)]=_0x31e6b9(0x1f9),show(_0x31e6b9(0x227));return;}const _0x312a74=_0xc819e1['trim']();if(!_0x312a74||!_0xf252ca){loginMessage(_0x31e6b9(0x23e),_0x31e6b9(0x23c));return;}if(!db){loginMessage(_0x31e6b9(0x236),'#ff2020');return;}const _0x87d21d=document['getElementById']('loginButton');_0x87d21d['disabled']=!![],_0x87d21d[_0x31e6b9(0x260)]=_0x31e6b9(0x275),loginMessage('Conectando\x20con\x20Supabase...');try{const {data:_0xbbf9c2,error:_0x464536}=await db['auth'][_0x31e6b9(0x280)]({'email':_0x312a74,'password':_0xf252ca});if(_0x464536)throw _0x464536;if(!_0xbbf9c2[_0x31e6b9(0x232)]||_0xbbf9c2['user']['id']!==ADMIN_UID){const _0xb48302=_0xbbf9c2[_0x31e6b9(0x232)]?.['id']||_0x31e6b9(0x1fb);await db['auth'][_0x31e6b9(0x253)](),isAdmin=![],updateAdmin(),loginMessage('UID\x20INCORRECTO.\x20Cuenta:\x20'+_0xb48302+'\x20|\x20Administrador:\x20'+ADMIN_UID,_0x31e6b9(0x23c));return;}const {data:_0x51d526,error:_0x157717}=await db[_0x31e6b9(0x28b)][_0x31e6b9(0x274)]();if(_0x157717||_0x51d526[_0x31e6b9(0x232)]?.['id']!==ADMIN_UID){await db[_0x31e6b9(0x28b)][_0x31e6b9(0x253)](),isAdmin=![],updateAdmin(),loginMessage(_0x31e6b9(0x200),_0x31e6b9(0x23c));return;}isAdmin=!![],updateAdmin(),document[_0x31e6b9(0x27d)](_0x31e6b9(0x261))[_0x31e6b9(0x24c)][_0x31e6b9(0x21d)]=_0x31e6b9(0x1f9),document[_0x31e6b9(0x27d)](_0x31e6b9(0x27e))['value']='',await loadDocs(),alert('¡Administrador\x20activado!');}catch(_0x304e6f){loginMessage('Error:\x20'+_0x304e6f[_0x31e6b9(0x246)],'#ff2020');}finally{_0x87d21d['disabled']=![],_0x87d21d['textContent']=_0x31e6b9(0x257);}}async function logout(){const _0x31d590=_0xc299a;if(!db){alert('No\x20hay\x20conexión\x20con\x20Supabase.');return;}try{const {error:_0x18e573}=await db[_0x31d590(0x28b)]['signOut']();if(_0x18e573)throw _0x18e573;isAdmin=![],updateAdmin(),await loadDocs(),show(_0x31d590(0x27f)),alert(_0x31d590(0x25d));}catch(_0x52b535){alert('Error:\x20'+_0x52b535['message']);}}async function checkSession(){const _0x28ad03=_0xc299a;if(!db){isAdmin=![],updateAdmin(),document['getElementById'](_0x28ad03(0x25b))[_0x28ad03(0x260)]='No\x20se\x20pudo\x20conectar\x20con\x20Supabase.';return;}try{const {data:_0x46b6b8,error:_0x4d15ec}=await db[_0x28ad03(0x28b)]['getUser']();if(_0x4d15ec)throw _0x4d15ec;isAdmin=_0x46b6b8[_0x28ad03(0x232)]?.['id']===ADMIN_UID;}catch(_0x196ae1){console['error']('Error\x20verificando\x20sesión:',_0x196ae1),isAdmin=![];}updateAdmin(),await loadDocs();}db&&db['auth'][_0xc299a(0x215)]((_0xe76c13,_0x57d10a)=>{
+function toggleLogin(){const _0x3d677c=_0xc299a,_0xcb7955=document[_0x3d677c(0x27d)]('loginPanel');_0xcb7955[_0x3d677c(0x24c)][_0x3d677c(0x21d)]=_0xcb7955['style'][_0x3d677c(0x21d)]==='block'?'none':_0x3d677c(0x241);}function loginMessage(_0x2a1397,_0x140c54=_0xc299a(0x25a)){const _0x1e3145=_0xc299a,_0x152420=document[_0x1e3145(0x27d)]('loginMessage');_0x152420[_0x1e3145(0x260)]=_0x2a1397,_0x152420['style'][_0x1e3145(0x22c)]=_0x140c54;}async function adminLogin(){const _0x31e6b9=_0xc299a,_0xc819e1=document[_0x31e6b9(0x27d)]('adminEmail')['value'],_0xf252ca=document[_0x31e6b9(0x27d)](_0x31e6b9(0x27e))['value'];if(_0xc819e1['trim']()[_0x31e6b9(0x28a)]()==='celeste'&&_0xf252ca[_0x31e6b9(0x1f1)]()['toLowerCase']()===_0x31e6b9(0x24b)){document[_0x31e6b9(0x27d)](_0x31e6b9(0x26e))[_0x31e6b9(0x234)]='',document['getElementById']('adminPassword')['value']='',document[_0x31e6b9(0x27d)](_0x31e6b9(0x261))['style'][_0x31e6b9(0x21d)]=_0x31e6b9(0x1f9),show(_0x31e6b9(0x227));return;}const _0x312a74=_0xc819e1['trim']();if(!_0x312a74||!_0xf252ca){loginMessage(_0x31e6b9(0x23e),_0x31e6b9(0x23c));return;}if(!db){loginMessage(_0x31e6b9(0x236),'#ff2020');return;}const _0x87d21d=document['getElementById']('loginButton');_0x87d21d['disabled']=!![],_0x87d21d[_0x31e6b9(0x260)]=_0x31e6b9(0x275),loginMessage('Conectando\x20con\x20Supabase...');try{const {data:_0xbbf9c2,error:_0x464536}=await db['auth'][_0x31e6b9(0x280)]({'email':_0x312a74,'password':_0xf252ca});if(_0x464536)throw _0x464536;if(!_0xbbf9c2[_0x31e6b9(0x232)]||_0xbbf9c2['user']['id']!==ADMIN_UID){const _0xb48302=_0xbbf9c2[_0x31e6b9(0x232)]?.['id']||_0x31e6b9(0x1fb);await db['auth'][_0x31e6b9(0x253)](),isAdmin=![],updateAdmin(),loginMessage('UID\x20INCORRECTO.\x20Cuenta:\x20'+_0xb48302+'\x20|\x20Administrador:\x20'+ADMIN_UID,_0x31e6b9(0x23c));return;}const {data:_0x51d526,error:_0x157717}=await db[_0x31e6b9(0x28b)][_0x31e6b9(0x274)]();if(_0x157717||_0x51d526[_0x31e6b9(0x232)]?.['id']!==ADMIN_UID){await db[_0x31e6b9(0x28b)][_0x31e6b9(0x253)](),isAdmin=![],updateAdmin(),loginMessage(_0x31e6b9(0x200),_0x31e6b9(0x23c));return;}isAdmin=!![],updateAdmin(),document[_0x31e6b9(0x27d)](_0x31e6b9(0x261))[_0x31e6b9(0x24c)][_0x31e6b9(0x21d)]=_0x31e6b9(0x1f9),document[_0x31e6b9(0x27d)](_0x31e6b9(0x27e))['value']='',await loadDocs(),alert('¡Administrador\x20activado!');}catch(_0x304e6f){loginMessage('Error:\x20'+_0x304e6f[_0x31e6b9(0x246)],'#ff2020');}finally{_0x87d21d['disabled']=![],_0x87d21d['textContent']=_0x31e6b9(0x257);}}async function logout(){const _0x31d590=_0xc299a;if(!db){alert('No\x20hay\x20conexión\x20con\x20Supabase.');return;}try{const {error:_0x18e573}=await db[_0x31d590(0x28b)]['signOut']();if(_0x18e573)throw _0x18e573;isAdmin=![],updateAdmin(),await loadDocs(),show(_0x31d590(0x27f)),alert(_0x31d590(0x25d));}catch(_0x52b535){alert('Error:\x20'+_0x52b535['message']);}} 
+async function checkSession() {
+  if (!db) {
+    isAdmin = false;
+    updateAdmin();
+    document.getElementById('loginMessage').textContent =
+      'No se pudo conectar con Supabase.';
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.getUser();
+
+    if (error) throw error;
+
+    if (isPasswordRecovery) {
+      isAdmin = false;
+    } else {
+      isAdmin = data.user?.id === ADMIN_UID;
+    }
+
+  } catch (error) {
+    console.error('Error verificando sesión:', error);
+    isAdmin = false;
+  }
+
+  updateAdmin();
+  await loadDocs();}
+db&&db['auth'][_0xc299a(0x215)]((_0xe76c13,_0x57d10a)=>{
 
   if (_0xe76c13 === 'PASSWORD_RECOVERY') {
     isPasswordRecovery = true;
