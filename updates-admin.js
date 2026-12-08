@@ -736,6 +736,7 @@ if (technicalDetails) {
         }
 
         const viewerKey = await getViewerKey();
+        if (version !== refreshVersion) return;
         if (!viewerKey) {
     alertElement.hidden = true;
     return;
