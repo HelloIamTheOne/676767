@@ -4601,6 +4601,12 @@ padding: clamp(20px, 4vw, 38px);
         min-width: 110px;
     }
 
+    #githubPreviewLanguage {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
     .github-preview-result-header {
         align-items: flex-start;
         flex-direction: column;
