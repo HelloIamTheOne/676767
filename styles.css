@@ -4422,6 +4422,14 @@ padding: clamp(20px, 4vw, 38px);
     box-shadow: 0 0 18px rgba(135, 206, 250, 0.22);
 }
 
+.github-preview-toolbar button:active {
+    transform: scale(0.96);
+    background: rgba(135, 206, 250, 0.28);
+    box-shadow:
+        0 0 22px rgba(135, 206, 250, 0.30),
+        inset 0 0 10px rgba(135, 206, 250, 0.12);
+}
+
 #githubPreviewCodeEditor {
     display: block;
     width: 100%;
