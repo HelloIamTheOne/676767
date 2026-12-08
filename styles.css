@@ -3730,3 +3730,8 @@ body.admin-mode #accountCodeDescription {
         padding: 20px 4px 12px;
     }
 }
+
+#accountCodeClose {
+    top: 10px;
+    right: 10px;
+}
