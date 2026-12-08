@@ -1120,6 +1120,7 @@ if (profileArea) {
         window.currentProfile = null;
         window.currentProfileUser = null;
         window.currentUserSettings = {};
+        clearAccountCodeData();
 
         profileHistory = [];
         window.profileHistoryReady = false;
