@@ -1005,26 +1005,47 @@
 <!-- VISTA PREVIA DE CÓDIGO -->
 <section id="githubConsolePreview" style="display:none">
 
-    <header class="github-preview-header">
-        <div>
-            <span>CODE TERMINAL / LABORATORIO</span>
-            <h2>VISTA PREVIA DE CÓDIGO</h2>
-            <p>ENTORNO DE PRUEBAS INDEPENDIENTE</p>
-        </div>
-    </header>
+    
+<header class="github-preview-header">
+    <div>
+        <span class="github-preview-kicker">CODE TERMINAL / LABORATORIO</span>
+        <h2>VISTA PREVIA DE CÓDIGO</h2>
+        <p>ENTORNO DE PRUEBAS INDEPENDIENTE</p>
+    </div>
 
-<button
-    type="button"
-    onclick="closeGithubCodePreview()"
->
-    VOLVER A LA CONSOLA
-</button>
+    <button
+        type="button"
+        class="github-preview-back"
+        onclick="closeGithubCodePreview()"
+    >
+        ← VOLVER
+    </button>
+</header>
+
+<nav class="github-preview-tabs">
+    <button
+        type="button"
+        id="githubPreviewEditorTab"
+        class="github-preview-tab active"
+        onclick="switchGithubPreviewTab('editor')"
+    >
+        <span>01</span> EDITOR
+    </button>
+
+    <button
+        type="button"
+        id="githubPreviewResultTab"
+        class="github-preview-tab"
+        onclick="switchGithubPreviewTab('preview')"
+    >
+        <span>02</span> VISTA PREVIA
+    </button>
+</nav>
+
+<div id="githubPreviewEditorPanel" class="github-preview-panel active">
 
     <div class="github-preview-toolbar">
-
-        <label for="githubPreviewLanguage">
-            LENGUAJE
-        </label>
+        <label for="githubPreviewLanguage">LENGUAJE</label>
 
         <select id="githubPreviewLanguage">
             <option value="html">HTML</option>
@@ -1036,31 +1057,28 @@
             <option value="other">Otro</option>
         </select>
 
-        <button
-            type="button"
-            onclick="runGithubCodePreview()"
-        >
-            EJECUTAR VISTA PREVIA
+        <button type="button" onclick="runGithubCodePreview()">
+            EJECUTAR
         </button>
 
-        <button
-            type="button"
-            onclick="clearGithubCodePreview()"
-        >
+        <button type="button" onclick="clearGithubCodePreview()">
             LIMPIAR
         </button>
-
     </div>
 
     <textarea
         id="githubPreviewCodeEditor"
         spellcheck="false"
         autocomplete="off"
-        placeholder="Pega aquí el nuevo código..."
+        placeholder="// Escribe o pega aquí tu código..."
     ></textarea>
 
+</div>
+
+<div id="githubPreviewResultPanel" class="github-preview-panel">
+
     <div class="github-preview-result-header">
-        <span>RESULTADO</span>
+        <span>RESULTADO DE EJECUCIÓN</span>
         <span id="githubPreviewStatus">ESPERANDO CÓDIGO</span>
     </div>
 
@@ -1071,9 +1089,11 @@
         referrerpolicy="no-referrer"
     ></iframe>
 
-    <p class="github-preview-warning">
+        <p class="github-preview-warning">
         ENTORNO AISLADO · LOS CAMBIOS NO SE APLICAN AL SITIO REAL.
     </p>
+
+</div>
 
 </section>
 
