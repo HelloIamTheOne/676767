@@ -669,6 +669,8 @@ if (technicalDetails) {
 
     const STORAGE_PREFIX = "archivo_updates_seen_";
 
+       let refreshVersion = 0;
+
     async function getViewerKey() {
         const { data } = await profileDB.auth.getUser();
 
@@ -721,8 +723,12 @@ if (technicalDetails) {
     return true;
 }
 
-    async function refreshUpdatesAlert() {
+        async function refreshUpdatesAlert() {
+        const version = ++refreshVersion;
+
         const latest = await getLatestUpdate();
+
+        if (version !== refreshVersion) return;
 
         if (!latest) {
             alertElement.hidden = true;
