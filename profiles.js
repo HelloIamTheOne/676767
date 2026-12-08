@@ -3118,3 +3118,82 @@ document.addEventListener("keydown", function (event) {
         window.closeAccountCodeWindow();
     }
 });
+
+/* =================================
+   CÓDIGO DE CUENTA KC
+================================= */
+
+window.currentAccountCode = null;
+
+async function loadAccountCode() {
+    const user = window.currentProfileUser;
+    const display = document.getElementById("accountCodeDisplay");
+    const description = document.getElementById("accountCodeDescription");
+
+    if (!user) return;
+
+    if (display) display.textContent = "CARGANDO CÓDIGO...";
+
+    try {
+        const { data, error } = await profileDB
+            .from("account_codes")
+            .select("account_code, highest_level")
+            .eq("user_id", user.id)
+            .single();
+
+        if (error) throw error;
+
+        if (
+            !data ||
+            typeof data.account_code !== "string" ||
+            !/^KC-\d{4}-\d{4}$/.test(data.account_code) ||
+            !Number.isInteger(data.highest_level) ||
+            data.highest_level < 1 ||
+            data.highest_level > 5
+        ) {
+            throw new Error("Los datos del Código de Cuenta no son válidos.");
+        }
+
+        window.currentAccountCode = {
+            account_code: data.account_code,
+            highest_level: data.highest_level
+        };
+
+        if (display) display.textContent = data.account_code;
+
+        if (description) {
+            description.textContent =
+                "CLASIFICACIÓN HISTÓRICA: KC" + data.highest_level;
+        }
+
+    } catch (error) {
+        console.error("Error cargando Código de Cuenta:", error);
+        window.currentAccountCode = null;
+
+        if (display) {
+            display.textContent = "CÓDIGO NO DISPONIBLE";
+        }
+
+        if (description) {
+            description.textContent =
+                "No se pudo consultar el Código de Cuenta. Inténtalo nuevamente.";
+        }
+    }
+}
+
+function clearAccountCodeData() {
+    window.currentAccountCode = null;
+
+    const display = document.getElementById("accountCodeDisplay");
+    const description = document.getElementById("accountCodeDescription");
+
+    if (display) display.textContent = "CARGANDO CÓDIGO...";
+
+    if (description) {
+        description.textContent = "Código identificador de esta cuenta.";
+    }
+
+    if (typeof window.closeAccountCodeWindow === "function") {
+        window.closeAccountCodeWindow();
+    }
+}
