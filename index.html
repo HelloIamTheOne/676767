@@ -1119,13 +1119,63 @@
 <h2 class="secret-title">Hølä, müy prøbåblēméntê nô tē ãçüērdës dè mí.</h2>
 <p class="secret-text">¡Fēlïcîdãdês pôr llégår hãstá åcä! Tê fãltån pør dêscübrìr døs sêcrétõs más.</p>
 <div class="secret-math">(5 + 7 - 4)</div>
+
 <button class="secret-return" onclick="show('home')">Regresar a la página normal</button>
 <br>
 <br>
 <button class="secret-question" onclick="secretCheck()">???</button>
 <div id="secretMessage">
 </div>
+
+<!-- ENTRADA OCULTA A LA NUEVA SECCIÓN -->
+<button
+    type="button"
+    id="secret57Trigger"
+    class="secret57-trigger"
+    aria-label="Entrada secreta"
+></button>
+
 </section>
+
+<!-- NUEVA SECCIÓN SECRETA -->
+<section id="secret57" class="page">
+
+    <div class="secret57-symbols" aria-hidden="true"></div>
+
+    <div class="secret57-scene">
+
+        <div class="secret57-chain secret57-chain-left"></div>
+        <div class="secret57-chain secret57-chain-right"></div>
+
+        <div class="secret57-sign">
+            <div class="secret57-sign-title">???</div>
+
+            <div class="secret57-sign-message">
+                ¡Bîëñv3nìdõ, èxplørãdôr!<br>
+                Párëcê qūê hås ëncøntrådø mï sécrêtó<br>
+                ¿Pōdrîás æyüdårmē cøn ûn pëquēñø fåvör?
+            </div>
+        </div>
+
+        <div class="secret57-fire-area">
+
+            <div class="secret57-fire-ring"></div>
+            <div class="secret57-burn"></div>
+
+            <input
+                type="text"
+                id="secret57Input"
+                class="secret57-input"
+                autocomplete="off"
+                aria-label="Espacio de escritura"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
 <section id="secret2" class="page">
 <button class="secret2-trigger" onclick="startSecret2Challenge()" aria-label="Abrir reto">?</button>
 <h2 class="secret2-title">ARCHIVO CELESTE</h2>
