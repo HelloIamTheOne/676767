@@ -232,6 +232,10 @@ db&&db['auth'][_0xc299a(0x215)]((_0xe76c13,_0x57d10a)=>{
     isAdmin = _0x57d10a?.[_0xc299a(0x232)]?.['id'] === ADMIN_UID;
   updateAdmin();
 
+if (typeof window.updateLevel2UI === "function") {
+  window.updateLevel2UI();
+}
+
   window.dispatchEvent(
     new Event("admin-session-ready")
   );
