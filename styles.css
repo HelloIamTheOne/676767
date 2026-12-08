@@ -4073,3 +4073,29 @@ body.admin-mode #home #updatesEntryButton:hover {
         inset 0 0 18px rgba(135, 206, 250, .1),
         0 0 20px rgba(135, 206, 250, .22);
 }
+
+
+/* CENTRADO DEL NOMBRE DEL REGISTRO */
+
+#home #updatesEntryButton {
+    justify-content: center;
+    text-align: center;
+    padding-left: 58px;
+    padding-right: 58px;
+}
+
+#home #updatesEntryButton::before {
+    position: absolute;
+    left: 18px;
+}
+
+#home #updatesEntryButton::after {
+    position: absolute;
+    right: 18px;
+    margin-left: 0;
+}
+
+#home .updates-entry-wrap.has-alert #updatesEntryButton {
+    padding-left: 58px;
+    padding-right: 58px;
+}
