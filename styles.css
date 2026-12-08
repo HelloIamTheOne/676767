@@ -57,7 +57,7 @@ body.admin-mode #restorePanel {
 
 .updates-entry-alert {
     position: absolute;
-    right: 12px;
+    right: 48px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 1.25em;
