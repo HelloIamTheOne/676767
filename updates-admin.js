@@ -927,12 +927,18 @@ window.switchGithubPreviewTab = function (tab) {
     resultTab.classList.toggle("active", !showEditor);
 
     if (tab === "preview") {
-        const alert = document.getElementById("githubPreviewPendingAlert");
+    const alert = document.getElementById("githubPreviewPendingAlert");
+    const tabAlert = document.getElementById("githubPreviewTabPendingAlert");
 
-        if (alert) {
-            alert.hidden = true;
-        }
+    if (alert) {
+        alert.hidden = true;
     }
+
+    if (tabAlert) {
+        tabAlert.hidden = true;
+    }
+}
+
 };
 
 window.openGithubCodePreview = function () {
