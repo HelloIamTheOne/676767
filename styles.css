@@ -4459,6 +4459,31 @@ padding: clamp(20px, 4vw, 38px);
         inset 0 0 30px rgba(0, 0, 0, 0.3);
 }
 
+#githubPreviewCodeEditor::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+#githubPreviewCodeEditor::-webkit-scrollbar-track {
+    background: rgba(1, 12, 23, 0.85);
+    border-radius: 10px;
+}
+
+#githubPreviewCodeEditor::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #87cefa,
+        #267da8
+    );
+
+    border: 2px solid rgba(1, 12, 23, 0.85);
+    border-radius: 10px;
+}
+
+#githubPreviewCodeEditor::-webkit-scrollbar-thumb:hover {
+    background: #b5e7ff;
+}
+
 .github-preview-result-header {
     display: flex;
     align-items: center;
