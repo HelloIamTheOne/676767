@@ -892,3 +892,50 @@ window.clearGithubCodePreview = function () {
     if (frame) frame.srcdoc = "";
     if (status) status.textContent = "ESPERANDO CÓDIGO";
 };
+
+
+/* =========================================
+   NAVEGACIÓN DE VISTA PREVIA
+========================================= */
+
+window.openGithubCodePreview = function () {
+    const elementsToHide = [
+        "githubConsolePageHeader",
+        "githubConsolePageTopbar",
+        "githubConsolePageWorkspace",
+        "githubConsolePageStatus"
+    ];
+
+    elementsToHide.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = "none";
+    });
+
+    const preview = document.getElementById("githubConsolePreview");
+
+    if (preview) {
+        preview.style.display = "flex";
+        preview.scrollIntoView({ block: "start" });
+    }
+};
+
+
+window.closeGithubCodePreview = function () {
+    const preview = document.getElementById("githubConsolePreview");
+
+    if (preview) {
+        preview.style.display = "none";
+    }
+
+    const elementsToShow = [
+        "githubConsolePageHeader",
+        "githubConsolePageTopbar",
+        "githubConsolePageWorkspace",
+        "githubConsolePageStatus"
+    ];
+
+    elementsToShow.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = "";
+    });
+};
