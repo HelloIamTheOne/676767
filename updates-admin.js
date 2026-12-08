@@ -695,9 +695,12 @@ if (technicalDetails) {
     }
 
     function applyAlertColor() {
-    if (window.profileHistoryReady !== true) return;
-
-    alertElement.className = "updates-entry-alert";
+    if (
+        window.profileHistoryReady !== true ||
+        typeof window.getProfileClassificationLevel !== "function"
+    ) {
+        return false;
+    }
 
     const level = window.getProfileClassificationLevel();
 
@@ -708,9 +711,14 @@ if (technicalDetails) {
         5: "level-5"
     };
 
-    if (colors[level]) {
-        alertElement.classList.add(colors[level]);
-    }
+    const colorClass = colors[level];
+
+    if (!colorClass) return false;
+
+    alertElement.className = "updates-entry-alert";
+    alertElement.classList.add(colorClass);
+
+    return true;
 }
 
     async function refreshUpdatesAlert() {
