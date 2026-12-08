@@ -1068,6 +1068,7 @@ async function logoutProfile() {
         window.currentProfile = null;
         window.currentProfileUser = null;
         window.currentUserSettings = {};
+        clearAccountCodeData();
 
         window.closeUserSettingsWindow();
         renderUpdatesCustomFilterButton();
