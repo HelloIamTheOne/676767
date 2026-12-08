@@ -5460,6 +5460,25 @@ padding: clamp(20px, 4vw, 38px);
     box-shadow: 0 0 12px rgba(255, 35, 0, .45);
 }
 
+
+.secret57-input {
+    animation: secret57InputGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes secret57InputGlow {
+    from {
+        border-color: rgba(255, 65, 25, .4);
+        box-shadow: 0 0 6px rgba(255, 35, 0, .25);
+    }
+    to {
+        border-color: #ff2929;
+        box-shadow:
+            0 0 12px rgba(255, 35, 0, .8),
+            0 0 22px rgba(255, 0, 0, .4);
+    }
+}
+
+
 /* ENTRADA CAMUFLADA */
 
 .secret57-trigger {
