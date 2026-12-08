@@ -880,13 +880,14 @@ window.runGithubCodePreview = function () {
 
     frame.srcdoc = previewHTML;
     status.textContent = "VISTA PREVIA GENERADA";
-};
 
 const alert = document.getElementById("githubPreviewPendingAlert");
 
 if (alert) {
     alert.hidden = false;
 }
+
+};
 
 window.clearGithubCodePreview = function () {
     const editor = document.getElementById("githubPreviewCodeEditor");
