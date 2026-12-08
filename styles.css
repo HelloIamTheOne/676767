@@ -4366,7 +4366,9 @@ padding: clamp(20px, 4vw, 38px);
 .github-preview-toolbar label {
     color: #87cefa;
     font-size: 10px;
+    font-weight: 800;
     letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(135, 206, 250, 0.35);
 }
 
 #githubPreviewLanguage {
