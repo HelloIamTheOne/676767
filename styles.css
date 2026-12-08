@@ -4272,6 +4272,12 @@ padding: clamp(20px, 4vw, 38px);
         0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
+.github-preview-back:active {
+    transform: scale(0.97);
+    background: rgba(135, 206, 250, 0.28);
+    box-shadow: 0 0 20px rgba(135, 206, 250, 0.25);
+}
+
 .github-preview-tabs {
     display: flex;
     gap: 10px;
