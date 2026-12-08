@@ -5362,6 +5362,25 @@ padding: clamp(20px, 4vw, 38px);
     to { transform: rotate(360deg); }
 }
 
+
+.secret57-fire-ring {
+    animation:
+        secret57FireRotate 7s linear infinite,
+        secret57RingPulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes secret57RingPulse {
+    from {
+        scale: .96;
+        filter: brightness(.8);
+    }
+    to {
+        scale: 1.04;
+        filter: brightness(1.35);
+    }
+}
+
+
 /* CENTRO QUEMADO */
 
 .secret57-burn {
