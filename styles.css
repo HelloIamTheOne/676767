@@ -3174,8 +3174,9 @@ body.admin-mode #userProfileMenu
 @keyframes accountOptionEnter {
     from {
         opacity: 0;
-        transform: translateY(9px);
+        transform: translateY(6px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
