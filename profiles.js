@@ -497,10 +497,6 @@ window.profileHistoryReady = true;
     }
 }
 
-window.dispatchEvent(
-    new Event("profile-history-loaded")
-);
-
 window.recordSecretUnlock = async function(secretKey) {
     if (!PROFILE_SECRETS[secretKey]) {
         alert("Error: secreto no reconocido.");
