@@ -2419,3 +2419,63 @@ window.diagnoseGithubConsoleTabs = function () {
         " | RENDER: " +
         (typeof window.renderGithubConsoleTabs);
 };
+
+
+async function saveRecoveredAdminPassword() {
+  const password = document.getElementById('newAdminPassword').value;
+  const confirmation = document.getElementById('confirmAdminPassword').value;
+  const message = document.getElementById('passwordRecoveryMessage');
+  const button = document.getElementById('saveAdminPasswordButton');
+
+  message.textContent = '';
+
+  if (password.length < 8) {
+    message.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+    return;
+  }
+
+  if (password !== confirmation) {
+    message.textContent = 'Las contraseñas no coinciden.';
+    return;
+  }
+
+  if (!db) {
+    message.textContent = 'No se pudo conectar con Supabase.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Actualizando contraseña...';
+
+  try {
+    const { error } = await db.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+
+    const { error: signOutError } = await db.auth.signOut();
+
+    if (signOutError) throw signOutError;
+
+    isAdmin = false;
+    updateAdmin();
+    isPasswordRecovery = false;
+
+    document.getElementById('passwordRecoveryPanel').style.display = 'none';
+    document.getElementById('loginPanel').style.display = 'block';
+
+    document.getElementById('newAdminPassword').value = '';
+    document.getElementById('confirmAdminPassword').value = '';
+    document.getElementById('adminPassword').value = '';
+
+    document.getElementById('loginMessage').textContent =
+      'Contraseña actualizada. Inicia sesión con tu nueva contraseña.';
+
+  } catch (error) {
+    message.textContent =
+      'No se pudo actualizar la contraseña: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
