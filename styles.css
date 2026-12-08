@@ -3078,6 +3078,25 @@ body.admin-mode #userProfileMenu
     pointer-events: none;
 }
 
+#userProfileMenu .profile-menu-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(57,255,20,.65),
+        transparent
+    );
+
+    box-shadow: 0 0 9px rgba(57,255,20,.35);
+    pointer-events: none;
+}
+
 #userProfileMenu .profile-menu-code {
     display: block;
     margin-bottom: 8px;
