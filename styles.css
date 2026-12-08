@@ -3908,3 +3908,38 @@ body.admin-mode #home .home-main-button:hover {
         inset 0 0 18px rgba(135, 206, 250, .1),
         0 0 20px rgba(135, 206, 250, .22);
 }
+
+
+/* BOTÓN CUENTA DE USUARIO */
+
+#home .account-button {
+    border-color: rgba(57, 255, 20, .65);
+    box-shadow:
+        inset 0 0 18px rgba(57, 255, 20, .045),
+        0 0 12px rgba(57, 255, 20, .09);
+}
+
+#home .account-button .home-button-icon {
+    color: #39ff14;
+    background: rgba(57, 255, 20, .09);
+}
+
+#home .account-button:hover {
+    box-shadow:
+        inset 0 0 18px rgba(57, 255, 20, .08),
+        0 0 18px rgba(57, 255, 20, .18);
+}
+
+/* MODO ADMINISTRADOR */
+
+body.admin-mode #home .account-button {
+    border-color: rgba(135, 206, 250, .7);
+    box-shadow:
+        inset 0 0 18px rgba(135, 206, 250, .06),
+        0 0 14px rgba(135, 206, 250, .13);
+}
+
+body.admin-mode #home .account-button .home-button-icon {
+    color: #87cefa;
+    background: rgba(135, 206, 250, .1);
+}
