@@ -2531,7 +2531,7 @@ async function requestAdminPasswordRecovery() {
 
   try {
     const { error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: 'https://helloiamtheone.github.io/XD/'
+      redirectTo: 'https://helloiamtheone.github.io/676767/'
     });
 
     if (error) throw error;
