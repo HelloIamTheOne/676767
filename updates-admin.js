@@ -706,6 +706,12 @@ if (technicalDetails) {
 
     const level = window.getProfileClassificationLevel();
 
+button.style.setProperty(
+    "display",
+    level >= 2 ? "inline-flex" : "none",
+    "important"
+);
+
     const colors = {
         2: "level-2",
         3: "level-3",
