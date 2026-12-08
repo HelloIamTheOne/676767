@@ -3943,3 +3943,133 @@ body.admin-mode #home .account-button .home-button-icon {
     color: #87cefa;
     background: rgba(135, 206, 250, .1);
 }
+
+
+/* BOTÓN REGISTRO DE ACTUALIZACIONES */
+
+#home .updates-entry-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(310px, calc(100% - 36px));
+    margin: 14px auto;
+}
+
+#home #updatesEntryButton {
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 62px;
+    margin: 0;
+    padding: 0 18px;
+
+    color: #e8faff;
+    background: rgba(8, 18, 25, .88);
+    border: 1px solid rgba(33, 207, 255, .7);
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-align: left;
+
+    box-shadow:
+        inset 0 0 18px rgba(33, 207, 255, .05),
+        0 0 13px rgba(33, 207, 255, .12);
+
+    transition:
+        transform .18s ease,
+        background .18s ease,
+        box-shadow .18s ease;
+}
+
+/* ICONO */
+
+#home #updatesEntryButton::before {
+    content: "▤";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    color: #21cfff;
+    background: rgba(33, 207, 255, .1);
+    border-radius: 8px;
+    font-size: 21px;
+}
+
+/* FLECHA */
+
+#home #updatesEntryButton::after {
+    content: "›";
+    margin-left: auto;
+    color: #21cfff;
+    font-size: 25px;
+    opacity: .7;
+    transition: transform .18s ease, opacity .18s ease;
+}
+
+/* ESPACIO PARA LA SEÑAL */
+
+#home .updates-entry-wrap.has-alert #updatesEntryButton {
+    padding-right: 58px;
+}
+
+/* INTERACCIÓN */
+
+#home #updatesEntryButton:hover {
+    transform: translateY(-2px);
+    background: rgba(10, 29, 40, .96);
+    box-shadow:
+        inset 0 0 18px rgba(33, 207, 255, .09),
+        0 0 19px rgba(33, 207, 255, .2);
+}
+
+#home #updatesEntryButton:hover::after {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+#home #updatesEntryButton:active {
+    transform: scale(.97);
+    filter: brightness(1.2);
+}
+
+/* SEÑAL */
+
+#home .updates-entry-alert {
+    z-index: 2;
+    right: 12px;
+}
+
+/* MODO ADMINISTRADOR */
+
+body.admin-mode #home #updatesEntryButton {
+    color: #d9f1ff;
+    background: rgba(5, 20, 34, .9);
+    border-color: rgba(135, 206, 250, .75);
+
+    box-shadow:
+        inset 0 0 18px rgba(135, 206, 250, .06),
+        0 0 14px rgba(135, 206, 250, .14);
+}
+
+body.admin-mode #home #updatesEntryButton::before,
+body.admin-mode #home #updatesEntryButton::after {
+    color: #87cefa;
+}
+
+body.admin-mode #home #updatesEntryButton::before {
+    background: rgba(135, 206, 250, .1);
+}
+
+body.admin-mode #home #updatesEntryButton:hover {
+    background: rgba(12, 35, 53, .96);
+    box-shadow:
+        inset 0 0 18px rgba(135, 206, 250, .1),
+        0 0 20px rgba(135, 206, 250, .22);
+}
