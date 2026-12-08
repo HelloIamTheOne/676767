@@ -5373,6 +5373,24 @@ padding: clamp(20px, 4vw, 38px);
         secret57SignGlow 3s ease-in-out infinite alternate;
 }
 
+
+@keyframes secret57SignSwing {
+    0%, 100% {
+        transform: rotateX(5deg) rotateZ(-1deg) translateY(0);
+    }
+    50% {
+        transform: rotateX(5deg) rotateZ(1deg) translateY(-3px);
+    }
+}
+
+.secret57-sign {
+    animation:
+        secret57SignFloat 4s ease-in-out infinite,
+        secret57SignGlow 3s ease-in-out infinite alternate,
+        secret57SignSwing 5s ease-in-out infinite;
+}
+
+
 @keyframes secret57SignGlow {
     from {
         filter: brightness(.85);
