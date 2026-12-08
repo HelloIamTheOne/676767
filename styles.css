@@ -4118,3 +4118,41 @@ body.admin-mode #home #updatesEntryButton:hover {
 #home #updatesEntryButton:hover::after {
     transform: translate(4px, -50%);
 }
+
+
+/* INSIGNIA ANIMADA DEL REGISTRO */
+
+#home .updates-entry-alert {
+    top: 0;
+    right: 0 !important;
+    transform: translate(25%, -35%);
+
+    z-index: 5;
+    padding: 3px 9px;
+
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1;
+
+    background: rgba(5, 15, 24, .96);
+    border: 1px solid currentColor;
+    border-radius: 8px;
+
+    animation: updatesBadgeMotion 1.8s ease-in-out infinite;
+}
+
+@keyframes updatesBadgeMotion {
+    0%, 100% {
+        transform: translate(25%, -35%) translateY(0) scale(1);
+        filter: brightness(1);
+        text-shadow: 0 0 5px currentColor;
+        box-shadow: 0 0 6px currentColor;
+    }
+
+    50% {
+        transform: translate(25%, -35%) translateY(-3px) scale(1.08);
+        filter: brightness(1.5);
+        text-shadow: 0 0 12px currentColor;
+        box-shadow: 0 0 14px currentColor;
+    }
+}
