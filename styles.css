@@ -4490,41 +4490,42 @@ padding: clamp(20px, 4vw, 38px);
         border-radius: 16px;
     }
 
-    .github-preview-header {
+        .github-preview-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .github-preview-back {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .github-preview-tabs {
+        gap: 6px;
+    }
+
+    .github-preview-tab {
+        padding: 13px 8px;
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .github-preview-toolbar {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .github-preview-toolbar button {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    .github-preview-result-header {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .github-preview-tabs {
-        gap: 5px;
+    #githubPreviewStatus {
+        text-align: left;
     }
-
-    .github-preview-tab {
-        padding: 12px 8px;
-        font-size: 11px;
-    }
-
-    .github-preview-toolbar {
-        align-items: stretch;
-    }
-
-    .github-preview-toolbar button,
-    #githubPreviewLanguage {
-        flex: 1 1 100%;
-    }
-
-    #githubPreviewCodeEditor {
-        min-height: 48vh;
-        font-size: 12px;
-    }
-
-        #githubPreviewFrame {
-        height: 75vh;
-        min-height: 520px;
-        border-radius: 12px;
-    }
-
-    .github-preview-result-header {
-        flex-direction: column;
-    }
-}
