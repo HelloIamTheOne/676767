@@ -4301,20 +4301,6 @@ padding: clamp(20px, 4vw, 38px);
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.github-preview-tab span {
-    color: #87cefa;
-    margin-right: 8px;
-}
-
-.github-preview-tab.active {
-    background: rgba(135, 206, 250, 0.14);
-    border-color: rgba(135, 206, 250, 0.42);
-    color: #e6f8ff;
-    box-shadow:
-        0 0 18px rgba(80, 190, 255, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
 .github-preview-panel {
     display: none;
     flex-direction: column;
