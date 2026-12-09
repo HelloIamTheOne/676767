@@ -5786,10 +5786,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(.55) sepia(.5);
     }
     100% {
-        transform: translate(145px, 145px) rotate(24deg);
+        transform: translate(95px, 100px) rotate(20deg);
         filter: brightness(.28) sepia(.8);
     }
 }
+
 
 /* APARICIÓN DEL MENSAJE */
 
