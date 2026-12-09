@@ -5714,3 +5714,12 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     font-size: 30px;
 }
 
+
+/* SECRET 57 — DESACTIVAR SIGNOS CSS ANTIGUOS */
+
+.secret57-symbols::before,
+.secret57-symbols::after,
+.secret57-scene::before {
+    content: none;
+    display: none;
+}
