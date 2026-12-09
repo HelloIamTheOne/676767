@@ -2668,3 +2668,24 @@ async function requestAdminPasswordRecovery() {
     window.addEventListener("resize", detectSecret57DisplayMode);
     window.addEventListener("orientationchange", detectSecret57DisplayMode);
 })();
+
+
+/* SECRET 57 — TOCAR Y REAPARECER SIGNOS */
+
+(function () {
+    document.addEventListener("click", function (event) {
+        const symbol = event.target.closest(
+            "#secret57 .secret57-floating-symbol, #secret57 .secret57-extra-symbol"
+        );
+
+        if (!symbol || symbol.classList.contains("secret57-touched")) {
+            return;
+        }
+
+        symbol.classList.add("secret57-touched");
+
+        setTimeout(function () {
+            symbol.classList.remove("secret57-touched");
+        }, 1400);
+    });
+})();
