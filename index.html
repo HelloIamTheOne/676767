@@ -557,7 +557,35 @@ window.addEventListener('unhandledrejection', function(e) {
 </div>
 </div>
 
-<div id="documents">Cargando documentos...</div>
+
+<div id="diagnosticsEntry" class="adminOnly">
+  <button type="button" onclick="toggleDiagnosticsCenter()">
+    ✦ CENTRO DE DIAGNÓSTICO ✦
+  </button>
+</div>
+
+<div id="diagnosticsOverlay" style="display:none">
+  <div id="diagnosticsWindow">
+    <h2>✧ CENTRO DE DIAGNÓSTICO ✧</h2>
+    <p>SISTEMA DE MANTENIMIENTO · NIVEL 5</p>
+
+    <div id="diagnosticsStatus">
+      SISTEMA EN ESPERA
+    </div>
+
+    <button type="button" onclick="runDiagnosticsTest()">
+      PROBAR JAVASCRIPT
+    </button>
+
+    <div id="diagnosticsResults">
+      Esperando comprobaciones...
+    </div>
+
+    <button type="button" onclick="closeDiagnosticsCenter()">
+      CERRAR CENTRO
+    </button>
+  </div>
+</div>
 <button class="blue" onclick="show('home')">Regresar</button>
 <div style="margin-top:50px;padding:20px">
 <button class="green" onclick="toggleLogin()">Administrador</button>
