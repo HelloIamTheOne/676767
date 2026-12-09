@@ -5628,9 +5628,6 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-sign.resolved {
     animation: secret57SignShutdown 1.5s ease-in forwards;
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
 }
 
 .secret57-sign.resolved::before,
@@ -5666,7 +5663,6 @@ padding: clamp(20px, 4vw, 38px);
         background: transparent;
         border-color: transparent;
         box-shadow: none;
-        filter: brightness(0);
     }
 }
 
