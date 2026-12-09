@@ -2644,3 +2644,33 @@ async function requestAdminPasswordRecovery() {
         attributeFilter: ["class", "style"]
     });
 })();
+
+
+/* DETECCIÓN DE MODO COMPUTADORA EN TELÉFONOS */
+
+(function () {
+    const isMobileDevice =
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) &&
+        navigator.maxTouchPoints > 0;
+
+    function detectSecret57DisplayMode() {
+        const desktopView = window.innerWidth >= 700;
+
+        document.body.classList.toggle(
+            "secret57-desktop-phone",
+            isMobileDevice && desktopView
+        );
+    }
+
+    detectSecret57DisplayMode();
+
+    window.addEventListener(
+        "resize",
+        detectSecret57DisplayMode
+    );
+
+    window.addEventListener(
+        "orientationchange",
+        detectSecret57DisplayMode
+    );
+})();
