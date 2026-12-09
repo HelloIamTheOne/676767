@@ -577,6 +577,17 @@ window.addEventListener('unhandledrejection', function(e) {
   </div>
 </div>
 
+
+<div id="connectionDiagnostics" class="diagnostics-module">
+  <h3>PRUEBAS DE CONEXIÓN</h3>
+  <button type="button" onclick="runConnectionDiagnostics()">
+    VERIFICAR SUPABASE
+  </button>
+  <div id="connectionDiagnosticsResults">
+    Esperando verificación...
+  </div>
+</div>
+
       
     <div id="jsTestPanel" class="adminOnly">
   <button id="testJS">PROBAR JAVASCRIPT</button>
