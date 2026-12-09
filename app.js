@@ -2690,7 +2690,8 @@ async function requestAdminPasswordRecovery() {
             return;
         }
 
-        symbol.classList.add("secret57-touched");
+        symbol.style.animationDelay = "0s";
+symbol.classList.add("secret57-touched");
 
         setTimeout(function () {
             symbol.classList.remove("secret57-touched");
