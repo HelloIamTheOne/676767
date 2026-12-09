@@ -2881,6 +2881,22 @@ window.addEventListener('error', function (event) {
     });
 });
 
+window.addEventListener('unhandledrejection', function (event) {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    const reason = event.reason;
+
+    window.diagnosticErrorLog.push({
+        message: 'Error asíncrono: ' +
+            (reason && reason.message
+                ? reason.message
+                : String(reason || 'Error desconocido')),
+        file: 'Promesa no controlada',
+        line: 0,
+        time: new Date().toLocaleTimeString()
+    });
+});
+
 window.renderDiagnosticErrors = function () {
     if (!document.body.classList.contains('admin-mode')) return;
 
