@@ -2779,18 +2779,33 @@ async function requestAdminPasswordRecovery() {
 
 
 
+
 window.toggleDiagnosticsCenter = function () {
     if (!document.body.classList.contains('admin-mode')) return;
 
     const overlay = document.getElementById('diagnosticsOverlay');
-    if (!overlay) return;
+    const panel = document.getElementById('diagnosticsWindow');
+
+    if (!overlay || !panel) return;
+
+    overlay.classList.remove('closing');
+    panel.classList.remove('closing');
 
     overlay.style.display = 'flex';
 };
 
 window.closeDiagnosticsCenter = function () {
     const overlay = document.getElementById('diagnosticsOverlay');
-    if (!overlay) return;
+    const panel = document.getElementById('diagnosticsWindow');
 
-    overlay.style.display = 'none';
+    if (!overlay || !panel || overlay.style.display === 'none') return;
+
+    overlay.classList.add('closing');
+    panel.classList.add('closing');
+
+    setTimeout(function () {
+        overlay.style.display = 'none';
+        overlay.classList.remove('closing');
+        panel.classList.remove('closing');
+    }, 450);
 };
