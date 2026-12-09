@@ -2951,29 +2951,92 @@ window.clearDiagnosticErrors = function () {
 };
 
 
-/* TRAMPA DEL SECRETO 57 */
 
+/* TRAMPA Y RESOLUCIÓN DEL SECRETO 57 */
+
+window.secret57Resolved = false;
 
 window.activateSecret57Trap = function () {
     const button = document.getElementById('secret57TrapButton');
     const dialogue = document.getElementById('secret57TrapDialogue');
 
-    if (!button || !dialogue || button.disabled) return;
+    if (!button || !dialogue) return;
 
-    // FASE 1: IGNición Y COMBUSTIÓN
+    // Si el secreto ya fue resuelto, VOLVER regresa a la sección anterior.
+    if (window.secret57Resolved) {
+        if (typeof window.show === 'function') {
+            window.show('secret');
+        }
+        return;
+    }
+
+    if (button.disabled) return;
+
     button.disabled = true;
     button.classList.add('burning');
 
-    // FASE 2: EL FUEGO CONSUME EL BOTÓN
     setTimeout(function () {
         button.classList.remove('burning');
         button.classList.add('burned');
 
-        // FASE 3: EL BOTÓN TERMINA DE CONVERTIRSE EN CENIZAS
         setTimeout(function () {
-            // FASE 4: APARECE EL MENSAJE
             dialogue.classList.add('visible');
         }, 800);
 
     }, 2200);
+};
+
+
+window.submitSecret57Code = function () {
+    const input = document.getElementById('secret57Input');
+    const submit = document.getElementById('secret57Submit');
+    const sign = document.querySelector('#secret57 .secret57-sign');
+    const finalMessage = document.getElementById('secret57FinalMessage');
+    const trapButton = document.getElementById('secret57TrapButton');
+    const dialogue = document.getElementById('secret57TrapDialogue');
+
+    if (
+        !input || !submit || !sign ||
+        !finalMessage || !trapButton || !dialogue ||
+        window.secret57Resolved
+    ) return;
+
+    if (input.value.trim() !== '875798') {
+        input.classList.add('invalid');
+
+        setTimeout(function () {
+            input.classList.remove('invalid');
+        }, 700);
+
+        return;
+    }
+
+    // El código es correcto: comienza la resolución.
+    window.secret57Resolved = true;
+
+    input.disabled = true;
+    submit.disabled = true;
+
+    sign.classList.add('resolved');
+    finalMessage.classList.add('visible');
+
+    // Comprobar si el diálogo de la trampa ya apareció.
+    if (dialogue.classList.contains('visible')) {
+        dialogue.classList.add('secret57-dialogue-burning');
+
+        setTimeout(function () {
+            dialogue.classList.remove('visible');
+            dialogue.classList.remove('secret57-dialogue-burning');
+            dialogue.classList.add('secret57-dialogue-gone');
+
+            trapButton.classList.remove('burned');
+            trapButton.classList.add('secret57-return-restored');
+            trapButton.disabled = false;
+        }, 1300);
+
+    } else {
+        // Si el diálogo no apareció, la trampa queda desactivada.
+        trapButton.disabled = true;
+        trapButton.classList.add('burned');
+    }
 };
