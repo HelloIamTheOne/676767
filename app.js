@@ -2949,3 +2949,26 @@ window.clearDiagnosticErrors = function () {
         results.textContent = 'Registro limpiado.';
     }
 };
+
+
+/* TRAMPA DEL SECRETO 57 */
+
+window.activateSecret57Trap = function () {
+    const button = document.getElementById('secret57TrapButton');
+    const dialogue = document.getElementById('secret57TrapDialogue');
+
+    if (!button || !dialogue || button.disabled) return;
+
+    // Bloquear el botón inmediatamente.
+    button.disabled = true;
+    button.classList.add('burning');
+
+    // Terminar la animación de fuego y dejar el botón quemado.
+    setTimeout(function () {
+        button.classList.remove('burning');
+        button.classList.add('burned');
+
+        // Mostrar el diálogo de la entidad desconocida.
+        dialogue.classList.add('visible');
+    }, 1100);
+};
