@@ -6101,3 +6101,32 @@ body.secret57-desktop-phone #secret57 .secret57-input {
         backdrop-filter: blur(0);
     }
 }
+
+
+
+/* MÓDULOS DEL CENTRO DE DIAGNÓSTICO */
+
+.diagnostics-module {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid rgba(135,206,250,.4);
+    border-radius: 14px;
+    background: rgba(135,206,250,.06);
+    box-shadow: inset 0 0 18px rgba(0,140,255,.06);
+}
+
+.diagnostics-module h3 {
+    color: #87CEFA;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #008cff;
+}
+
+.diagnostic-ok {
+    color: #8dffc2;
+    text-shadow: 0 0 8px rgba(57,255,140,.35);
+}
+
+.diagnostic-error {
+    color: #ff8585;
+    text-shadow: 0 0 8px rgba(255,50,50,.35);
+}
