@@ -2574,45 +2574,11 @@ async function requestAdminPasswordRecovery() {
     const originalShow = window.show;
 
     window.areSecret57CodesVisible = function () {
-        const code87 = document.getElementById("profile87");
-        const code57 = document.getElementById("appearanceSecretCode57");
-
-        const profileTime = document.getElementById("profileTime");
-        const settingsOverlay = document.getElementById("userSettingsOverlay");
-
-        function isActuallyVisible(element) {
-            if (!element || element.getClientRects().length === 0) {
-                return false;
-            }
-
-            let current = element;
-
-            while (current && current !== document.documentElement) {
-                const style = getComputedStyle(current);
-
-                if (
-                    style.display === "none" ||
-                    style.visibility === "hidden" ||
-                    Number(style.opacity) === 0
-                ) {
-                    return false;
-                }
-
-                current = current.parentElement;
-            }
-
-            return true;
-        }
-
-        return Boolean(
-            profileTime &&
-            profileTime.classList.contains("active") &&
-            settingsOverlay &&
-            settingsOverlay.classList.contains("open") &&
-            isActuallyVisible(code87) &&
-            isActuallyVisible(code57)
-        );
-    };
+    return (
+        typeof window.areSecret57CodesUnlocked === "function" &&
+        window.areSecret57CodesUnlocked()
+    );
+};
 
     window.show = function (id) {
         if (id === "secret57") {
