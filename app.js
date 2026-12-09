@@ -2980,8 +2980,10 @@ window.activateSecret57Trap = function () {
         button.classList.add('burned');
 
         setTimeout(function () {
-            dialogue.classList.add('visible');
-        }, 800);
+    if (window.secret57Resolved) return;
+
+    dialogue.classList.add('visible');
+}, 800);
 
     }, 2200);
 };
