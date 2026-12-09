@@ -1342,6 +1342,10 @@ const nextSettings = {
 
     window.currentUserSettings = nextSettings;
 
+window.dispatchEvent(
+    new Event("profile-settings-updated")
+);
+
     if (category === "cards") {
     applyUserCardSettings();
 }
