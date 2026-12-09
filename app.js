@@ -2650,8 +2650,6 @@ async function requestAdminPasswordRecovery() {
             }
         });
     }
-})();
-
 
     const secret57Observer = new MutationObserver(function () {
         const section = document.getElementById("secret57");
@@ -2671,3 +2669,4 @@ async function requestAdminPasswordRecovery() {
         attributes: true,
         attributeFilter: ["class", "style"]
     });
+})();
