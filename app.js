@@ -2691,14 +2691,14 @@ async function requestAdminPasswordRecovery() {
     }
 
     function resetCode98() {
-        touchCount = 0;
-        code98Revealed = false;
+    touchCount = 0;
+    code98Revealed = false;
 
-        if (overlay) {
-            overlay.classList.remove("active");
-            overlay.setAttribute("aria-hidden", "true");
-        }
+    if (overlay && overlay.classList.contains("active")) {
+        overlay.classList.remove("active");
+        overlay.setAttribute("aria-hidden", "true");
     }
+}
 
     function checkAccess() {
         if (!hasAccess()) {
