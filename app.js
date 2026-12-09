@@ -2953,22 +2953,27 @@ window.clearDiagnosticErrors = function () {
 
 /* TRAMPA DEL SECRETO 57 */
 
+
 window.activateSecret57Trap = function () {
     const button = document.getElementById('secret57TrapButton');
     const dialogue = document.getElementById('secret57TrapDialogue');
 
     if (!button || !dialogue || button.disabled) return;
 
-    // Bloquear el botón inmediatamente.
+    // FASE 1: IGNición Y COMBUSTIÓN
     button.disabled = true;
     button.classList.add('burning');
 
-    // Terminar la animación de fuego y dejar el botón quemado.
+    // FASE 2: EL FUEGO CONSUME EL BOTÓN
     setTimeout(function () {
         button.classList.remove('burning');
         button.classList.add('burned');
 
-        // Mostrar el diálogo de la entidad desconocida.
-        dialogue.classList.add('visible');
-    }, 1100);
+        // FASE 3: EL BOTÓN TERMINA DE CONVERTIRSE EN CENIZAS
+        setTimeout(function () {
+            // FASE 4: APARECE EL MENSAJE
+            dialogue.classList.add('visible');
+        }, 800);
+
+    }, 2200);
 };
