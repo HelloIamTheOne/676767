@@ -5399,9 +5399,11 @@ padding: clamp(20px, 4vw, 38px);
     position: relative;
 }
 
-.secret57-scene.resolved .secret57-sign,
+.secret57-scene.resolved .secret57-sign {
+    margin: 0;
+}
+
 .secret57-scene.resolved .secret57-fire-area {
-    grid-area: secret57-stack;
     margin: 0;
 }
 
