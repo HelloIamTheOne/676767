@@ -5786,3 +5786,166 @@ body.secret57-desktop-phone #secret57 .secret57-input {
         transform: scale(2.3);
     }
 }
+
+
+
+/* SECRET 57 — REVELACIÓN DEL CÓDIGO 98 */
+
+#secret57Code98 {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(20, 90, 140, .32),
+            rgba(0, 5, 15, .96) 72%
+        );
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+#secret57Code98.active {
+    display: flex;
+    animation: secret57Code98Background .8s ease both;
+}
+
+.secret57-code98-content {
+    position: relative;
+    width: min(440px, 92vw);
+    padding: 42px 20px;
+    text-align: center;
+    border: 1px solid rgba(135, 206, 250, .75);
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12, 35, 58, .96),
+            rgba(2, 10, 23, .98)
+        );
+    box-shadow:
+        0 0 18px rgba(135, 206, 250, .5),
+        0 0 55px rgba(30, 144, 255, .35),
+        inset 0 0 30px rgba(135, 206, 250, .12);
+    animation: secret57Code98Entrance 1.1s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.secret57-code98-content::before,
+.secret57-code98-content::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d8f3ff;
+    box-shadow:
+        0 0 8px #87CEFA,
+        0 0 20px #87CEFA,
+        0 0 35px #00bfff;
+    animation: secret57Code98Spark 1.8s ease-in-out infinite alternate;
+}
+
+.secret57-code98-content::before {
+    top: 18px;
+    left: 22px;
+}
+
+.secret57-code98-content::after {
+    right: 22px;
+    bottom: 18px;
+    animation-delay: .8s;
+}
+
+.secret57-code98-label {
+    color: #b9e7ff;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #87CEFA;
+}
+
+.secret57-code98-number {
+    margin: 12px 0;
+    color: #87CEFA;
+    font-size: clamp(100px, 28vw, 165px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #87CEFA,
+        0 0 38px #00bfff,
+        0 0 75px rgba(0, 150, 255, .9);
+    animation: secret57Code98Pulse 2s ease-in-out infinite alternate;
+}
+
+.secret57-code98-subtitle {
+    color: #e0f5ff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 8px #87CEFA,
+        0 0 18px #00bfff;
+}
+
+@keyframes secret57Code98Background {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(9px);
+    }
+}
+
+@keyframes secret57Code98Entrance {
+    0% {
+        opacity: 0;
+        transform: scale(.45) translateY(35px);
+        filter: blur(12px);
+    }
+    70% {
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes secret57Code98Pulse {
+    from {
+        filter: brightness(.85);
+        text-shadow:
+            0 0 8px #ffffff,
+            0 0 18px #87CEFA,
+            0 0 38px #00bfff;
+    }
+    to {
+        filter: brightness(1.4);
+        text-shadow:
+            0 0 12px #ffffff,
+            0 0 30px #87CEFA,
+            0 0 65px #00bfff,
+            0 0 100px #1e90ff;
+    }
+}
+
+@keyframes secret57Code98Spark {
+    from {
+        opacity: .25;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
