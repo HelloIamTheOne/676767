@@ -2706,6 +2706,10 @@ async function requestAdminPasswordRecovery() {
     }
 }
 
+window.closeSecret57Code98 = function () {
+    resetCode98();
+};
+
     function checkAccess() {
         if (!hasAccess()) {
             resetCode98();
