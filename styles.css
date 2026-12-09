@@ -5822,12 +5822,12 @@ padding: clamp(20px, 4vw, 38px);
     from {
         opacity: .7;
         filter: brightness(.8);
-        transform: scale(.98);
+        transform: translate(-50%, -50%) scale(.98);
     }
     to {
         opacity: 1;
         filter: brightness(1.4);
-        transform: scale(1.02);
+        transform: translate(-50%, -50%) scale(1.02);
     }
 }
 
