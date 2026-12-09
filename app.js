@@ -2625,7 +2625,15 @@ async function requestAdminPasswordRecovery() {
             section.classList.contains("active") &&
             !window.areSecret57CodesVisible()
         ) {
-            originalShow("secret");
+                        const originalRecordSecretUnlock = window.recordSecretUnlock;
+
+            window.recordSecretUnlock = function () {};
+
+            try {
+                originalShow("secret");
+            } finally {
+                window.recordSecretUnlock = originalRecordSecretUnlock;
+            }
         }
     });
 
