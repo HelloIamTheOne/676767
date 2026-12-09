@@ -5699,3 +5699,20 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     height: 100px;
     font-size: 30px;
 }
+
+
+/* DIAGNÓSTICO TEMPORAL SECRET 57 */
+
+body.secret57-desktop-phone::after {
+    content: "MODO ESPECIAL ACTIVO";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 999999;
+    padding: 10px 14px;
+    background: #03101b;
+    color: #87CEFA;
+    border: 2px solid #87CEFA;
+    font-size: 14px;
+    font-weight: bold;
+}
