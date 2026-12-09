@@ -2991,12 +2991,13 @@ window.submitSecret57Code = function () {
     const input = document.getElementById('secret57Input');
     const submit = document.getElementById('secret57Submit');
     const sign = document.querySelector('#secret57 .secret57-sign');
+const scene = document.querySelector('#secret57 .secret57-scene');
     const finalMessage = document.getElementById('secret57FinalMessage');
     const trapButton = document.getElementById('secret57TrapButton');
     const dialogue = document.getElementById('secret57TrapDialogue');
 
     if (
-        !input || !submit || !sign ||
+        !input || !submit || !sign || || !scene ||
         !finalMessage || !trapButton || !dialogue ||
         window.secret57Resolved
     ) return;
@@ -3018,6 +3019,7 @@ window.submitSecret57Code = function () {
     submit.disabled = true;
 
     sign.classList.add('resolved');
+    scene.classList.add('resolved');
     finalMessage.classList.add('visible');
 
     // Comprobar si el diálogo de la trampa ya apareció.
