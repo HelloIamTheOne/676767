@@ -6067,41 +6067,38 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 
 
 
-/* ANIMACIÓN DE SALIDA */
+
+/* ANIMACIÓN DE SALIDA RÁPIDA */
 
 #diagnosticsOverlay.closing {
-    animation: diagnosticsOverlayExit .25s ease forwards;
+    animation: diagnosticsOverlayExit .14s ease-in forwards;
+    pointer-events: none;
 }
 
 #diagnosticsWindow.closing {
-    animation: diagnosticsExit .25s ease forwards;
+    animation: diagnosticsExit .14s ease-in forwards;
     pointer-events: none;
 }
 
 @keyframes diagnosticsExit {
-    0% {
+    from {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0);
     }
-    100% {
+    to {
         opacity: 0;
-        transform: scale(.82) translateY(20px);
-        filter: blur(10px);
+        transform: scale(.94) translateY(6px);
     }
 }
 
 @keyframes diagnosticsOverlayExit {
     from {
         opacity: 1;
-        backdrop-filter: blur(12px);
     }
     to {
         opacity: 0;
-        backdrop-filter: blur(0);
     }
 }
-
 
 
 /* MÓDULOS DEL CENTRO DE DIAGNÓSTICO */
