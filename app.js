@@ -486,7 +486,13 @@ if (typeof window.updateLevel2UI === "function") {
     }
     document.body.classList.remove('secret3-mode','secret3-final-mode');
     if(typeof originalShow==='function') originalShow(id);
-    if(id==='updates') window.prepareUpdatesPage();
+
+// Cargar documentos al entrar, tanto para usuarios normales como administradores.
+if(id==='docs' && typeof loadDocs==='function'){
+  loadDocs();
+}
+
+if(id==='updates') window.prepareUpdatesPage();
   };
 
   function level2Decoded(){return localStorage.getItem('level2Decoded')==='true';}
