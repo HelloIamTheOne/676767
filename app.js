@@ -2682,10 +2682,14 @@ async function requestAdminPasswordRecovery() {
 
         const section = document.getElementById("secret57");
 
-        diagnostic.textContent =
-            "ANCHO: " + window.innerWidth +
-            " | TOUCH: " + navigator.maxTouchPoints +
-            " | EVENTO TÁCTIL: " + ("ontouchstart" in window);
+        const scene = document.querySelector("#secret57 .secret57-scene");
+const sceneStyle = scene ? getComputedStyle(scene) : null;
+
+diagnostic.textContent =
+    "ANCHO: " + window.innerWidth +
+    " | CLASE: " + document.body.classList.contains("secret57-desktop-phone") +
+    " | ESCENA: " + (sceneStyle ? sceneStyle.width : "NO ENCONTRADA") +
+    " | LETRA: " + (sceneStyle ? sceneStyle.fontSize : "NO ENCONTRADA");
 
         diagnostic.style.display =
             section &&
