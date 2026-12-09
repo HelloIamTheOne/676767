@@ -2650,24 +2650,16 @@ async function requestAdminPasswordRecovery() {
 /* DETECCIÓN DE MODO COMPUTADORA EN TELÉFONOS */
 
 (function () {
-    const hasTouch =
-        navigator.maxTouchPoints > 0 ||
-        "ontouchstart" in window;
-
-    const screenShortSide = Math.min(
-        screen.width,
-        screen.height
-    );
-
-    const isPhoneDevice =
-        hasTouch && screenShortSide <= 700;
-
     function detectSecret57DisplayMode() {
+        const hasTouch =
+            navigator.maxTouchPoints > 0 ||
+            "ontouchstart" in window;
+
         const desktopView = window.innerWidth >= 700;
 
         document.body.classList.toggle(
             "secret57-desktop-phone",
-            isPhoneDevice && desktopView
+            hasTouch && desktopView
         );
     }
 
