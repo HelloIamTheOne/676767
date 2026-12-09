@@ -6200,3 +6200,150 @@ body.secret57-desktop-phone #secret57 .secret57-input {
                     0 0 42px rgba(0,191,255,.85);
     }
 }
+
+
+
+/* TRAMPA DEL SECRETO 57 */
+
+.secret57-trap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 65px auto 45px;
+    padding: 15px;
+    text-align: center;
+    isolation: isolate;
+}
+
+.secret57-trap-button {
+    position: relative;
+    display: block;
+    margin: 0 auto;
+    min-width: 190px;
+    padding: 15px 32px;
+    overflow: visible;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    border: 1px solid #ff4545;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #390909, #100303);
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, .35),
+        inset 0 0 12px rgba(255, 40, 40, .12);
+    text-shadow: 0 0 9px #ff3333;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.secret57-trap-button::before,
+.secret57-trap-button::after {
+    content: "";
+    position: absolute;
+    inset: -9px -5px;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.secret57-trap-button.burning::before {
+    opacity: 1;
+    background:
+        radial-gradient(ellipse at 20% 100%, #ffea00 0%, #ff6a00 35%, transparent 70%),
+        radial-gradient(ellipse at 50% 100%, #fff000 0%, #ff3300 45%, transparent 72%),
+        radial-gradient(ellipse at 80% 100%, #ffcc00 0%, #ff3c00 40%, transparent 70%);
+    filter: blur(5px);
+    animation: secret57TrapFlames .45s ease-in-out infinite alternate;
+}
+
+.secret57-trap-button.burning::after {
+    opacity: 1;
+    background: linear-gradient(0deg, rgba(255, 80, 0, .65), transparent 75%);
+    animation: secret57TrapSmoke .8s ease-out forwards;
+}
+
+.secret57-trap-button.burned {
+    color: #777;
+    border-color: #292020;
+    background: linear-gradient(145deg, #171313, #050505);
+    box-shadow: inset 0 0 20px #000;
+    text-shadow: none;
+    cursor: not-allowed;
+    animation: secret57TrapChar .7s ease forwards;
+}
+
+.secret57-trap-dialogue {
+    margin: 25px auto 0;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px) scale(.96);
+    border: 1px solid rgba(255, 30, 30, .65);
+    border-radius: 12px;
+    background: rgba(15, 0, 0, .94);
+    box-shadow:
+        0 0 18px rgba(255, 0, 0, .25),
+        inset 0 0 18px rgba(255, 0, 0, .08);
+}
+
+.secret57-trap-dialogue.visible {
+    visibility: visible;
+    animation: secret57TrapDialogue .35s ease-out forwards;
+}
+
+.secret57-trap-speaker {
+    margin-bottom: 9px;
+    color: #ff1717;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.secret57-trap-message {
+    color: #ff5555;
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 8px #ff0000,
+        0 0 20px rgba(255, 0, 0, .7);
+}
+
+@keyframes secret57TrapFlames {
+    from {
+        transform: scaleY(.8) scaleX(.95);
+        filter: blur(4px);
+    }
+    to {
+        transform: scaleY(1.2) scaleX(1.08);
+        filter: blur(7px);
+    }
+}
+
+@keyframes secret57TrapSmoke {
+    from {
+        opacity: .8;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+}
+
+@keyframes secret57TrapChar {
+    to {
+        filter: grayscale(1) brightness(.45);
+        transform: scale(.96);
+    }
+}
+
+@keyframes secret57TrapDialogue {
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+}
