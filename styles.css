@@ -5723,3 +5723,13 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     content: none;
     display: none;
 }
+
+
+/* SECRET 57 — SIGNOS INTERACTIVOS */
+
+.secret57-floating-symbol,
+.secret57-fire-area .secret57-extra-symbol {
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+}
