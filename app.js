@@ -2999,10 +2999,10 @@ const scene = document.querySelector('#secret57 .secret57-scene');
     const dialogue = document.getElementById('secret57TrapDialogue');
 
     if (
-        !input || !submit || !sign || || !scene ||
-        !finalMessage || !trapButton || !dialogue ||
-        window.secret57Resolved
-    ) return;
+    !input || !submit || !sign || !scene ||
+    !finalMessage || !trapButton || !dialogue ||
+    window.secret57Resolved
+) return;
 
     if (input.value.trim() !== '875798') {
         input.classList.add('invalid');
