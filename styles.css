@@ -6070,11 +6070,11 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 /* ANIMACIÓN DE SALIDA */
 
 #diagnosticsOverlay.closing {
-    animation: diagnosticsOverlayExit .45s ease forwards;
+    animation: diagnosticsOverlayExit .25s ease forwards;
 }
 
 #diagnosticsWindow.closing {
-    animation: diagnosticsExit .45s ease forwards;
+    animation: diagnosticsExit .25s ease forwards;
     pointer-events: none;
 }
 
