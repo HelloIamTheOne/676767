@@ -2647,27 +2647,9 @@ async function requestAdminPasswordRecovery() {
 
 
 
-/* DETECCIÓN Y DIAGNÓSTICO SECRET 57 */
+ /* DETECCIÓN SECRET 57 — TELÉFONOS EN MODO ESCRITORIO */
 
 (function () {
-    const diagnostic = document.createElement("div");
-
-    diagnostic.style.cssText = `
-        position: fixed;
-        top: 10px;
-        left: 10px;
-        z-index: 999999;
-        padding: 10px;
-        background: #03101b;
-        color: #87CEFA;
-        border: 2px solid #87CEFA;
-        font-size: 13px;
-        font-weight: bold;
-        display: none;
-    `;
-
-    document.body.appendChild(diagnostic);
-
     function detectSecret57DisplayMode() {
         const hasTouch =
             navigator.maxTouchPoints > 0 ||
@@ -2679,43 +2661,10 @@ async function requestAdminPasswordRecovery() {
             "secret57-desktop-phone",
             hasTouch && desktopView
         );
-
-        const section = document.getElementById("secret57");
-
-        const scene = document.querySelector("#secret57 .secret57-scene");
-const sign = document.querySelector("#secret57 .secret57-sign");
-const title = document.querySelector("#secret57 .secret57-sign-title");
-
-const sceneStyle = scene ? getComputedStyle(scene) : null;
-const signStyle = sign ? getComputedStyle(sign) : null;
-const titleStyle = title ? getComputedStyle(title) : null;
-
-diagnostic.textContent =
-    "ANCHO: " + window.innerWidth +
-    " | CLASE: " + document.body.classList.contains("secret57-desktop-phone") +
-    " | ESCENA: " + (sceneStyle ? sceneStyle.width : "NO") +
-    " | CARTEL: " + (signStyle ? signStyle.width : "NO") +
-    " | TITULO: " + (titleStyle ? titleStyle.fontSize : "NO");
-
-        diagnostic.style.display =
-            section &&
-            section.classList.contains("active") &&
-            desktopView
-                ? "block"
-                : "none";
     }
 
     detectSecret57DisplayMode();
 
     window.addEventListener("resize", detectSecret57DisplayMode);
     window.addEventListener("orientationchange", detectSecret57DisplayMode);
-
-    const section = document.getElementById("secret57");
-
-    if (section) {
-        new MutationObserver(detectSecret57DisplayMode).observe(
-            section,
-            { attributes: true, attributeFilter: ["class"] }
-        );
-    }
 })();
