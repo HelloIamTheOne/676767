@@ -2651,3 +2651,23 @@ async function requestAdminPasswordRecovery() {
         });
     }
 })();
+
+
+    const secret57Observer = new MutationObserver(function () {
+        const section = document.getElementById("secret57");
+
+        if (
+            section &&
+            section.classList.contains("active") &&
+            !window.areSecret57CodesVisible()
+        ) {
+            originalShow("secret");
+        }
+    });
+
+    secret57Observer.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["class", "style"]
+    });
