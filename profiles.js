@@ -895,6 +895,37 @@ function renderProfile87() {
 }
 
 /* =================================
+   COMPROBACIÓN DE CÓDIGOS SECRETOS 87 Y 57
+================================= */
+
+window.areSecret57CodesUnlocked = function () {
+    if (!window.profileHistoryReady) return false;
+
+    const pending = getPendingSecretUnlocks();
+
+    const secret2Count =
+        profileHistory.filter(item =>
+            item.secret_key === "secret2"
+        ).length +
+        pending.filter(item =>
+            item.secretKey === "secret2"
+        ).length;
+
+    const appearance =
+        window.currentUserSettings?.appearance || {};
+
+    const code87Unlocked = secret2Count >= 8;
+
+    const code57Unlocked =
+        appearance.shadow === 89 &&
+        appearance.glow === 89 &&
+        appearance.backgroundOpacity === 89 &&
+        appearance.effects === 89;
+
+    return code87Unlocked && code57Unlocked;
+};
+
+/* =================================
    SECCIÓN NIVELES
 ================================= */
 
