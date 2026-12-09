@@ -5478,7 +5478,10 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-fire-area .secret57-extra-symbol {
-    z-index: 4;
+    z-index: 10;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
 .secret57-floating-symbol {
