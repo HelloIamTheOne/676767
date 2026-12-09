@@ -6144,3 +6144,59 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     box-sizing: border-box;
     margin: 22px 0;
 }
+
+
+
+/* BOTÓN MÁGICO VOLVER — CÓDIGO 98 */
+
+.secret57-code98-back {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 32px auto 0;
+    padding: 13px 30px;
+    min-width: 175px;
+    color: #eaf9ff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    border: 1px solid #87CEFA;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(30, 144, 255, .38),
+        rgba(0, 30, 65, .85)
+    );
+    box-shadow:
+        0 0 12px #87CEFA,
+        0 0 28px rgba(0, 191, 255, .65),
+        inset 0 0 12px rgba(135, 206, 250, .25);
+    text-shadow: 0 0 10px #87CEFA;
+    cursor: pointer;
+    animation: secret98BackFloat 2s ease-in-out infinite;
+    transition: .25s ease;
+}
+
+.secret57-code98-back span {
+    font-size: 19px;
+}
+
+.secret57-code98-back:active {
+    transform: scale(.93);
+    box-shadow: 0 0 35px #00bfff;
+}
+
+@keyframes secret98BackFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 12px #87CEFA,
+                    0 0 28px rgba(0,191,255,.55);
+    }
+    50% {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px #87CEFA,
+                    0 0 42px rgba(0,191,255,.85);
+    }
+}
