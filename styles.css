@@ -5733,3 +5733,26 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     cursor: pointer;
     touch-action: manipulation;
 }
+
+
+/* SECRET 57 — DESVANECIMIENTO AL TOCAR */
+
+.secret57-floating-symbol.secret57-touched,
+.secret57-fire-area .secret57-extra-symbol.secret57-touched {
+    animation: secret57Collect .45s ease forwards !important;
+    pointer-events: none;
+}
+
+@keyframes secret57Collect {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(.2) rotate(35deg);
+        filter: blur(8px);
+    }
+}
