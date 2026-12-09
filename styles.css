@@ -4676,6 +4676,8 @@ padding: clamp(20px, 4vw, 38px);
         text-align: left;
     }
 
+}
+
 /* INDICADOR DE VISTA PREVIA PENDIENTE */
 
 #githubConsolePreviewAccess {
