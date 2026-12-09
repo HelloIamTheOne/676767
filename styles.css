@@ -5392,28 +5392,43 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 
-/* AROS REVELADOS TRAS LA DESTRUCCIÓN DEL CARTEL */
+/* SUPERPOSICIÓN DEL CARTEL Y LOS AROS */
 
-.secret57-sign.resolved ~ .secret57-fire-area {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 1;
-    width: 230px;
-    height: 230px;
-    max-width: 85vw;
+.secret57-scene.resolved {
+    display: grid;
+    grid-template-areas: "secret57-stack";
+    align-items: center;
+    justify-items: center;
+}
+
+.secret57-scene.resolved .secret57-sign,
+.secret57-scene.resolved .secret57-fire-area {
+    grid-area: secret57-stack;
     margin: 0;
-    transform: translate(-50%, -50%);
+}
+
+.secret57-scene.resolved .secret57-fire-area {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+    width: min(420px, 90vw);
+    height: min(420px, 90vw);
+    max-width: none;
+    transform: none;
     pointer-events: none;
 }
 
-.secret57-sign.resolved ~ .secret57-fire-area .secret57-input,
-.secret57-sign.resolved ~ .secret57-fire-area .secret57-submit,
-.secret57-sign.resolved ~ .secret57-fire-area .secret57-extra-symbol {
+.secret57-scene.resolved .secret57-sign {
+    z-index: 2;
+}
+
+.secret57-scene.resolved .secret57-fire-area .secret57-input,
+.secret57-scene.resolved .secret57-fire-area .secret57-submit,
+.secret57-scene.resolved .secret57-fire-area .secret57-extra-symbol {
     opacity: 0;
     visibility: hidden;
 }
-
 
 .secret57-fire-ring {
     position: absolute;
