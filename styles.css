@@ -5623,6 +5623,114 @@ padding: clamp(20px, 4vw, 38px);
     display: block;
 }
 
+
+/* RESOLUCIÓN DEL CARTEL — SECRETO 57 */
+
+.secret57-sign.resolved {
+    animation: secret57SignShutdown 1.5s ease-in forwards;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.secret57-sign.resolved::before,
+.secret57-sign.resolved::after {
+    animation: none;
+    opacity: 0;
+}
+
+.secret57-sign.resolved .secret57-sign-title {
+    animation: secret57SignHalfLeft 1.3s ease-in forwards;
+}
+
+.secret57-sign.resolved .secret57-sign-message {
+    animation: secret57SignHalfRight 1.3s ease-in forwards;
+}
+
+.secret57-sign.resolved .secret57-final-message {
+    position: relative;
+    z-index: 5;
+    animation: secret57FinalReveal 1.5s ease-out forwards,
+               secret57FinalGlow 1.5s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes secret57SignShutdown {
+    0% {
+        filter: brightness(1);
+    }
+    45% {
+        filter: brightness(2);
+        box-shadow: 0 0 35px #ff2400;
+    }
+    100% {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        filter: brightness(0);
+    }
+}
+
+@keyframes secret57SignHalfLeft {
+    to {
+        opacity: 0;
+        transform: translateX(-130px) rotate(-18deg);
+    }
+}
+
+@keyframes secret57SignHalfRight {
+    to {
+        opacity: 0;
+        transform: translateX(130px) rotate(18deg);
+    }
+}
+
+@keyframes secret57FinalReveal {
+    from {
+        opacity: 0;
+        transform: scale(.3);
+        filter: brightness(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1.5);
+    }
+}
+
+/* ERROR DE CÓDIGO */
+
+.secret57-input.invalid {
+    border-color: #ff0000;
+    box-shadow: 0 0 18px #ff0000;
+    animation: secret57Invalid 0.25s ease-in-out 2;
+}
+
+@keyframes secret57Invalid {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* DESAPARICIÓN DEL DIÁLOGO */
+
+.secret57-trap-dialogue.secret57-dialogue-burning {
+    animation: secret57DialogueBurn 1.3s ease-in forwards;
+}
+
+.secret57-trap-dialogue.secret57-dialogue-gone {
+    display: none;
+}
+
+@keyframes secret57DialogueBurn {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.15);
+        filter: brightness(3) blur(12px);
+    }
+}
+
+
 @keyframes secret57FinalGlow {
     from {
         opacity: .7;
