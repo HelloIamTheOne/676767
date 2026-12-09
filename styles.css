@@ -5601,6 +5601,42 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 
+/* MENSAJE FINAL — RESOLUCIÓN DEL SECRETO 57 */
+
+.secret57-final-message {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 10px;
+    color: #ff2929;
+    font-size: clamp(19px, 5vw, 27px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow:
+        0 0 8px #ff0000,
+        0 0 18px rgba(255, 0, 0, .9),
+        0 0 35px rgba(255, 30, 0, .6);
+    animation: secret57FinalGlow 1.5s ease-in-out infinite alternate;
+}
+
+.secret57-final-message.visible {
+    display: block;
+}
+
+@keyframes secret57FinalGlow {
+    from {
+        opacity: .7;
+        filter: brightness(.8);
+        transform: scale(.98);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.4);
+        transform: scale(1.02);
+    }
+}
+
+
 /* ESPACIO DE ESCRITURA */
 
 .secret57-input {
