@@ -588,6 +588,23 @@ window.addEventListener('unhandledrejection', function(e) {
   </div>
 </div>
 
+
+<div id="errorDiagnostics" class="diagnostics-module">
+  <h3>REGISTRO DE ERRORES</h3>
+
+  <button type="button" onclick="renderDiagnosticErrors()">
+    CONSULTAR REGISTRO
+  </button>
+
+  <button type="button" onclick="clearDiagnosticErrors()">
+    LIMPIAR REGISTRO
+  </button>
+
+  <div id="diagnosticErrorsResults">
+    No hay errores registrados.
+  </div>
+</div>
+
       
     <div id="jsTestPanel" class="adminOnly">
   <button id="testJS">PROBAR JAVASCRIPT</button>
