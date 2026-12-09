@@ -6130,3 +6130,20 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     color: #ff8585;
     text-shadow: 0 0 8px rgba(255,50,50,.35);
 }
+
+
+
+/* CORRECCIÓN DE POSICIÓN DEL PANEL JAVASCRIPT */
+
+#diagnosticsWindow #jsTestPanel {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    z-index: auto;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 22px 0;
+}
