@@ -5716,3 +5716,21 @@ body.secret57-desktop-phone::after {
     font-size: 14px;
     font-weight: bold;
 }
+
+
+
+/* COMPROBACIÓN DE CARGA CSS SECRET 57 */
+
+#secret57.active::before {
+    content: "CSS SECRET 57 CARGADO";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 999999;
+    padding: 10px 14px;
+    background: #03101b;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
