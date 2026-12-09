@@ -5481,6 +5481,18 @@ padding: clamp(20px, 4vw, 38px);
     z-index: 4;
 }
 
+.secret57-floating-symbol {
+    position: absolute;
+    color: #ff1717;
+    font-size: 30px;
+    font-weight: 900;
+    text-shadow:
+        0 0 8px #ff0000,
+        0 0 20px #ff2020,
+        0 0 35px #ff2020;
+    pointer-events: none;
+    animation: secret57Symbol 3.5s ease-in-out infinite;
+}
 
 @keyframes secret57FireRotate {
     to { transform: rotate(360deg); }
