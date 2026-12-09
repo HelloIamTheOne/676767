@@ -2683,13 +2683,19 @@ async function requestAdminPasswordRecovery() {
         const section = document.getElementById("secret57");
 
         const scene = document.querySelector("#secret57 .secret57-scene");
+const sign = document.querySelector("#secret57 .secret57-sign");
+const title = document.querySelector("#secret57 .secret57-sign-title");
+
 const sceneStyle = scene ? getComputedStyle(scene) : null;
+const signStyle = sign ? getComputedStyle(sign) : null;
+const titleStyle = title ? getComputedStyle(title) : null;
 
 diagnostic.textContent =
     "ANCHO: " + window.innerWidth +
     " | CLASE: " + document.body.classList.contains("secret57-desktop-phone") +
-    " | ESCENA: " + (sceneStyle ? sceneStyle.width : "NO ENCONTRADA") +
-    " | LETRA: " + (sceneStyle ? sceneStyle.fontSize : "NO ENCONTRADA");
+    " | ESCENA: " + (sceneStyle ? sceneStyle.width : "NO") +
+    " | CARTEL: " + (signStyle ? signStyle.width : "NO") +
+    " | TITULO: " + (titleStyle ? titleStyle.fontSize : "NO");
 
         diagnostic.style.display =
             section &&
