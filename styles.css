@@ -5658,7 +5658,7 @@ padding: clamp(20px, 4vw, 38px);
 
 /* SECRET57 — COMPUTADORA EN TELÉFONOS */
 
-@media screen and (max-device-width: 600px) and (pointer: coarse) {
+@media screen and (min-width: 700px) and (max-width: 1100px) and (pointer: coarse) {
 
     #secret57 .secret57-scene {
         width: 900px;
