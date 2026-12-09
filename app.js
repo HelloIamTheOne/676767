@@ -2646,31 +2646,33 @@ async function requestAdminPasswordRecovery() {
 })();
 
 
+
 /* DETECCIÓN DE MODO COMPUTADORA EN TELÉFONOS */
 
 (function () {
-    const isMobileDevice =
-        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) &&
-        navigator.maxTouchPoints > 0;
+    const hasTouch =
+        navigator.maxTouchPoints > 0 ||
+        "ontouchstart" in window;
+
+    const screenShortSide = Math.min(
+        screen.width,
+        screen.height
+    );
+
+    const isPhoneDevice =
+        hasTouch && screenShortSide <= 700;
 
     function detectSecret57DisplayMode() {
         const desktopView = window.innerWidth >= 700;
 
         document.body.classList.toggle(
             "secret57-desktop-phone",
-            isMobileDevice && desktopView
+            isPhoneDevice && desktopView
         );
     }
 
     detectSecret57DisplayMode();
 
-    window.addEventListener(
-        "resize",
-        detectSecret57DisplayMode
-    );
-
-    window.addEventListener(
-        "orientationchange",
-        detectSecret57DisplayMode
-    );
+    window.addEventListener("resize", detectSecret57DisplayMode);
+    window.addEventListener("orientationchange", detectSecret57DisplayMode);
 })();
