@@ -2776,3 +2776,21 @@ async function requestAdminPasswordRecovery() {
         attributeFilter: ["class"]
     });
 })();
+
+
+
+window.toggleDiagnosticsCenter = function () {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    const overlay = document.getElementById('diagnosticsOverlay');
+    if (!overlay) return;
+
+    overlay.style.display = 'flex';
+};
+
+window.closeDiagnosticsCenter = function () {
+    const overlay = document.getElementById('diagnosticsOverlay');
+    if (!overlay) return;
+
+    overlay.style.display = 'none';
+};
