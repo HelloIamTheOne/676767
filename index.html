@@ -566,6 +566,18 @@ window.addEventListener('unhandledrejection', function(e) {
     <h2>✧ CENTRO DE DIAGNÓSTICO ✧</h2>
     <p>SISTEMA DE MANTENIMIENTO · NIVEL 5</p>
 
+
+<div id="systemDiagnostics" class="diagnostics-module">
+  <h3>ESTADO DEL SISTEMA</h3>
+  <button type="button" onclick="runSystemDiagnostics()">
+    ANALIZAR SISTEMA
+  </button>
+  <div id="systemDiagnosticsResults">
+    Esperando análisis...
+  </div>
+</div>
+
+      
     <div id="jsTestPanel" class="adminOnly">
   <button id="testJS">PROBAR JAVASCRIPT</button>
   <p id="jsStatus">Esperando prueba...</p>
