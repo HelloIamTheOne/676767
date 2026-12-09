@@ -2807,7 +2807,7 @@ window.closeDiagnosticsCenter = function () {
         overlay.style.display = 'none';
         overlay.classList.remove('closing');
         panel.classList.remove('closing');
-    }, 250);
+    }, 140);
 };
 
 
