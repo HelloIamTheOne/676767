@@ -2809,3 +2809,27 @@ window.closeDiagnosticsCenter = function () {
         panel.classList.remove('closing');
     }, 450);
 };
+
+
+
+window.runSystemDiagnostics = function () {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    const results = document.getElementById('systemDiagnosticsResults');
+    if (!results) return;
+
+    const checks = [
+        ['JavaScript principal', typeof window.show === 'function'],
+        ['Carga de documentos', typeof loadDocs === 'function'],
+        ['Cliente Supabase', typeof db !== 'undefined' && db !== null],
+        ['Ventana de diagnóstico', !!document.getElementById('diagnosticsOverlay')],
+        ['Prueba JavaScript', !!document.getElementById('testJS')]
+    ];
+
+    results.innerHTML = checks.map(([name, ok]) =>
+        '<p class="' + (ok ? 'diagnostic-ok' : 'diagnostic-error') + '">' +
+        (ok ? '✓ ' : '✕ ') + name +
+        (ok ? ' · DISPONIBLE' : ' · NO DISPONIBLE') +
+        '</p>'
+    ).join('');
+};
