@@ -3038,9 +3038,10 @@ const scene = document.querySelector('#secret57 .secret57-scene');
             trapButton.disabled = false;
         }, 1300);
 
-    } else {
-        // Si el diálogo no apareció, la trampa queda desactivada.
-        trapButton.disabled = true;
-        trapButton.classList.add('burned');
+        } else {
+        // Restaurar VOLVER aunque el diálogo no haya aparecido.
+        trapButton.disabled = false;
+        trapButton.classList.remove('burning', 'burned');
+        trapButton.classList.add('secret57-return-restored');
     }
-};
+
