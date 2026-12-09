@@ -5756,7 +5756,7 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 
     100% {
         opacity: 0;
-        transform: scale(.2) rotate(35deg);
+        transform: scale(.2) rotate(0deg);
         filter: blur(8px);
     }
 }
