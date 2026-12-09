@@ -5409,7 +5409,7 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-scene.resolved .secret57-fire-area {
     position: absolute;
-    top: 185px;
+    top: 50%;
     left: 50%;
     z-index: 1;
     width: min(420px, 90vw);
