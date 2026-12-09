@@ -5395,10 +5395,8 @@ padding: clamp(20px, 4vw, 38px);
 /* SUPERPOSICIÓN DEL CARTEL Y LOS AROS */
 
 .secret57-scene.resolved {
-    display: grid;
-    grid-template-areas: "secret57-stack";
-    align-items: center;
-    justify-items: center;
+    display: block;
+    position: relative;
 }
 
 .secret57-scene.resolved .secret57-sign,
