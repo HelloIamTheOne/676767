@@ -5647,3 +5647,10 @@ padding: clamp(20px, 4vw, 38px);
     opacity: .01;
     z-index: 10;
 }
+
+
+/* ANCLA DEL ACCESO SECRETO 57 */
+
+#secret {
+    position: relative;
+}
