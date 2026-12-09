@@ -2848,19 +2848,29 @@ window.runConnectionDiagnostics = async function () {
         return;
     }
 
-    results.textContent = 'VERIFICANDO CONEXIÓN...';
+    results.textContent = 'VERIFICANDO AUTENTICACIÓN Y BASE DE DATOS...';
 
     try {
-        const { error } = await db.auth.getSession();
+        const { error: sessionError } = await db.auth.getSession();
 
-        if (error) throw error;
+        if (sessionError) throw sessionError;
 
-        results.textContent = '✓ SUPABASE RESPONDE CORRECTAMENTE.';
+        const { error: tableError } = await db
+            .from('documents')
+            .select('*')
+            .limit(1);
+
+        if (tableError) throw tableError;
+
+        results.textContent =
+            '✓ AUTENTICACIÓN Y ACCESO A LA TABLA DOCUMENTS CORRECTOS.';
+
         results.className = 'diagnostic-ok';
+
     } catch (error) {
         results.textContent =
-            '✕ ERROR DE CONEXIÓN: ' +
-            (error.message || 'No se pudo verificar Supabase.');
+            '✕ ERROR: ' +
+            (error.message || 'No se pudo completar la verificación.');
 
         results.className = 'diagnostic-error';
     }
