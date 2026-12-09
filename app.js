@@ -2670,12 +2670,66 @@ async function requestAdminPasswordRecovery() {
 })();
 
 
-/* SECRET 57 — DETECCIÓN MEJORADA DE TOQUES */
+
+/* SECRET 57 — DETECCIÓN Y REVELACIÓN DEL CÓDIGO 98 */
 
 (function () {
+    let touchCount = 0;
+    let code98Revealed = false;
+
+    const selector =
+        "#secret57 .secret57-floating-symbol, #secret57 .secret57-extra-symbol";
+
+    const section = document.getElementById("secret57");
+    const overlay = document.getElementById("secret57Code98");
+
+    function hasAccess() {
+        return (
+            typeof window.areSecret57CodesVisible === "function" &&
+            window.areSecret57CodesVisible()
+        );
+    }
+
+    function resetCode98() {
+        touchCount = 0;
+        code98Revealed = false;
+
+        if (overlay) {
+            overlay.classList.remove("active");
+            overlay.setAttribute("aria-hidden", "true");
+        }
+    }
+
+    function checkAccess() {
+        if (!hasAccess()) {
+            resetCode98();
+
+            if (section?.classList.contains("active")) {
+                window.show("secret");
+            }
+        }
+    }
+
+    function revealCode98() {
+        if (!hasAccess() || !section?.classList.contains("active")) {
+            resetCode98();
+            return;
+        }
+
+        if (!overlay) return;
+
+        code98Revealed = true;
+        overlay.classList.add("active");
+        overlay.setAttribute("aria-hidden", "false");
+    }
+
     document.addEventListener("pointerdown", function (event) {
-        const selector =
-            "#secret57 .secret57-floating-symbol, #secret57 .secret57-extra-symbol";
+        if (!hasAccess() || !section?.classList.contains("active")) {
+            resetCode98();
+            return;
+        }
+
+        if (code98Revealed) return;
 
         const elements = document.elementsFromPoint(
             event.clientX,
@@ -2691,10 +2745,28 @@ async function requestAdminPasswordRecovery() {
         }
 
         symbol.style.animationDelay = "0s";
-symbol.classList.add("secret57-touched");
+        symbol.classList.add("secret57-touched");
+
+        touchCount++;
+
+        if (touchCount >= 9) {
+            revealCode98();
+        }
 
         setTimeout(function () {
             symbol.classList.remove("secret57-touched");
         }, 1400);
     }, true);
+
+    window.addEventListener("profile-history-loaded", checkAccess);
+    window.addEventListener("profile-settings-updated", checkAccess);
+
+    const accessObserver = new MutationObserver(checkAccess);
+
+    accessObserver.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["class"]
+    });
 })();
