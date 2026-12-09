@@ -2865,3 +2865,57 @@ window.runConnectionDiagnostics = async function () {
         results.className = 'diagnostic-error';
     }
 };
+
+
+
+window.diagnosticErrorLog = window.diagnosticErrorLog || [];
+
+window.addEventListener('error', function (event) {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    window.diagnosticErrorLog.push({
+        message: event.message || 'Error desconocido',
+        file: event.filename || 'Archivo desconocido',
+        line: event.lineno || 0,
+        time: new Date().toLocaleTimeString()
+    });
+});
+
+window.renderDiagnosticErrors = function () {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    const results = document.getElementById('diagnosticErrorsResults');
+    if (!results) return;
+
+    const errors = window.diagnosticErrorLog;
+
+    if (!errors.length) {
+        results.textContent = 'No hay errores registrados.';
+        return;
+    }
+
+    results.replaceChildren();
+
+    errors.forEach(function (error) {
+        const item = document.createElement('p');
+
+        item.className = 'diagnostic-error';
+        item.textContent =
+            '[' + error.time + '] ' +
+            error.message + ' · ' +
+            error.file + ' · Línea ' + error.line;
+
+        results.appendChild(item);
+    });
+};
+
+window.clearDiagnosticErrors = function () {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    window.diagnosticErrorLog = [];
+
+    const results = document.getElementById('diagnosticErrorsResults');
+    if (results) {
+        results.textContent = 'Registro limpiado.';
+    }
+};
