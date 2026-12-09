@@ -40,10 +40,6 @@ window.addEventListener('unhandledrejection', function(e) {
 </div>
 <div id="detectorText">Buscando proximidad...</div>
 </div>
-<div id="jsTestPanel" class="adminOnly">
-<button id="testJS">PROBAR JAVASCRIPT</button>
-<p id="jsStatus">Esperando prueba...</p>
-</div>
 <header>
 <h1>ARCHIVO CLASIFICADO</h1>
 <p>67 67 67 67 67 67 67 67 67 67</p>
@@ -569,17 +565,10 @@ window.addEventListener('unhandledrejection', function(e) {
     <h2>✧ CENTRO DE DIAGNÓSTICO ✧</h2>
     <p>SISTEMA DE MANTENIMIENTO · NIVEL 5</p>
 
-    <div id="diagnosticsStatus">
-      SISTEMA EN ESPERA
-    </div>
-
-    <button type="button" onclick="runDiagnosticsTest()">
-      PROBAR JAVASCRIPT
-    </button>
-
-    <div id="diagnosticsResults">
-      Esperando comprobaciones...
-    </div>
+    <div id="jsTestPanel" class="adminOnly">
+  <button id="testJS">PROBAR JAVASCRIPT</button>
+  <p id="jsStatus">Esperando prueba...</p>
+</div>
 
     <button type="button" onclick="closeDiagnosticsCenter()">
       CERRAR CENTRO
