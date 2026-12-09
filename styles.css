@@ -5762,27 +5762,27 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 }
 
 
-/* SECRET 57 — ONDA EXPANSIVA AL TOCAR */
+/* SECRET 57 — ONDA EXPANSIVA AMPLIADA */
 
 .secret57-floating-symbol.secret57-touched::after,
 .secret57-extra-symbol.secret57-touched::after {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -12px;
     border: 2px solid rgba(255, 35, 35, .9);
     border-radius: 50%;
     pointer-events: none;
-    animation: secret57Wave .45s ease-out forwards;
+    animation: secret57Wave .8s ease-out forwards;
 }
 
 @keyframes secret57Wave {
     0% {
         opacity: .95;
-        transform: scale(.35);
+        transform: scale(.25);
     }
 
     100% {
         opacity: 0;
-        transform: scale(1.8);
+        transform: scale(2.3);
     }
 }
