@@ -2670,13 +2670,21 @@ async function requestAdminPasswordRecovery() {
 })();
 
 
-/* SECRET 57 — TOCAR Y REAPARECER SIGNOS */
+/* SECRET 57 — DETECCIÓN MEJORADA DE TOQUES */
 
 (function () {
-    document.addEventListener("click", function (event) {
-        const symbol = event.target.closest(
-            "#secret57 .secret57-floating-symbol, #secret57 .secret57-extra-symbol"
+    document.addEventListener("pointerdown", function (event) {
+        const selector =
+            "#secret57 .secret57-floating-symbol, #secret57 .secret57-extra-symbol";
+
+        const elements = document.elementsFromPoint(
+            event.clientX,
+            event.clientY
         );
+
+        const symbol = elements
+            .map(element => element.closest(selector))
+            .find(element => element);
 
         if (!symbol || symbol.classList.contains("secret57-touched")) {
             return;
@@ -2687,5 +2695,5 @@ async function requestAdminPasswordRecovery() {
         setTimeout(function () {
             symbol.classList.remove("secret57-touched");
         }, 1400);
-    });
+    }, true);
 })();
