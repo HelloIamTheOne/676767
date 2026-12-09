@@ -2833,3 +2833,35 @@ window.runSystemDiagnostics = function () {
         '</p>'
     ).join('');
 };
+
+
+
+window.runConnectionDiagnostics = async function () {
+    if (!document.body.classList.contains('admin-mode')) return;
+
+    const results = document.getElementById('connectionDiagnosticsResults');
+    if (!results) return;
+
+    if (typeof db === 'undefined' || !db) {
+        results.textContent = '✕ Cliente Supabase no inicializado.';
+        results.className = 'diagnostic-error';
+        return;
+    }
+
+    results.textContent = 'VERIFICANDO CONEXIÓN...';
+
+    try {
+        const { error } = await db.auth.getSession();
+
+        if (error) throw error;
+
+        results.textContent = '✓ SUPABASE RESPONDE CORRECTAMENTE.';
+        results.className = 'diagnostic-ok';
+    } catch (error) {
+        results.textContent =
+            '✕ ERROR DE CONEXIÓN: ' +
+            (error.message || 'No se pudo verificar Supabase.');
+
+        results.className = 'diagnostic-error';
+    }
+};
