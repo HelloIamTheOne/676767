@@ -5986,11 +5986,11 @@ padding: clamp(20px, 4vw, 38px);
 /* CRECIMIENTO Y RAMIFICACIÓN */
 
 .secret57-sign.crack-growing .secret57-crack-main {
-    animation: secret57CrackGrow 1.2s ease-in-out forwards;
+    animation: secret57CrackGrow 3s ease-in-out forwards;
 }
 
 .secret57-sign.crack-growing .secret57-crack-branch {
-    animation: secret57BranchGrow .9s ease-out forwards;
+    animation: secret57BranchGrow 2.4s ease-out forwards;
 }
 
 .secret57-sign.crack-growing .secret57-crack {
