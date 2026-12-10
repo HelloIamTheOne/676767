@@ -5965,18 +5965,13 @@ padding: clamp(20px, 4vw, 38px);
 .secret57-crack-glow {
     stroke: #ff4b00;
     stroke-width: 8;
-    filter:
-        drop-shadow(0 0 4px #ffb000)
-        drop-shadow(0 0 10px #ff6500)
-        drop-shadow(0 0 19px #ff2400);
+    filter: none;
 }
 
 .secret57-crack-core {
     stroke: #ffd36a;
     stroke-width: 2.5;
-    filter:
-        drop-shadow(0 0 3px #fff1a8)
-        drop-shadow(0 0 7px #ff9d00);
+    filter: none;
 }
 
 /* RAMIFICACIONES */
