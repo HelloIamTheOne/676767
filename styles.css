@@ -5266,11 +5266,11 @@ padding: clamp(20px, 4vw, 38px);
 /* LAS CADENAS ACOMPAÑAN LA CAÍDA */
 
 .secret57-sign.breaking > .secret57-chain-left {
-    transform: rotate(48deg);
+    transform: rotate(36deg);
 }
 
 .secret57-sign.breaking > .secret57-chain-right {
-    transform: rotate(-48deg);
+    transform: rotate(-36deg);
 }
 
 /* CARTEL 3D */
