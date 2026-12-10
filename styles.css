@@ -6081,16 +6081,25 @@ padding: clamp(20px, 4vw, 38px);
 
 @keyframes secret57CrackGrow {
     0% {
-        height: 18%;
+        height: 5%;
     }
-    35% {
-        height: 32%;
+    15% {
+        height: 12%;
+    }
+    30% {
+        height: 24%;
+    }
+    48% {
+        height: 39%;
     }
     65% {
-        height: 72%;
+        height: 57%;
     }
-    85% {
-        height: 91%;
+    82% {
+        height: 79%;
+    }
+    94% {
+        height: 94%;
     }
     100% {
         height: 100%;
