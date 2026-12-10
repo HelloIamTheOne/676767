@@ -6017,6 +6017,7 @@ padding: clamp(20px, 4vw, 38px);
         drop-shadow(0 0 3px #fff0a0)
         drop-shadow(0 0 8px #ff8c00)
         drop-shadow(0 0 14px #ff3b00);
+    transform-origin: top center;
 }
 
 /* INICIO: PEQUEÑA GRIETA */
