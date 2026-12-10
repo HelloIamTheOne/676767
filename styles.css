@@ -5840,7 +5840,7 @@ padding: clamp(20px, 4vw, 38px);
         inset 0 0 20px rgba(255, 20, 20, .2),
         0 0 12px rgba(255, 0, 0, .3);
     transition:
-        transform 2.1s cubic-bezier(.45, 0, .8, .35),
+        transform 2.1s cubic-bezier(.55, 0, .9, .45),
         opacity 2.4s ease;
     transform-style: preserve-3d;
 }
