@@ -6015,6 +6015,21 @@ padding: clamp(20px, 4vw, 38px);
     filter: brightness(1.8);
 }
 
+.secret57-sign.crack-growing .secret57-crack-main {
+    animation:
+        secret57CrackGrow 3s ease-in-out forwards,
+        secret57LavaPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes secret57LavaPulse {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(2.2);
+    }
+}
+
 /* ILUMINACIÓN FINAL */
 
 .secret57-sign.breaking .secret57-crack {
