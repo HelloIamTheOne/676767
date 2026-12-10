@@ -6054,6 +6054,12 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 1;
 }
 
+.secret57-sign.breaking .secret57-crack-main {
+    width: 12px;
+    filter: brightness(2.8) saturate(2);
+    transition: width 1.2s ease-out;
+}
+
 .secret57-sign.revealed .secret57-crack {
     opacity: 0;
     transition: opacity 1.1s ease-out;
