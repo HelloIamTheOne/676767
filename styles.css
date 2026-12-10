@@ -5227,6 +5227,23 @@ padding: clamp(20px, 4vw, 38px);
         inset -2px 0 3px rgba(0, 0, 0, .8);
 }
 
+/* SUJECIÓN DE LAS CADENAS A CADA MITAD */
+
+.secret57-half-left .secret57-chain-left,
+.secret57-half-right .secret57-chain-right {
+    top: -55px;
+    height: 75px;
+}
+
+.secret57-half-left .secret57-chain-left {
+    left: 48%;
+    right: auto;
+}
+
+.secret57-half-right .secret57-chain-right {
+    right: 48%;
+    left: auto;
+}
 
 /* CARTEL 3D */
 
