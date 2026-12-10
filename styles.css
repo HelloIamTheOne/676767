@@ -6002,6 +6002,26 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 1;
 }       
 
+/* LA GRIETA SE APAGA AL PROVOCAR LA RUPTURA */
+
+.secret57-sign.breaking .secret57-crack {
+    animation: secret57CrackRupture .75s ease-out forwards;
+}
+
+@keyframes secret57CrackRupture {
+    0% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
 /* FASE 1: NACE LA PEQUEÑA FISURA */
 
 .secret57-sign.crack-start .secret57-crack-main {
