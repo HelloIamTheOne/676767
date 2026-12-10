@@ -5993,11 +5993,12 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-crack-branch-right {
-    top: 29%;
-    left: 50%;
-    width: 2px;
+    top: 34%;
+    left: 57%;
+    width: 10px;
     height: 0;
-    transform: rotate(48deg);
+    transform: rotate(42deg);
+    transform-origin: top left;
 }
 
 /* RAMIFICACIONES IRREGULARES DE LA GRIETA */
