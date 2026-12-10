@@ -6012,6 +6012,13 @@ padding: clamp(20px, 4vw, 38px);
     );
 }
 
+.secret57-crack-branch {
+    filter:
+        drop-shadow(0 0 3px #fff0a0)
+        drop-shadow(0 0 8px #ff8c00)
+        drop-shadow(0 0 14px #ff3b00);
+}
+
 /* INICIO: PEQUEÑA GRIETA */
 
 .secret57-sign.crack-start .secret57-crack {
