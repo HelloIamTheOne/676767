@@ -5420,12 +5420,10 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-scene.resolved .secret57-sign {
+    position: relative;
     z-index: 2;
     width: min(560px, 94vw);
     min-height: 260px;
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
     overflow: visible;
 }
 
