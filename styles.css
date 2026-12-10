@@ -6024,11 +6024,14 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 @keyframes secret57LavaPulse {
-    from {
-        filter: brightness(1);
+    0% {
+        filter: brightness(1.2) saturate(1.2);
     }
-    to {
-        filter: brightness(2.2);
+    50% {
+        filter: brightness(2.8) saturate(1.8);
+    }
+    100% {
+        filter: brightness(1.7) saturate(1.5);
     }
 }
 
