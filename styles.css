@@ -5840,8 +5840,8 @@ padding: clamp(20px, 4vw, 38px);
         inset 0 0 20px rgba(255, 20, 20, .2),
         0 0 12px rgba(255, 0, 0, .3);
     transition:
-        transform 1.5s cubic-bezier(.45, 0, .8, .35),
-        opacity 1.8s ease;
+        transform 2.1s cubic-bezier(.45, 0, .8, .35),
+        opacity 2.4s ease;
     transform-style: preserve-3d;
 }
 
@@ -5890,11 +5890,11 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-sign.breaking .secret57-piece-left {
-    transform: rotate(48deg);
+    transform: rotate(36deg) translateY(12px);
 }
 
 .secret57-sign.breaking .secret57-piece-right {
-    transform: rotate(-48deg);
+    transform: rotate(-36deg) translateY(12px);
 }
 
 /* LAS MITADES SE APAGAN SIN DESAPARECER */
