@@ -5863,7 +5863,7 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-piece-left {
     left: 0;
-    transform-origin: 96% 0%;
+    transform-origin: 48% 0%;
     clip-path: polygon(
         0 0, 100% 0,
         96% 12%, 100% 24%,
@@ -5876,7 +5876,7 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-piece-right {
     right: 0;
-    transform-origin: 4% 0%;
+    transform-origin: 48% 0%;
     clip-path: polygon(
         0 0, 100% 0, 100% 100%,
         4% 100%, 0 83%,
