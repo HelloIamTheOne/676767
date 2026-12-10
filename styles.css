@@ -5678,7 +5678,7 @@ padding: clamp(20px, 4vw, 38px);
 
 /* GRIETA PRINCIPAL */
 
-.secret57-sign.resolved::before {
+.secret57-sign.crack-start::before {
     content: "";
     position: absolute;
     z-index: 4;
