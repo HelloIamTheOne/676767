@@ -5829,15 +5829,6 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
             
-/* APAGAR LAS GRIETAS CUANDO EL CARTEL SE PARTE */
-
-.secret57-sign.breaking::before,
-.secret57-sign.breaking::after {
-    opacity: 0 !important;
-    animation: none !important;
-    background: none !important;
-    filter: none !important;
-}
 
 /* GRIETA CENTRAL PROGRESIVA — SECRETO 57 */
 
