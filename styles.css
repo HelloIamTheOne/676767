@@ -5570,7 +5570,7 @@ padding: clamp(20px, 4vw, 38px);
     top: 50%;
     left: 50%;
     z-index: 4;
-    width: min(260px, 78vw);
+    width: min(420px, 92vw);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     opacity: 0;
