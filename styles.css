@@ -5863,14 +5863,14 @@ padding: clamp(20px, 4vw, 38px);
 
 @keyframes secret57FragmentFall {
     0% {
-        opacity: 0;
+        opacity: 1;
         transform: translate(0, 0) rotate(0) scale(1);
     }
     15% {
         opacity: 1;
     }
     100% {
-        opacity: 0;
+        opacity: 1;
         transform: translate(var(--x), 190px) rotate(var(--r)) scale(.75);
     }
 }
