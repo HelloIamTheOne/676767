@@ -6009,8 +6009,12 @@ padding: clamp(20px, 4vw, 38px);
     animation: secret57CrackGrow 3s ease-in-out forwards;
 }
 
-.secret57-sign.crack-growing .secret57-crack-branch {
-    animation: secret57BranchGrow 2.4s ease-out forwards;
+.secret57-sign.crack-growing .secret57-crack-branch-left {
+    animation: secret57BranchLeft 2.8s ease-out forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch-right {
+    animation: secret57BranchRight 2.2s ease-out forwards;
 }
 
 .secret57-sign.crack-growing .secret57-crack {
