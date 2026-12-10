@@ -5940,14 +5940,15 @@ padding: clamp(20px, 4vw, 38px);
     display: block;
     background: linear-gradient(
     90deg,
-    #a51b00 0%,
-    #ff3c00 18%,
-    #ff7900 35%,
-    #ffb000 48%,
-    #fff0a0 52%,
-    #ff9500 65%,
-    #ff4a00 82%,
-    #a51b00 100%
+    rgba(75, 5, 0, .95) 0%,
+    #ff3b00 12%,
+    #ffb000 25%,
+    #2b0800 38%,
+    #100400 50%,
+    #2b0800 62%,
+    #ffb000 75%,
+    #ff3b00 88%,
+    rgba(75, 5, 0, .95) 100%
 );
     box-shadow:
     0 0 3px #fff5c2,
