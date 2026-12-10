@@ -5839,100 +5839,145 @@ padding: clamp(20px, 4vw, 38px);
     filter: none !important;
 }
 
-/* DOS MITADES COLGANTES — SECRETO 57 */
+/* GRIETA CENTRAL PROGRESIVA — SECRETO 57 */
 
-.secret57-fragments {
+.secret57-sign {
+    isolation: isolate;
+}
+
+.secret57-crack {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
     opacity: 0;
-    perspective: 900px;
 }
 
-.secret57-sign.breaking {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
+.secret57-crack-main,
+.secret57-crack-branch {
+    position: absolute;
+    display: block;
+    background: #fff2b0;
+    box-shadow:
+        0 0 3px #fff,
+        0 0 8px #ff8a24,
+        0 0 16px #ff2600;
+    transform-origin: top center;
 }
 
-.secret57-sign.breaking .secret57-fragments {
+.secret57-crack-main {
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 0;
+    clip-path: polygon(
+        0 0, 100% 0, 40% 12%,
+        100% 22%, 25% 34%,
+        75% 47%, 0 60%,
+        65% 73%, 20% 86%,
+        50% 100%
+    );
+}
+
+.secret57-crack-branch-left {
+    top: 15%;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    transform: rotate(-48deg);
+}
+
+.secret57-crack-branch-right {
+    top: 29%;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    transform: rotate(48deg);
+}
+
+/* INICIO: PEQUEÑA GRIETA */
+
+.secret57-sign.crack-start .secret57-crack {
     opacity: 1;
 }
 
-.secret57-half {
-    position: absolute;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    display: block;
-    background:
-        linear-gradient(145deg, #690909, #210000 60%, #4b0505);
-    border: 2px solid rgba(255, 90, 35, .8);
+.secret57-sign.crack-start .secret57-crack-main {
+    animation: secret57CrackBegin .9s ease-out forwards;
+}
+
+/* CRECIMIENTO Y RAMIFICACIÓN */
+
+.secret57-sign.crack-growing .secret57-crack-main {
+    animation: secret57CrackGrow 1.2s ease-in-out forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch {
+    animation: secret57BranchGrow .9s ease-out forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack {
+    filter: brightness(1.8);
+}
+
+/* ILUMINACIÓN FINAL */
+
+.secret57-sign.breaking .secret57-crack {
+    filter: brightness(3);
+    opacity: 1;
+}
+
+.secret57-sign.breaking .secret57-crack-main,
+.secret57-sign.breaking .secret57-crack-branch {
     box-shadow:
-        inset 0 0 18px rgba(255, 35, 0, .5),
-        0 0 14px rgba(255, 45, 0, .6);
-    backface-visibility: hidden;
-    filter: brightness(1);
+        0 0 4px #fff,
+        0 0 12px #fff2b0,
+        0 0 25px #ff6a00,
+        0 0 40px #ff1600;
 }
 
-.secret57-half-left {
-    left: 0;
-    transform-origin: 100% 8%;
-    clip-path: polygon(
-        0 0, 100% 0, 94% 22%,
-        100% 38%, 91% 53%,
-        100% 72%, 94% 100%, 0 100%
-    );
+/* EL CARTEL SE ABRE POR LA GRIETA */
+
+.secret57-sign.breaking {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
 }
 
-.secret57-half-right {
-    right: 0;
-    transform-origin: 0% 8%;
-    clip-path: polygon(
-        0 0, 100% 0, 100% 100%,
-        6% 100%, 0 72%,
-        9% 53%, 0 38%, 6% 22%
-    );
+.secret57-sign.breaking .secret57-sign-title,
+.secret57-sign.breaking .secret57-sign-message {
+    animation: secret57ContentBurn .8s ease forwards;
 }
 
-.secret57-sign.breaking .secret57-half-left {
-    animation: secret57HangLeft 1.5s ease-in forwards;
-    animation-delay: .55s;
-}
+/* ANIMACIONES DE LA GRIETA */
 
-.secret57-sign.breaking .secret57-half-right {
-    animation: secret57HangRight 1.5s ease-in forwards;
-    animation-delay: .55s;
-}
-
-@keyframes secret57HangLeft {
-    0% {
-        transform: rotate(0deg);
-        filter: brightness(1);
+@keyframes secret57CrackBegin {
+    from {
+        height: 0;
+        opacity: 0;
     }
-    35% {
-        transform: rotate(-25deg);
-        filter: brightness(.8);
-    }
-    100% {
-        transform: rotate(-65deg);
-        filter: brightness(.22);
+    to {
+        height: 18%;
+        opacity: 1;
     }
 }
 
-@keyframes secret57HangRight {
-    0% {
-        transform: rotate(0deg);
-        filter: brightness(1);
+@keyframes secret57CrackGrow {
+    from {
+        height: 18%;
     }
-    35% {
-        transform: rotate(25deg);
-        filter: brightness(.8);
+    to {
+        height: 100%;
     }
-    100% {
-        transform: rotate(65deg);
-        filter: brightness(.22);
+}
+
+@keyframes secret57BranchGrow {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+    to {
+        height: 30%;
+        opacity: 1;
     }
 }
 
