@@ -5929,6 +5929,9 @@ padding: clamp(20px, 4vw, 38px);
     z-index: 4;
     pointer-events: none;
     opacity: 0;
+    filter:
+        drop-shadow(0 0 5px #ff3b00)
+        drop-shadow(0 0 12px #ff2600);
 }
 
 .secret57-crack-main,
