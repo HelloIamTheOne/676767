@@ -5701,7 +5701,7 @@ padding: clamp(20px, 4vw, 38px);
 
 /* RAMIFICACIONES DE LA GRIETA */
 
-.secret57-sign.resolved::after {
+.secret57-sign.crack-growing::after {
     content: "";
     position: absolute;
     z-index: 4;
@@ -5723,14 +5723,14 @@ padding: clamp(20px, 4vw, 38px);
 
 /* DESVANECER EL CONTENIDO ORIGINAL */
 
-.secret57-sign.resolved .secret57-sign-title,
-.secret57-sign.resolved .secret57-sign-message {
+.secret57-sign.breaking .secret57-sign-title,
+.secret57-sign.breaking .secret57-sign-message {
     animation: secret57ContentBurn .8s ease forwards;
 }
 
 /* MENSAJE FINAL */
 
-.secret57-sign.resolved .secret57-final-message {
+.secret57-sign.revealed .secret57-final-message {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -5798,7 +5798,7 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 0;
 }
 
-.secret57-sign.resolved .secret57-fragments {
+.secret57-sign.breaking .secret57-fragments {
     opacity: 1;
 }
 
@@ -5814,7 +5814,7 @@ padding: clamp(20px, 4vw, 38px);
         0 0 9px rgba(255, 55, 0, .45);
 }
 
-.secret57-sign.resolved .secret57-fragment {
+.secret57-sign.breaking .secret57-fragment {
     animation: secret57FragmentFall 1.1s cubic-bezier(.55, .05, .8, .35) forwards;
 }
 
