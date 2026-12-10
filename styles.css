@@ -5950,12 +5950,11 @@ padding: clamp(20px, 4vw, 38px);
     #a51b00 100%
 );
     box-shadow:
-        0 0 4px #fff,
-        0 0 9px #fff1a8,
-        0 0 18px #ff6a00,
-        0 0 30px #ff2600;
-    border-radius: 50%;
-    transform-origin: top center;
+    0 0 3px #fff5c2,
+    0 0 8px #ffd000,
+    0 0 16px #ff8c00,
+    0 0 28px #ff4500,
+    0 0 45px rgba(255, 45, 0, .9);
 }
 
 .secret57-crack-main {
