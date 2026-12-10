@@ -6110,14 +6110,39 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
 
-@keyframes secret57BranchGrow {
-    from {
+@keyframes secret57BranchLeft {
+    0% {
         height: 0;
         opacity: 0;
+        transform: rotate(-25deg);
     }
-    to {
-        height: 30%;
+    35% {
+        height: 9%;
         opacity: 1;
+        transform: rotate(-42deg);
+    }
+    100% {
+        height: 25%;
+        opacity: 1;
+        transform: rotate(-58deg);
+    }
+}
+
+@keyframes secret57BranchRight {
+    0% {
+        height: 0;
+        opacity: 0;
+        transform: rotate(25deg);
+    }
+    45% {
+        height: 7%;
+        opacity: 1;
+        transform: rotate(38deg);
+    }
+    100% {
+        height: 18%;
+        opacity: 1;
+        transform: rotate(51deg);
     }
 }
 
