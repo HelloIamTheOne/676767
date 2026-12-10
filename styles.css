@@ -5890,11 +5890,11 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-sign.breaking .secret57-piece-left {
-    transform: rotate(36deg) translateY(12px);
+    transform: rotate(30deg) translateY(12px);
 }
 
 .secret57-sign.breaking .secret57-piece-right {
-    transform: rotate(-36deg) translateY(12px);
+    transform: rotate(-30deg) translateY(12px);
 }
 
 /* LAS MITADES SE APAGAN SIN DESAPARECER */
