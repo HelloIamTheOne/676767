@@ -5997,6 +5997,21 @@ padding: clamp(20px, 4vw, 38px);
     transform: rotate(48deg);
 }
 
+/* RAMIFICACIONES IRREGULARES DE LA GRIETA */
+.secret57-crack-branch {
+    width: 5px;
+    clip-path: polygon(
+        42% 0%, 75% 12%, 35% 24%,
+        68% 37%, 20% 50%,
+        72% 63%, 30% 76%,
+        62% 88%, 45% 100%,
+        55% 100%, 80% 88%,
+        48% 76%, 90% 63%,
+        42% 50%, 82% 37%,
+        48% 24%, 85% 12%
+    );
+}
+
 /* INICIO: PEQUEÑA GRIETA */
 
 .secret57-sign.crack-start .secret57-crack {
