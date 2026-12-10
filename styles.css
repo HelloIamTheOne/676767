@@ -6079,7 +6079,7 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-sign.breaking .secret57-crack-main {
-    width: 12px;
+    width: 34px;
     filter: brightness(2.8) saturate(2);
     transition: width 1.2s ease-out;
 }
