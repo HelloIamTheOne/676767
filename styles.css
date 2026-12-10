@@ -5916,11 +5916,31 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-sign.breaking .secret57-piece-left {
-    transform: rotate(30deg) translateY(12px);
+    animation: secret57LeftFall 2.6s ease-out forwards;
 }
 
 .secret57-sign.breaking .secret57-piece-right {
-    transform: rotate(-30deg) translateY(12px);
+    animation: secret57RightFall 2.6s ease-out forwards;
+}
+
+/* MOVIMIENTO FÍSICO DE LAS MITADES */
+
+@keyframes secret57LeftFall {
+    0%   { transform: rotate(0deg); }
+    35%  { transform: rotate(-39deg); }
+    55%  { transform: rotate(-29deg); }
+    72%  { transform: rotate(-36deg); }
+    86%  { transform: rotate(-32deg); }
+    100% { transform: rotate(-35deg); }
+}
+
+@keyframes secret57RightFall {
+    0%   { transform: rotate(0deg); }
+    35%  { transform: rotate(39deg); }
+    55%  { transform: rotate(29deg); }
+    72%  { transform: rotate(36deg); }
+    86%  { transform: rotate(32deg); }
+    100% { transform: rotate(35deg); }
 }
 
 /* LAS MITADES SE APAGAN SIN DESAPARECER */
