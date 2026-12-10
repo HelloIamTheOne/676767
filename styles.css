@@ -6007,10 +6007,9 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 1;
 }       
 
-/* PRIMERA FISURA: NACIMIENTO */
-.secret57-sign.crack-start .secret57-crack-shadow,
-.secret57-sign.crack-start .secret57-crack-glow,
-.secret57-sign.crack-start .secret57-crack-core {
+/* FASE 1: NACE LA PEQUEÑA FISURA */
+
+.secret57-sign.crack-start .secret57-crack-main {
     animation: secret57CrackBirth .9s ease-out forwards;
 }
 
@@ -6022,6 +6021,65 @@ padding: clamp(20px, 4vw, 38px);
         stroke-dashoffset: .92;
     }
 }
+
+/* FASE 2: AVANZA EL ZIGZAG PRINCIPAL */
+
+.secret57-sign.crack-growing .secret57-crack-main {
+    animation: secret57CrackAdvance 3.5s ease-in-out forwards;
+}
+
+@keyframes secret57CrackAdvance {
+    0% {
+        stroke-dashoffset: .92;
+    }
+    20% {
+        stroke-dashoffset: .76;
+    }
+    43% {
+        stroke-dashoffset: .55;
+    }
+    67% {
+        stroke-dashoffset: .34;
+    }
+    85% {
+        stroke-dashoffset: .15;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* FASE 3: NACEN LAS RAMIFICACIONES */
+
+.secret57-sign.crack-growing .secret57-crack-branch-one {
+    animation: secret57BranchAdvance 1.1s ease-out .35s forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch-two {
+    animation: secret57BranchAdvance 1.1s ease-out .8s forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch-three {
+    animation: secret57BranchAdvance 1.1s ease-out 1.25s forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch-four {
+    animation: secret57BranchAdvance 1.1s ease-out 1.7s forwards;
+}
+
+.secret57-sign.crack-growing .secret57-crack-branch-five {
+    animation: secret57BranchAdvance 1.1s ease-out 2.1s forwards;
+}
+
+@keyframes secret57BranchAdvance {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
 
 /* APARICIÓN DEL MENSAJE */
 
