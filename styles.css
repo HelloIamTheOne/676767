@@ -5984,11 +5984,12 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-crack-branch-left {
-    top: 15%;
-    left: 49%;
-    width: 2px;
+    top: 19%;
+    left: 43%;
+    width: 12px;
     height: 0;
-    transform: rotate(-48deg);
+    transform: rotate(-38deg);
+    transform-origin: top right;
 }
 
 .secret57-crack-branch-right {
