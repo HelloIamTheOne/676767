@@ -6007,6 +6007,22 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 1;
 }       
 
+/* PRIMERA FISURA: NACIMIENTO */
+.secret57-sign.crack-start .secret57-crack-shadow,
+.secret57-sign.crack-start .secret57-crack-glow,
+.secret57-sign.crack-start .secret57-crack-core {
+    animation: secret57CrackBirth .9s ease-out forwards;
+}
+
+@keyframes secret57CrackBirth {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: .92;
+    }
+}
+
 /* APARICIÓN DEL MENSAJE */
 
 @keyframes secret57FinalReveal {
