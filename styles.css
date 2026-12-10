@@ -6074,7 +6074,7 @@ padding: clamp(20px, 4vw, 38px);
         opacity: 0;
     }
     to {
-        height: 18%;
+        height: 5%;
         opacity: 1;
     }
 }
