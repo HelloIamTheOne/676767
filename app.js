@@ -3044,4 +3044,4 @@ const scene = document.querySelector('#secret57 .secret57-scene');
         trapButton.classList.remove('burning', 'burned');
         trapButton.classList.add('secret57-return-restored');
     }
-
+};
