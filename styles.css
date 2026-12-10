@@ -5926,13 +5926,6 @@ padding: clamp(20px, 4vw, 38px);
         0 0 40px #ff1600;
 }
 
-/* EL CARTEL SE ABRE POR LA GRIETA */
-
-.secret57-sign.breaking {
-    border-color: transparent;
-    box-shadow: none;
-    background: transparent;
-}
 
 .secret57-sign.breaking .secret57-sign-title,
 .secret57-sign.breaking .secret57-sign-message {
