@@ -5676,9 +5676,6 @@ padding: clamp(20px, 4vw, 38px);
     overflow: visible;
     animation: none;
     transform: none;
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
 }
 
 /* GRIETA PRINCIPAL */
