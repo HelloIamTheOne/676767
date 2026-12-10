@@ -3014,15 +3014,30 @@ const scene = document.querySelector('#secret57 .secret57-scene');
         return;
     }
 
-    // El código es correcto: comienza la resolución.
-    window.secret57Resolved = true;
+    // El código es correcto: comienza la secuencia de destrucción.
+window.secret57Resolved = true;
 
-    input.disabled = true;
-    submit.disabled = true;
+input.disabled = true;
+submit.disabled = true;
 
-    sign.classList.add('resolved');
-    scene.classList.add('resolved');
+sign.classList.add('resolved', 'crack-start');
+scene.classList.add('resolved');
+
+// FASE 1: la grieta comienza a crecer.
+setTimeout(function () {
+    sign.classList.add('crack-growing');
+}, 900);
+
+// FASE 2: el cartel empieza a ceder y quemarse.
+setTimeout(function () {
+    sign.classList.add('breaking');
+}, 2100);
+
+// FASE 3: el cartel termina de romperse y aparece el mensaje.
+setTimeout(function () {
+    sign.classList.add('revealed');
     finalMessage.classList.add('visible');
+}, 3400);
 
     // Comprobar si el diálogo de la trampa ya apareció.
     if (dialogue.classList.contains('visible')) {
