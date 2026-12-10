@@ -5245,6 +5245,34 @@ padding: clamp(20px, 4vw, 38px);
     left: auto;
 }
 
+/* CADENAS FIJAS Y UNIDAS A LAS MITADES — SECRET 57 */
+
+.secret57-sign > .secret57-chain {
+    top: -75px;
+    height: 75px;
+    z-index: 8;
+    animation: none !important;
+    transform-origin: center bottom;
+}
+
+.secret57-sign > .secret57-chain-left {
+    transform: rotate(0deg);
+}
+
+.secret57-sign > .secret57-chain-right {
+    transform: rotate(0deg);
+}
+
+/* LAS CADENAS ACOMPAÑAN LA CAÍDA */
+
+.secret57-sign.breaking > .secret57-chain-left {
+    transform: rotate(48deg);
+}
+
+.secret57-sign.breaking > .secret57-chain-right {
+    transform: rotate(-48deg);
+}
+
 /* CARTEL 3D */
 
 .secret57-sign {
