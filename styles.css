@@ -5935,11 +5935,20 @@ padding: clamp(20px, 4vw, 38px);
 .secret57-crack-branch {
     position: absolute;
     display: block;
-    background: #fff2b0;
+    background: linear-gradient(
+        90deg,
+        #7f1000 0%,
+        #ff3b00 22%,
+        #fff1a8 48%,
+        #ff6a00 72%,
+        #7f1000 100%
+    );
     box-shadow:
-        0 0 3px #fff,
-        0 0 8px #ff8a24,
-        0 0 16px #ff2600;
+        0 0 4px #fff,
+        0 0 9px #fff1a8,
+        0 0 18px #ff6a00,
+        0 0 30px #ff2600;
+    border-radius: 50%;
     transform-origin: top center;
 }
 
