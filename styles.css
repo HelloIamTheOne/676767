@@ -5983,6 +5983,22 @@ padding: clamp(20px, 4vw, 38px);
     );
 }
 
+/* PROFUNDIDAD INTERIOR DE LA RUPTURA */
+.secret57-crack-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, .7) 30%,
+        #080000 50%,
+        rgba(0, 0, 0, .7) 70%,
+        transparent 100%
+    );
+    clip-path: inherit;
+}
+
 .secret57-crack-branch-left {
     top: 19%;
     left: 43%;
