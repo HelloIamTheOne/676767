@@ -3031,7 +3031,7 @@ setTimeout(function () {
 // FASE 2: el cartel empieza a ceder y quemarse.
 setTimeout(function () {
     sign.classList.add('breaking');
-}, 3900);
+}, 4900);
 
 // FASE 3: el cartel termina de romperse y aparece el mensaje.
 setTimeout(function () {
