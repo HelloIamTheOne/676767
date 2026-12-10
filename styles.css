@@ -5891,30 +5891,30 @@ padding: clamp(20px, 4vw, 38px);
 
 @keyframes secret57HangLeft {
     0% {
-        transform: rotate(0deg) translate(0, 0);
+        transform: rotate(0deg);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(-5deg) translate(-2px, 3px);
+        transform: rotate(8deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(-10deg) translate(-7px, 10px);
+        transform: rotate(18deg);
         filter: brightness(.22);
     }
 }
 
 @keyframes secret57HangRight {
     0% {
-        transform: rotate(0deg) translate(0, 0);
+        transform: rotate(0deg);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(5deg) translate(2px, 3px);
+        transform: rotate(-8deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(10deg) translate(7px, 10px);
+        transform: rotate(-18deg);
         filter: brightness(.22);
     }
 }
