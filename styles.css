@@ -5895,11 +5895,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(8deg);
+        transform: rotate(-8deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(18deg);
+        transform: rotate(-18deg);
         filter: brightness(.22);
     }
 }
@@ -5910,11 +5910,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(-8deg);
+        transform: rotate(8deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(-18deg);
+        transform: rotate(18deg);
         filter: brightness(.22);
     }
 }
