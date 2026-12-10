@@ -5878,7 +5878,7 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-half-left {
     left: 0;
-    transform-origin: 44% 8%;
+    transform-origin: 48% 8%;
     clip-path: polygon(
         0 0, 100% 0, 94% 22%,
         100% 38%, 91% 53%,
@@ -5888,7 +5888,7 @@ padding: clamp(20px, 4vw, 38px);
 
 .secret57-half-right {
     right: 0;
-    transform-origin: 56% 8%;
+    transform-origin: 52% 8%;
     clip-path: polygon(
         0 0, 100% 0, 100% 100%,
         6% 100%, 0 72%,
@@ -5912,11 +5912,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(-8deg);
+        transform: rotate(-25deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(-18deg);
+        transform: rotate(-65deg);
         filter: brightness(.22);
     }
 }
@@ -5927,11 +5927,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(8deg);
+        transform: rotate(25deg);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(18deg);
+        transform: rotate(65deg);
         filter: brightness(.22);
     }
 }
