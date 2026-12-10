@@ -5943,6 +5943,18 @@ padding: clamp(20px, 4vw, 38px);
     stroke-linejoin: bevel;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
+    opacity: 1;
+}
+
+.secret57-crack-shadow {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.secret57-crack-glow,
+.secret57-crack-core {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
 }
 
 .secret57-crack-shadow {
