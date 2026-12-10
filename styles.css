@@ -5563,6 +5563,30 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
 
+/* AROS DE FUEGO ALREDEDOR DEL MENSAJE — SECRETO 57 */
+
+.secret57-sign .secret57-fire-effects {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    width: min(260px, 78vw);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease;
+}
+
+.secret57-sign.revealed .secret57-fire-effects {
+    opacity: 1;
+}
+
+.secret57-sign .secret57-burn {
+    top: 50%;
+    left: 50%;
+    margin: -62.5px 0 0 -62.5px;
+}
 
 /* CENTRO QUEMADO */
 
