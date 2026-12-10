@@ -6171,19 +6171,19 @@ padding: clamp(20px, 4vw, 38px);
 @keyframes secret57BranchRight {
     0% {
         height: 0;
-        width: 2px;
+        width: 3px;
         opacity: 0;
         transform: rotate(25deg);
     }
     45% {
         height: 7%;
-        width: 3px;
+        width: 6px;
         opacity: 1;
         transform: rotate(38deg);
     }
     100% {
         height: 18%;
-        width: 5px;
+        width: 10px;
         opacity: 1;
         transform: rotate(51deg);
     }
