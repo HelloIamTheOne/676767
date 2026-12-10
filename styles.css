@@ -6203,6 +6203,29 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
 
+/* ARO DE FUEGO DEL CAMPO DE ESCRITURA */
+
+.secret57-input-frame {
+    position: relative;
+    z-index: 2;
+    width: 155px;
+    height: 90px;
+    flex: 0 0 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.secret57-input-frame > .secret57-fire-ring {
+    inset: -8px;
+    z-index: 1;
+    border-radius: 50%;
+}
+
+.secret57-input-frame > .secret57-input {
+    position: relative;
+    z-index: 3;
+}
 
 /* ESPACIO DE ESCRITURA */
 
