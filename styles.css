@@ -5917,293 +5917,83 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 0;
 }
 
-/* GRIETA CENTRAL PROGRESIVA — SECRETO 57 */
-
-.secret57-sign {
-    isolation: isolate;
-}
+ /* NUEVA GRIETA SVG — SECRETO 57 */
 
 .secret57-crack {
     position: absolute;
     inset: 0;
     z-index: 4;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     opacity: 0;
-    filter:
-        drop-shadow(0 0 5px #ff3b00)
-        drop-shadow(0 0 12px #ff2600);
+    overflow: visible;
 }
 
-.secret57-crack-main,
-.secret57-crack-branch {
-    position: absolute;
+.secret57-crack-svg {
     display: block;
-    background: linear-gradient(
-    90deg,
-    rgba(75, 5, 0, .95) 0%,
-    #ff3b00 12%,
-    #ffb000 25%,
-    #2b0800 38%,
-    #100400 50%,
-    #2b0800 62%,
-    #ffb000 75%,
-    #ff3b00 88%,
-    rgba(75, 5, 0, .95) 100%
-);
-    box-shadow:
-    0 0 3px #fff5c2,
-    0 0 8px #ffd000,
-    0 0 16px #ff8c00,
-    0 0 28px #ff4500,
-    0 0 45px rgba(255, 45, 0, .9);
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.secret57-crack-main {
-    top: 0;
-    left: 50%;
-    width: 22px;
-    height: 0;
-    transform: translateX(-50%);
-    clip-path: polygon(
-        40% 0%, 62% 4%, 48% 9%,
-        78% 14%, 53% 20%,
-        68% 27%, 35% 33%,
-        57% 40%, 20% 47%,
-        49% 54%, 30% 61%,
-        65% 68%, 40% 75%,
-        60% 82%, 32% 90%,
-        55% 96%, 44% 100%,
-        22% 95%, 42% 88%,
-        18% 80%, 45% 73%,
-        12% 66%, 38% 59%,
-        8% 52%, 35% 45%,
-        14% 38%, 42% 31%,
-        18% 24%, 48% 17%,
-        24% 10%
-    );
+.secret57-crack-svg path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
 }
 
-/* PROFUNDIDAD INTERIOR DE LA RUPTURA */
-.secret57-crack-main::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(0, 0, 0, .7) 30%,
-        #080000 50%,
-        rgba(0, 0, 0, .7) 70%,
-        transparent 100%
-    );
-    clip-path: inherit;
+.secret57-crack-shadow {
+    stroke: #160300;
+    stroke-width: 13;
 }
 
-.secret57-crack-branch-left {
-    top: 19%;
-    left: 43%;
-    width: 12px;
-    height: 0;
-    transform: rotate(-38deg);
-    transform-origin: top right;
-}
-
-.secret57-crack-branch-right {
-    top: 34%;
-    left: 57%;
-    width: 10px;
-    height: 0;
-    transform: rotate(42deg);
-    transform-origin: top left;
-}
-
-/* RAMIFICACIONES IRREGULARES DE LA GRIETA */
-.secret57-crack-branch {
-    width: 5px;
-    clip-path: polygon(
-        42% 0%, 75% 12%, 35% 24%,
-        68% 37%, 20% 50%,
-        72% 63%, 30% 76%,
-        62% 88%, 45% 100%,
-        55% 100%, 80% 88%,
-        48% 76%, 90% 63%,
-        42% 50%, 82% 37%,
-        48% 24%, 85% 12%
-    );
-}
-
-.secret57-crack-branch {
+.secret57-crack-glow {
+    stroke: #ff4b00;
+    stroke-width: 8;
     filter:
-        drop-shadow(0 0 3px #fff0a0)
-        drop-shadow(0 0 8px #ff8c00)
-        drop-shadow(0 0 14px #ff3b00);
-    transform-origin: top center;
+        drop-shadow(0 0 4px #ffb000)
+        drop-shadow(0 0 10px #ff6500)
+        drop-shadow(0 0 19px #ff2400);
 }
 
-/* INICIO: PEQUEÑA GRIETA */
+.secret57-crack-core {
+    stroke: #ffd36a;
+    stroke-width: 2.5;
+    filter:
+        drop-shadow(0 0 3px #fff1a8)
+        drop-shadow(0 0 7px #ff9d00);
+}
+
+/* RAMIFICACIONES */
+
+.secret57-crack-branch-one {
+    stroke-width: 1;
+}
+
+.secret57-crack-branch-two {
+    stroke-width: 1;
+}
+
+.secret57-crack-branch-three {
+    stroke-width: 1;
+}
+
+.secret57-crack-branch-four {
+    stroke-width: 1;
+}
+
+.secret57-crack-branch-five {
+    stroke-width: 1;
+}
+
+/* ACTIVACIÓN */
 
 .secret57-sign.crack-start .secret57-crack {
     opacity: 1;
-}
-
-.secret57-sign.crack-start .secret57-crack-main {
-    animation: secret57CrackBegin .9s ease-out forwards;
-}
-
-/* CRECIMIENTO Y RAMIFICACIÓN */
-
-.secret57-sign.crack-growing .secret57-crack-main {
-    animation: secret57CrackGrow 3s ease-in-out forwards;
-}
-
-.secret57-sign.crack-growing .secret57-crack-branch-left {
-    animation: secret57BranchLeft 2.8s ease-out forwards;
-}
-
-.secret57-sign.crack-growing .secret57-crack-branch-right {
-    animation: secret57BranchRight 2.2s ease-out forwards;
-}
-
-.secret57-sign.crack-growing .secret57-crack {
-    filter: brightness(1.8);
-}
-
-.secret57-sign.crack-growing .secret57-crack-main {
-    animation:
-        secret57CrackGrow 3s ease-in-out forwards,
-        secret57LavaPulse 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes secret57LavaPulse {
-    0% {
-        filter: brightness(1.2) saturate(1.2);
-    }
-    50% {
-        filter: brightness(2.8) saturate(1.8);
-    }
-    100% {
-        filter: brightness(1.7) saturate(1.5);
-    }
-}
-
-.secret57-sign.breaking .secret57-crack-main {
-    animation: none;
-}
-
-/* ILUMINACIÓN FINAL */
-
-.secret57-sign.breaking .secret57-crack {
-    filter: brightness(3);
-    opacity: 1;
-}
-
-.secret57-sign.breaking .secret57-crack-main {
-    width: 34px;
-    filter: brightness(2.8) saturate(2);
-    transition: width 1.2s ease-out;
-}
-
-.secret57-sign.revealed .secret57-crack {
-    opacity: 0;
-    transition: opacity 1.1s ease-out;
-}
-
-.secret57-sign.breaking .secret57-crack-main,
-.secret57-sign.breaking .secret57-crack-branch {
-    box-shadow:
-        0 0 4px #fff,
-        0 0 12px #fff2b0,
-        0 0 25px #ff6a00,
-        0 0 40px #ff1600;
-}
-
-
-.secret57-sign.breaking .secret57-sign-title,
-.secret57-sign.breaking .secret57-sign-message {
-    animation: secret57ContentBurn .8s ease forwards;
-}
-
-/* ANIMACIONES DE LA GRIETA */
-
-@keyframes secret57CrackBegin {
-    from {
-        height: 0;
-        opacity: 0;
-    }
-    to {
-        height: 5%;
-        opacity: 1;
-    }
-}
-
-@keyframes secret57CrackGrow {
-    0% {
-        height: 5%;
-    }
-    15% {
-        height: 12%;
-    }
-    30% {
-        height: 24%;
-    }
-    48% {
-        height: 39%;
-    }
-    65% {
-        height: 57%;
-    }
-    82% {
-        height: 79%;
-    }
-    94% {
-        height: 94%;
-    }
-    100% {
-        height: 100%;
-    }
-}
-
-@keyframes secret57BranchLeft {
-        0% {
-        height: 0;
-        width: 3px;
-        opacity: 0;
-        transform: rotate(-25deg);
-    }
-    35% {
-        height: 9%;
-        width: 7px;
-        opacity: 1;
-        transform: rotate(-42deg);
-    }
-    100% {
-        height: 25%;
-        width: 12px;
-        opacity: 1;
-        transform: rotate(-58deg);
-    }
-}
-
-@keyframes secret57BranchRight {
-    0% {
-        height: 0;
-        width: 3px;
-        opacity: 0;
-        transform: rotate(25deg);
-    }
-    45% {
-        height: 7%;
-        width: 6px;
-        opacity: 1;
-        transform: rotate(38deg);
-    }
-    100% {
-        height: 18%;
-        width: 10px;
-        opacity: 1;
-        transform: rotate(51deg);
-    }
-}
+}       
 
 /* APARICIÓN DEL MENSAJE */
 
