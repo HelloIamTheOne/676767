@@ -5829,6 +5829,109 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
             
+/* DOS MITADES DEL CARTEL — SECRETO 57 */
+
+.secret57-split-pieces {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.secret57-piece {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        145deg,
+        #570606,
+        #210000 55%,
+        #430303
+    );
+    border-top: 2px solid #a90000;
+    border-bottom: 2px solid #a90000;
+    box-shadow:
+        inset 0 0 20px rgba(255, 20, 20, .2),
+        0 0 12px rgba(255, 0, 0, .3);
+    transition:
+        transform 1.5s cubic-bezier(.45, 0, .8, .35),
+        opacity 1.8s ease;
+    transform-style: preserve-3d;
+}
+
+.secret57-piece-left {
+    left: 0;
+    transform-origin: 96% 0%;
+    clip-path: polygon(
+        0 0, 100% 0,
+        96% 12%, 100% 24%,
+        95% 38%, 100% 52%,
+        94% 68%, 100% 83%,
+        96% 100%, 0 100%
+    );
+    border-left: 2px solid #a90000;
+}
+
+.secret57-piece-right {
+    right: 0;
+    transform-origin: 4% 0%;
+    clip-path: polygon(
+        0 0, 100% 0, 100% 100%,
+        4% 100%, 0 83%,
+        6% 68%, 0 52%,
+        5% 38%, 0 24%,
+        4% 12%
+    );
+    border-right: 2px solid #a90000;
+}
+
+/* CADENAS UNIDAS A CADA MITAD */
+
+.secret57-piece .secret57-chain {
+    top: -55px;
+    left: 48%;
+    right: auto;
+    height: 75px;
+    z-index: 8;
+    animation: none !important;
+    transform: rotate(0deg);
+}
+
+/* APERTURA Y CAÍDA */
+
+.secret57-sign.breaking .secret57-split-pieces {
+    opacity: 1;
+}
+
+.secret57-sign.breaking .secret57-piece-left {
+    transform: rotate(48deg);
+}
+
+.secret57-sign.breaking .secret57-piece-right {
+    transform: rotate(-48deg);
+}
+
+/* LAS MITADES SE APAGAN SIN DESAPARECER */
+
+.secret57-sign.revealed .secret57-piece {
+    opacity: .38;
+    filter: brightness(.45);
+}
+
+/* OCULTAR EL CARTEL ORIGINAL AL SEPARARSE */
+
+.secret57-sign.breaking {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.secret57-sign.breaking::before,
+.secret57-sign.breaking::after {
+    opacity: 0;
+}
 
 /* GRIETA CENTRAL PROGRESIVA — SECRETO 57 */
 
