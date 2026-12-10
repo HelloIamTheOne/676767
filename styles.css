@@ -5895,11 +5895,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(-8deg) translate(-2px, 3px);
+        transform: rotate(-5deg) translate(-2px, 3px);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(-18deg) translate(-7px, 10px);
+        transform: rotate(-10deg) translate(-7px, 10px);
         filter: brightness(.22);
     }
 }
@@ -5910,11 +5910,11 @@ padding: clamp(20px, 4vw, 38px);
         filter: brightness(1);
     }
     35% {
-        transform: rotate(8deg) translate(2px, 3px);
+        transform: rotate(5deg) translate(2px, 3px);
         filter: brightness(.8);
     }
     100% {
-        transform: rotate(18deg) translate(7px, 10px);
+        transform: rotate(10deg) translate(7px, 10px);
         filter: brightness(.22);
     }
 }
