@@ -5793,6 +5793,87 @@ padding: clamp(20px, 4vw, 38px);
     }
 }
             
+/* FRAGMENTOS IRREGULARES DEL CARTEL — SECRETO 57 */
+
+.secret57-fragments {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.secret57-fragment {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    background:
+        linear-gradient(145deg, #690909, #210000 60%, #4b0505);
+    border: 1px solid rgba(255, 100, 45, .7);
+    box-shadow:
+        inset 0 0 12px rgba(255, 35, 0, .35),
+        0 0 9px rgba(255, 55, 0, .45);
+}
+
+.secret57-sign.resolved .secret57-fragment {
+    animation: secret57FragmentFall 1.1s cubic-bezier(.55, .05, .8, .35) forwards;
+}
+
+.fragment-1 {
+    clip-path: polygon(0 0, 48% 0, 43% 35%, 30% 43%, 0 38%);
+    --x: -65px;
+    --r: -24deg;
+    animation-delay: .65s !important;
+}
+
+.fragment-2 {
+    clip-path: polygon(48% 0, 100% 0, 100% 42%, 68% 36%, 43% 35%);
+    --x: 75px;
+    --r: 27deg;
+    animation-delay: .72s !important;
+}
+
+.fragment-3 {
+    clip-path: polygon(0 38%, 30% 43%, 43% 35%, 47% 68%, 25% 100%, 0 100%);
+    --x: -85px;
+    --r: -35deg;
+    animation-delay: .78s !important;
+}
+
+.fragment-4 {
+    clip-path: polygon(43% 35%, 68% 36%, 100% 42%, 100% 100%, 72% 100%, 47% 68%);
+    --x: 90px;
+    --r: 32deg;
+    animation-delay: .82s !important;
+}
+
+.fragment-5 {
+    clip-path: polygon(30% 43%, 43% 35%, 47% 68%, 25% 100%, 0 100%);
+    --x: -35px;
+    --r: -48deg;
+    animation-delay: .88s !important;
+}
+
+.fragment-6 {
+    clip-path: polygon(47% 68%, 68% 36%, 100% 42%, 100% 100%, 72% 100%);
+    --x: 45px;
+    --r: 43deg;
+    animation-delay: .94s !important;
+}
+
+@keyframes secret57FragmentFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0) scale(1);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), 190px) rotate(var(--r)) scale(.75);
+    }
+}
 
 /* APARICIÓN DEL MENSAJE */
 
