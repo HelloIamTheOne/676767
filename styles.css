@@ -6037,6 +6037,11 @@ padding: clamp(20px, 4vw, 38px);
     opacity: 1;
 }
 
+.secret57-sign.revealed .secret57-crack {
+    opacity: 0;
+    transition: opacity 1.1s ease-out;
+}
+
 .secret57-sign.breaking .secret57-crack-main,
 .secret57-sign.breaking .secret57-crack-branch {
     box-shadow:
