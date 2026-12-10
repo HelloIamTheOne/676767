@@ -3037,7 +3037,7 @@ setTimeout(function () {
 setTimeout(function () {
     sign.classList.add('revealed');
     finalMessage.classList.add('visible');
-}, 3400);
+}, 4400);
 
     // Comprobar si el diálogo de la trampa ya apareció.
     if (dialogue.classList.contains('visible')) {
