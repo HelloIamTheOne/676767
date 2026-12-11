@@ -3423,3 +3423,211 @@ function clearAccountCodeData() {
         window.closeAccountCodeWindow();
     }
 }
+
+
+/* =========================================
+   DESBLOQUEO DE BÚSQUEDA GLOBAL
+   TRES ETAPAS INDEPENDIENTES
+========================================= */
+
+(function () {
+    const STORAGE_KEY = "archivo_clasificado_global_search";
+    const LIMIT = 9;
+    const TIME_LIMIT = 5 * 60 * 1000;
+
+    const state = {
+        docs: { count: 0, last: 0, completed: false },
+        admin: { count: 0, last: 0, completed: false },
+        classification: { count: 0, last: 0, completed: false }
+    };
+
+    function loadState() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            if (!saved) return;
+
+            Object.keys(state).forEach(key => {
+                if (saved[key]) {
+                    state[key].count = Math.min(
+                        LIMIT,
+                        Math.max(0, Number(saved[key].count) || 0)
+                    );
+
+                    state[key].last =
+                        Number(saved[key].last) || 0;
+
+                    state[key].completed =
+                        saved[key].completed === true;
+                }
+            });
+        } catch (error) {
+            console.error("Error leyendo progreso:", error);
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+
+        updateGlobalSearchStar();
+    }
+
+    function registerAction(stage) {
+        const item = state[stage];
+
+        if (!item || item.completed) return;
+
+        const now = Date.now();
+
+        if (
+            item.last &&
+            now - item.last > TIME_LIMIT
+        ) {
+            item.count = 0;
+        }
+
+        item.count++;
+        item.last = now;
+
+        if (item.count >= LIMIT) {
+            item.count = LIMIT;
+            item.completed = true;
+        }
+
+        saveState();
+    }
+
+    function updateGlobalSearchStar() {
+        const star = document.getElementById(
+            "secret57GlobalSearchStar"
+        );
+
+        if (!star) return;
+
+        const allCompleted = Object.values(state)
+            .every(item => item.completed);
+
+        star.hidden = !allCompleted;
+    }
+
+    loadState();
+
+    /* ETAPA 1: ENTRAR Y SALIR DE DOCUMENTOS */
+
+    let currentPage =
+        document.querySelector(".page.active")?.id || "home";
+
+    let docsEnteredAt = 0;
+
+    const originalShow = window.show;
+
+    if (typeof originalShow === "function") {
+        window.show = function (page) {
+            const previousPage = currentPage;
+
+            if (
+                page === "docs" &&
+                previousPage !== "docs"
+            ) {
+                docsEnteredAt = Date.now();
+            }
+
+            if (
+                previousPage === "docs" &&
+                page !== "docs" &&
+                docsEnteredAt
+            ) {
+                if (
+                    Date.now() - docsEnteredAt <= TIME_LIMIT
+                ) {
+                    registerAction("docs");
+                } else if (!state.docs.completed) {
+                    state.docs.count = 0;
+                    state.docs.last = 0;
+                    saveState();
+                }
+
+                docsEnteredAt = 0;
+            }
+
+            currentPage = page;
+
+            return originalShow.apply(this, arguments);
+        };
+    }
+
+    /* ETAPA 2: ABRIR Y CERRAR ADMINISTRADOR */
+
+    let adminPanelOpenedAt = 0;
+
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const label = button.textContent
+            .trim()
+            .toLowerCase();
+
+        if (
+            label !== "administrador" &&
+            label !== "cancelar"
+        ) return;
+
+        const panel = document.getElementById("loginPanel");
+
+        if (!panel) return;
+
+        requestAnimationFrame(function () {
+            const isVisible =
+                getComputedStyle(panel).display !== "none";
+
+            if (isVisible) {
+                adminPanelOpenedAt = Date.now();
+                return;
+            }
+
+            if (adminPanelOpenedAt) {
+                if (
+                    Date.now() - adminPanelOpenedAt <= TIME_LIMIT
+                ) {
+                    registerAction("admin");
+                } else if (!state.admin.completed) {
+                    state.admin.count = 0;
+                    state.admin.last = 0;
+                    saveState();
+                }
+
+                adminPanelOpenedAt = 0;
+            }
+        });
+    });
+
+    /* ETAPA 3: BOTÓN BLOQUEADO DE CLASIFICACIÓN 3 */
+
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest(
+            "#class .card button"
+        );
+
+        if (!button) return;
+
+        const card = button.closest(".card");
+        const title = card?.querySelector("h3");
+
+        if (
+            title?.textContent.trim() === "Clasificación 3" &&
+            button.textContent.trim() === "Bloqueado"
+        ) {
+            registerAction("classification");
+        }
+    });
+
+    /* ESTADO INICIAL DE LA ESTRELLA */
+
+    updateGlobalSearchStar();
+
+})();
