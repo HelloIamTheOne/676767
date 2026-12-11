@@ -2571,24 +2571,124 @@ async function requestAdminPasswordRecovery() {
 }
 
 
-
 /* =================================
    ACCESO DINÁMICO A SECRET57
+   DIÁLOGO DE AUTORIZACIÓN
 ================================= */
 
 (function () {
     const originalShow = window.show;
+    let secret57EntryAuthorized = false;
+
+    const overlay = document.getElementById("secret57AccessOverlay");
+    const dialogue = document.getElementById("secret57AccessDialogue");
+
+    const denied = document.getElementById("secret57AccessDenied");
+    const challenge = document.getElementById("secret57AccessChallenge");
+    const burned = document.getElementById("secret57AccessBurned");
+    const granted = document.getElementById("secret57AccessGranted");
+
+    const input = document.getElementById("secret57AccessCode");
+    const submit = document.getElementById("secret57AccessSubmit");
 
     window.areSecret57CodesVisible = function () {
-    return (
-        typeof window.areSecret57CodesUnlocked === "function" &&
-        window.areSecret57CodesUnlocked()
-    );
-};
+        return (
+            typeof window.areSecret57CodesUnlocked === "function" &&
+            window.areSecret57CodesUnlocked()
+        );
+    };
+
+    function hideAllAccessStates() {
+        denied.hidden = true;
+        challenge.hidden = true;
+        burned.hidden = true;
+        granted.hidden = true;
+    }
+
+    window.openSecret57Access = function () {
+        if (!overlay || !dialogue) return;
+
+        secret57EntryAuthorized = false;
+
+        hideAllAccessStates();
+
+        dialogue.classList.remove("burning");
+
+        input.value = "";
+        input.disabled = false;
+        submit.disabled = false;
+
+        overlay.hidden = false;
+
+        if (!window.areSecret57CodesVisible()) {
+            denied.hidden = false;
+            return;
+        }
+
+        challenge.hidden = false;
+
+        setTimeout(() => {
+            input.focus();
+        }, 150);
+    };
+
+    window.submitSecret57AccessCode = function () {
+        if (challenge.hidden || input.disabled) return;
+
+        if (!window.areSecret57CodesVisible()) {
+            hideAllAccessStates();
+            denied.hidden = false;
+            return;
+        }
+
+        if (input.value.trim() !== "8757") {
+            input.disabled = true;
+            submit.disabled = true;
+
+            challenge.hidden = true;
+
+            dialogue.classList.add("burning");
+
+            dialogue.addEventListener("animationend", function (event) {
+                if (
+                    event.target !== dialogue ||
+                    event.animationName !== "secret57AccessBurn"
+                ) return;
+
+                burned.hidden = false;
+            });
+
+            return;
+        }
+
+        challenge.hidden = true;
+        granted.hidden = false;
+    };
+
+    window.enterSecret57 = function () {
+        if (!window.areSecret57CodesVisible()) {
+            hideAllAccessStates();
+            denied.hidden = false;
+            return;
+        }
+
+        secret57EntryAuthorized = true;
+        overlay.hidden = true;
+
+        window.show("secret57");
+    };
 
     window.show = function (id) {
         if (id === "secret57") {
-            if (!window.areSecret57CodesVisible()) return;
+            if (
+                !secret57EntryAuthorized ||
+                !window.areSecret57CodesVisible()
+            ) {
+                secret57EntryAuthorized = false;
+                return;
+            }
+
+            secret57EntryAuthorized = false;
 
             document.querySelectorAll(".page").forEach(page => {
                 page.classList.remove("active");
@@ -2610,6 +2710,7 @@ async function requestAdminPasswordRecovery() {
             return;
         }
 
+        secret57EntryAuthorized = false;
         originalShow(id);
     };
 
@@ -2617,9 +2718,7 @@ async function requestAdminPasswordRecovery() {
 
     if (trigger) {
         trigger.addEventListener("click", function () {
-            if (window.areSecret57CodesVisible()) {
-                window.show("secret57");
-            }
+            window.openSecret57Access();
         });
     }
 
@@ -2631,7 +2730,7 @@ async function requestAdminPasswordRecovery() {
             section.classList.contains("active") &&
             !window.areSecret57CodesVisible()
         ) {
-                        const originalRecordSecretUnlock = window.recordSecretUnlock;
+            const originalRecordSecretUnlock = window.recordSecretUnlock;
 
             window.recordSecretUnlock = function () {};
 
@@ -2650,31 +2749,6 @@ async function requestAdminPasswordRecovery() {
         attributeFilter: ["class", "style"]
     });
 })();
-
-
-
- /* DETECCIÓN SECRET 57 — TELÉFONOS EN MODO ESCRITORIO */
-
-(function () {
-    function detectSecret57DisplayMode() {
-        const hasTouch =
-            navigator.maxTouchPoints > 0 ||
-            "ontouchstart" in window;
-
-        const desktopView = window.innerWidth >= 700;
-
-        document.body.classList.toggle(
-            "secret57-desktop-phone",
-            hasTouch && desktopView
-        );
-    }
-
-    detectSecret57DisplayMode();
-
-    window.addEventListener("resize", detectSecret57DisplayMode);
-    window.addEventListener("orientationchange", detectSecret57DisplayMode);
-})();
-
 
 
 /* SECRET 57 — DETECCIÓN Y REVELACIÓN DEL CÓDIGO 98 */
