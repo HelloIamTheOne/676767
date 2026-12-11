@@ -8117,3 +8117,31 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     }
 }
 
+
+/* CORRECCIÓN: ESTRELLA INDEPENDIENTE DEL CAMPO DE ESCRITURA */
+
+#secret57 .secret57-global-search-star {
+    position: absolute;
+    left: calc(50% + 90px);
+    top: 50%;
+    flex: none;
+    transform: translateY(-50%);
+}
+
+#secret57 .secret57-global-search-star:not([hidden]):hover {
+    transform: translateY(-50%) scale(1.12) rotate(12deg);
+}
+
+#secret57 .secret57-global-search-star:not([hidden]):active {
+    transform: translateY(-50%) scale(.92);
+}
+
+@media (max-width: 480px) {
+    #secret57 .secret57-global-search-star {
+        left: calc(50% + 86px);
+    }
+}
+
+body.secret57-desktop-phone #secret57 .secret57-global-search-star {
+    left: calc(50% + 100px);
+}
