@@ -7393,34 +7393,46 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     animation: secretHistoryAppear .35s ease;
 }
 
+
 .profile-secret-history-header {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 17px 18px;
-    border-bottom: 1px solid rgba(57, 255, 20, .25);
+    justify-content: center;
+    min-height: 62px;
+    padding: 15px 58px 15px 18px;
+    border-bottom: 1px solid var(--history-accent, #39ff14);
 }
 
 .profile-secret-history-header h3 {
     margin: 0;
-    color: #baffad;
+    color: var(--history-accent, #baffad);
     font-size: 14px;
     letter-spacing: 1.5px;
-    text-shadow: 0 0 10px rgba(57, 255, 20, .5);
+    text-align: center;
+    text-shadow: 0 0 10px var(--history-accent, #39ff14);
 }
 
 .profile-secret-history-close {
-    flex: 0 0 34px;
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 34px;
     height: 34px;
-    border: 1px solid rgba(57, 255, 20, .5);
+    padding: 0;
+    border: 1px solid var(--history-accent, #39ff14);
     border-radius: 9px;
-    background: rgba(57, 255, 20, .08);
-    color: #baffad;
+    background: transparent;
+    color: var(--history-accent, #baffad);
     font-size: 25px;
+    line-height: 1;
     cursor: pointer;
 }
+
 
 .profile-secret-history-content {
     padding: 17px;
