@@ -7441,9 +7441,10 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 
 .secret-history-total {
     margin: 0 0 15px;
-    color: #39ff14;
+    color: var(--history-accent, #39ff14);
     font-size: 13px;
     font-weight: 800;
+    text-shadow: 0 0 8px var(--history-accent, #39ff14);
 }
 
 .secret-history-entry {
