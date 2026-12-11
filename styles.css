@@ -7502,3 +7502,122 @@ body.secret57-desktop-phone #secret57 .secret57-input {
         transform: translateY(0) scale(1);
     }
 }
+
+
+/* VENTANA DE CONFIRMACIÓN — SECRETO 57 */
+
+.secret57-confirm-overlay[hidden] {
+    display: none !important;
+}
+
+.secret57-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 21000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 3, 0, .82);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    animation: secret57ConfirmFade .4s ease both;
+}
+
+.secret57-confirm-window {
+    position: relative;
+    width: min(390px, 92vw);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 145, 35, .8);
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 105, 0, .2), transparent 65%),
+        linear-gradient(145deg, #241006, #0c0502 75%);
+    box-shadow:
+        0 0 15px rgba(255, 105, 0, .45),
+        0 0 42px rgba(255, 65, 0, .22),
+        inset 0 0 25px rgba(255, 115, 0, .1);
+    animation: secret57ConfirmAppear .55s ease both;
+}
+
+.secret57-confirm-message {
+    margin-bottom: 28px;
+    color: #ffd29a;
+    font-size: 17px;
+    line-height: 1.65;
+    text-shadow:
+        0 0 7px rgba(255, 145, 35, .65),
+        0 0 16px rgba(255, 75, 0, .35);
+}
+
+.secret57-confirm-options {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.secret57-confirm-options button {
+    min-width: 105px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.secret57-confirm-yes {
+    color: #fff0d5;
+    border: 1px solid #ffad42;
+    background: linear-gradient(145deg, #ff8c19, #a92c00);
+    box-shadow:
+        0 0 10px rgba(255, 130, 20, .7),
+        0 0 25px rgba(255, 75, 0, .35),
+        inset 0 0 10px rgba(255, 220, 150, .2);
+    text-shadow: 0 0 7px #ffb45e;
+    cursor: pointer;
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    animation: secret57ConfirmGlow 1.8s ease-in-out infinite alternate;
+}
+
+.secret57-confirm-yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter: brightness(1.3);
+    box-shadow:
+        0 0 15px #ffad42,
+        0 0 35px rgba(255, 75, 0, .8);
+}
+
+.secret57-confirm-yes:active {
+    transform: scale(.94);
+    filter: brightness(1.5);
+}
+
+.secret57-confirm-no {
+    color: #66564a;
+    border: 1px solid #49382d;
+    background: linear-gradient(145deg, #211914, #100c09);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, .8);
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+@keyframes secret57ConfirmFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes secret57ConfirmAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes secret57ConfirmGlow {
+    from { filter: brightness(.9); }
+    to { filter: brightness(1.2); }
+}
