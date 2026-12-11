@@ -715,6 +715,22 @@ function renderProfileSecrets() {
                     modalContent.appendChild(entry);
                 });
 
+const level = window.getProfileClassificationLevel();
+
+const historyColors = {
+    1: "#39FF14",
+    2: "#39FF14",
+    3: "#FF3030",
+    4: "#FFFFFF",
+    5: "#87CEFA"
+};
+
+overlay.style.setProperty(
+    "--history-accent",
+    historyColors[level] || "#39FF14"
+);
+
+
                 overlay.hidden = false;
             });
 
