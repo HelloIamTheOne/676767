@@ -3871,3 +3871,194 @@ function clearAccountCodeData() {
         return originalShow.apply(this, arguments);
     };
 })();
+
+
+
+/* =========================================
+   BUSCADOR GLOBAL — RESULTADOS Y DETALLES
+========================================= */
+
+(function () {
+    const searchInput = document.getElementById("globalAccountSearchInput");
+    const searchType = document.getElementById("globalAccountSearchType");
+    const searchButton = document.getElementById("globalAccountSearchButton");
+    const message = document.getElementById("globalAccountSearchMessage");
+    const results = document.getElementById("globalAccountSearchResults");
+
+    if (!searchInput || !searchType || !searchButton || !message || !results) {
+        return;
+    }
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function formatDate(value) {
+        if (!value) return "No disponible";
+
+        return new Date(value).toLocaleDateString("es-CR", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+    }
+
+    async function showPublicDetail(accountCode, detailType, panel, button) {
+        button.disabled = true;
+        panel.textContent = "CONSULTANDO INFORMACIÓN...";
+
+        try {
+            const { data, error } = await profileDB.rpc(
+                "get_public_account_details",
+                { p_account_code: accountCode }
+            );
+
+            if (error) throw error;
+
+            const record = Array.isArray(data) ? data[0] : data;
+
+            if (!record) {
+                panel.textContent = "Información no disponible.";
+                return;
+            }
+
+            const values = {
+                secrets: {
+                    label: "SECRETOS DESCUBIERTOS",
+                    value: String(record.secrets_discovered)
+                },
+                time: {
+                    label: "FECHA DE REGISTRO",
+                    value: formatDate(record.created_at)
+                },
+                classification: {
+                    label: "NIVEL HISTÓRICO MÁXIMO",
+                    value: "NIVEL " + record.highest_level
+                }
+            };
+
+            const selected = values[detailType];
+
+            panel.replaceChildren(
+                createElement("strong", "", selected.label),
+                createElement("p", "", selected.value)
+            );
+
+        } catch (error) {
+            console.error("Error consultando información pública:", error);
+            panel.textContent = "No se pudo consultar esta información.";
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    function renderAccount(record) {
+        const card = createElement("article", "global-account-result-card");
+
+        const information = createElement("div", "global-account-result-info");
+        information.append(
+            createElement("h3", "", record.username),
+            createElement("p", "", "CÓDIGO: " + record.account_code),
+            createElement("p", "", "REGISTRO: " + formatDate(record.created_at)),
+            createElement("p", "", "NIVEL HISTÓRICO: " + record.highest_level)
+        );
+
+        const details = createElement("div", "global-account-result-details");
+
+        const buttons = createElement("div", "global-account-result-buttons");
+
+        const detailPanel = createElement("div", "global-account-result-detail");
+
+        [
+            { type: "secrets", label: "Mostrar: Secretos" },
+            { type: "time", label: "Mostrar: Tiempo" },
+            { type: "classification", label: "Mostrar: Clasificación" }
+        ].forEach(item => {
+            const button = createElement("button", "", item.label);
+            button.type = "button";
+
+            button.addEventListener("click", () => {
+                showPublicDetail(
+                    record.account_code,
+                    item.type,
+                    detailPanel,
+                    button
+                );
+            });
+
+            buttons.appendChild(button);
+        });
+
+        details.append(buttons, detailPanel);
+        card.append(information, details);
+
+        return card;
+    }
+
+    async function performSearch() {
+        if (
+            !window.currentProfileUser ||
+            window.globalSearchAccessGranted !== true
+        ) {
+            message.textContent = "Debes verificar el acceso nuevamente.";
+            return;
+        }
+
+        const query = searchInput.value.trim();
+        const type = searchType.value;
+
+        if (query.length < 3 || query.length > 50) {
+            message.textContent = "Introduce entre 3 y 50 caracteres.";
+            return;
+        }
+
+        searchButton.disabled = true;
+        message.textContent = "BUSCANDO CUENTAS...";
+        results.replaceChildren();
+        results.hidden = true;
+
+        try {
+            const { data, error } = await profileDB.rpc(
+                "search_public_accounts",
+                {
+                    p_search_type: type,
+                    p_search: query
+                }
+            );
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                message.textContent =
+                    "¡Ups, parece que lo que estás buscando no está disponible!";
+                return;
+            }
+
+            data.forEach(record => {
+                results.appendChild(renderAccount(record));
+            });
+
+            results.hidden = false;
+            message.textContent =
+                "CUENTAS ENCONTRADAS: " + data.length;
+
+        } catch (error) {
+            console.error("Error en Búsqueda Global:", error);
+            message.textContent =
+                error.message || "No se pudo completar la búsqueda.";
+        } finally {
+            searchButton.disabled = false;
+        }
+    }
+
+    searchButton.addEventListener("click", performSearch);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            performSearch();
+        }
+    });
+})();
