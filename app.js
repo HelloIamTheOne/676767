@@ -3063,20 +3063,17 @@ window.activateSecret57Trap = function () {
 };
 
 
+
 window.submitSecret57Code = function () {
     const input = document.getElementById('secret57Input');
     const submit = document.getElementById('secret57Submit');
-    const sign = document.querySelector('#secret57 .secret57-sign');
-const scene = document.querySelector('#secret57 .secret57-scene');
-    const finalMessage = document.getElementById('secret57FinalMessage');
-    const trapButton = document.getElementById('secret57TrapButton');
-    const dialogue = document.getElementById('secret57TrapDialogue');
+    const overlay = document.getElementById('secret57ConfirmOverlay');
 
     if (
-    !input || !submit || !sign || !scene ||
-    !finalMessage || !trapButton || !dialogue ||
-    window.secret57Resolved
-) return;
+        !input || !submit || !overlay ||
+        window.secret57Resolved ||
+        window.secret57ConfirmPending
+    ) return;
 
     if (input.value.trim() !== '875798') {
         input.classList.add('invalid');
@@ -3088,36 +3085,63 @@ const scene = document.querySelector('#secret57 .secret57-scene');
         return;
     }
 
-    // El código es correcto: comienza la secuencia de destrucción.
-window.secret57Resolved = true;
+    // Código correcto: esperar confirmación.
+    window.secret57ConfirmPending = true;
 
-input.disabled = true;
-submit.disabled = true;
+    input.disabled = true;
+    submit.disabled = true;
 
-sign.classList.add('resolved', 'crack-start');
-scene.classList.add('resolved');
+    overlay.hidden = false;
+};
 
-// FASE 1: la grieta comienza a crecer.
-setTimeout(function () {
-    sign.classList.add('crack-growing');
-}, 900);
+window.confirmSecret57Animation = function () {
+    const input = document.getElementById('secret57Input');
+    const submit = document.getElementById('secret57Submit');
+    const overlay = document.getElementById('secret57ConfirmOverlay');
+    const sign = document.querySelector('#secret57 .secret57-sign');
+    const scene = document.querySelector('#secret57 .secret57-scene');
+    const finalMessage = document.getElementById('secret57FinalMessage');
+    const trapButton = document.getElementById('secret57TrapButton');
+    const dialogue = document.getElementById('secret57TrapDialogue');
 
-// FASE 2: el cartel empieza a ceder y quemarse.
-setTimeout(function () {
-    sign.classList.add('breaking');
-}, 4900);
+    if (
+        !input || !submit || !overlay || !sign || !scene ||
+        !finalMessage || !trapButton || !dialogue ||
+        !window.secret57ConfirmPending ||
+        window.secret57Resolved
+    ) return;
 
-// FASE 3: el cartel termina de romperse y aparece el mensaje.
-setTimeout(function () {
-    sign.classList.add('revealed');
-    finalMessage.classList.add('visible');
+    overlay.hidden = true;
+    window.secret57ConfirmPending = false;
+    window.secret57Resolved = true;
 
-    if (typeof window.recordSecretUnlock === "function") {
-        window.recordSecretUnlock("secret4");
-    }
-}, 6200);
+    input.disabled = true;
+    submit.disabled = true;
 
-    // Comprobar si el diálogo de la trampa ya apareció.
+    sign.classList.add('resolved', 'crack-start');
+    scene.classList.add('resolved');
+
+    // FASE 1: la grieta comienza a crecer.
+    setTimeout(function () {
+        sign.classList.add('crack-growing');
+    }, 900);
+
+    // FASE 2: el cartel empieza a ceder y quemarse.
+    setTimeout(function () {
+        sign.classList.add('breaking');
+    }, 4900);
+
+    // FASE 3: termina la ruptura y se registra el secreto.
+    setTimeout(function () {
+        sign.classList.add('revealed');
+        finalMessage.classList.add('visible');
+
+        if (typeof window.recordSecretUnlock === "function") {
+            window.recordSecretUnlock("secret4");
+        }
+    }, 6200);
+
+    // Restaurar el botón VOLVER y resolver la trampa.
     if (dialogue.classList.contains('visible')) {
         dialogue.classList.add('secret57-dialogue-burning');
 
@@ -3131,8 +3155,7 @@ setTimeout(function () {
             trapButton.disabled = false;
         }, 1300);
 
-        } else {
-        // Restaurar VOLVER aunque el diálogo no haya aparecido.
+    } else {
         trapButton.disabled = false;
         trapButton.classList.remove('burning', 'burned');
         trapButton.classList.add('secret57-return-restored');
