@@ -1286,6 +1286,31 @@ if (profileArea) {
 
         window.currentProfile = null;
         window.currentProfileUser = null;
+
+window.globalSearchAccessGranted = false;
+
+const globalSearchOverlay =
+    document.getElementById("globalSearchCodeOverlay");
+
+if (globalSearchOverlay) {
+    globalSearchOverlay.hidden = true;
+}
+
+const globalSearchPage =
+    document.getElementById("globalAccountSearch");
+
+if (globalSearchPage) {
+    globalSearchPage.classList.remove("active");
+}
+
+const globalSearchResults =
+    document.getElementById("globalAccountSearchResults");
+
+if (globalSearchResults) {
+    globalSearchResults.replaceChildren();
+    globalSearchResults.hidden = true;
+}
+
         window.currentUserSettings = {};
         clearAccountCodeData();
 
