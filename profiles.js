@@ -3540,15 +3540,7 @@ function clearAccountCodeData() {
                 page !== "docs" &&
                 docsEnteredAt
             ) {
-                if (
-                    Date.now() - docsEnteredAt <= TIME_LIMIT
-                ) {
-                    registerAction("docs");
-                } else if (!state.docs.completed) {
-                    state.docs.count = 0;
-                    state.docs.last = 0;
-                    saveState();
-                }
+                registerAction("docs");
 
                 docsEnteredAt = 0;
             }
@@ -3591,15 +3583,7 @@ function clearAccountCodeData() {
             }
 
             if (adminPanelOpenedAt) {
-                if (
-                    Date.now() - adminPanelOpenedAt <= TIME_LIMIT
-                ) {
-                    registerAction("admin");
-                } else if (!state.admin.completed) {
-                    state.admin.count = 0;
-                    state.admin.last = 0;
-                    saveState();
-                }
+                registerAction("admin");
 
                 adminPanelOpenedAt = 0;
             }
