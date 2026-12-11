@@ -8025,3 +8025,95 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
         font-size: 13px;
     }
 }
+
+
+
+/* =========================================
+   TARJETAS DE RESULTADOS — BÚSQUEDA GLOBAL
+========================================= */
+
+.global-account-result-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-bottom: 16px;
+    padding: 20px;
+    border: 1px solid rgba(57,255,20,.38);
+    border-radius: 13px;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(57,255,20,.09), transparent 65%),
+        rgba(3,17,8,.88);
+    box-shadow: 0 0 16px rgba(57,255,20,.08);
+    backdrop-filter: blur(10px);
+}
+
+.global-account-result-info h3 {
+    margin: 0 0 14px;
+    color: #baffaa;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 9px rgba(57,255,20,.4);
+}
+
+.global-account-result-info p {
+    margin: 8px 0;
+    color: #b8cbb3;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.global-account-result-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+}
+
+.global-account-result-buttons button {
+    min-height: 42px;
+    padding: 10px;
+    border: 1px solid rgba(57,255,20,.45);
+    border-radius: 8px;
+    background: rgba(57,255,20,.07);
+    color: #baffaa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.global-account-result-buttons button:hover:not(:disabled) {
+    background: rgba(57,255,20,.17);
+    border-color: #39ff14;
+    box-shadow: 0 0 13px rgba(57,255,20,.2);
+}
+
+.global-account-result-buttons button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.global-account-result-detail {
+    min-height: 20px;
+    margin-top: 13px;
+    padding: 12px;
+    border-left: 2px solid #39ff14;
+    background: rgba(57,255,20,.045);
+    color: #caffbd;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.global-account-result-detail p {
+    margin: 5px 0 0;
+    color: #eaffdf;
+}
+
+@media (min-width: 620px) {
+    .global-account-result-card {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+        align-items: start;
+    }
+}
+
