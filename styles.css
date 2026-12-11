@@ -5453,15 +5453,16 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 .secret57-scene.resolved .secret57-fire-area {
-    position: absolute;
-    top: 185px;
-    left: 50%;
-    z-index: 1;
-    width: min(420px, 90vw);
-    height: min(420px, 90vw);
-    max-width: none;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 6;
+    width: 230px;
+    height: 230px;
+    max-width: 85vw;
+    margin: 75px auto 0;
+    transform: none;
+    pointer-events: auto;
 }
 
 .secret57-scene.resolved .secret57-sign {
