@@ -3974,8 +3974,9 @@ function formatElapsed(value) {
                     value: String(record.secrets_discovered)
                 },
                 time: {
-                    label: "FECHA DE REGISTRO",
-                    value: formatDate(record.created_at)
+    label: "TIEMPO DESDE EL REGISTRO",
+    value: formatElapsed(record.created_at)
+},
                 },
                 classification: {
                     label: "NIVEL HISTÓRICO MÁXIMO",
