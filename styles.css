@@ -7621,3 +7621,88 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     from { filter: brightness(.9); }
     to { filter: brightness(1.2); }
 }
+
+
+/* ESTRELLA DE BÚSQUEDA GLOBAL — SECRET57 */
+
+.secret57-input-row {
+    position: relative;
+    z-index: 8;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.secret57-global-search-star {
+    position: relative;
+    z-index: 12;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(57,255,20,.9);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(57,255,20,.24), rgba(0,20,5,.92) 72%);
+    color: #b6ff9e;
+    font-size: 34px;
+    line-height: 1;
+    text-shadow: 0 0 7px #39ff14, 0 0 16px #39ff14, 0 0 28px rgba(57,255,20,.9);
+    box-shadow: 0 0 9px rgba(57,255,20,.9), inset 0 0 12px rgba(57,255,20,.35);
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: secret57SearchStarGlow 1.8s ease-in-out infinite alternate;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.secret57-global-search-star[hidden] {
+    display: none !important;
+}
+
+.secret57-global-search-star:not([hidden]):hover {
+    transform: scale(1.12) rotate(12deg);
+    filter: brightness(1.35);
+}
+
+.secret57-global-search-star:not([hidden]):active {
+    transform: scale(.92);
+}
+
+@keyframes secret57SearchStarGlow {
+    from {
+        filter: brightness(.9);
+        box-shadow: 0 0 7px rgba(57,255,20,.65), inset 0 0 9px rgba(57,255,20,.25);
+    }
+    to {
+        filter: brightness(1.3);
+        box-shadow: 0 0 15px rgba(57,255,20,1), 0 0 28px rgba(57,255,20,.65), inset 0 0 15px rgba(57,255,20,.45);
+    }
+}
+
+@media (max-width: 480px) {
+    #secret57 .secret57-input-row {
+        gap: 8px;
+    }
+
+    #secret57 .secret57-global-search-star {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 30px;
+    }
+}
+
+body.secret57-desktop-phone #secret57 .secret57-input-row {
+    gap: 22px;
+}
+
+body.secret57-desktop-phone #secret57 .secret57-global-search-star {
+    flex-basis: 66px;
+    width: 66px;
+    height: 66px;
+    font-size: 46px;
+}
