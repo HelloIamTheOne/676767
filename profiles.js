@@ -3805,6 +3805,9 @@ function clearAccountCodeData() {
 
             window.globalSearchAccessGranted = true;
 
+            closeWindow();
+            window.show("globalAccountSearch");
+
             message.textContent = "Código verificado correctamente.";
 
         } catch (error) {
@@ -3819,4 +3822,52 @@ function clearAccountCodeData() {
             verifyButton.disabled = false;
         }
     });
+})();
+
+
+/* =========================================
+   NAVEGACIÓN — BÚSQUEDA GLOBAL DE CUENTAS
+========================================= */
+
+(function () {
+    const originalShow = window.show;
+
+    window.show = function (page) {
+
+        if (page === "globalAccountSearch") {
+
+            if (
+                window.globalSearchAccessGranted !== true ||
+                !window.currentProfileUser
+            ) {
+                if (typeof originalShow === "function") {
+                    originalShow("home");
+                }
+                return;
+            }
+
+            document.querySelectorAll(".page").forEach(section => {
+                section.classList.remove("active");
+            });
+
+            const target = document.getElementById(
+                "globalAccountSearch"
+            );
+
+            if (target) {
+                target.classList.add("active");
+            }
+
+            document.body.classList.remove(
+                "secret-mode",
+                "secret2-mode",
+                "secret3-mode",
+                "secret3-final-mode"
+            );
+
+            return;
+        }
+
+        return originalShow.apply(this, arguments);
+    };
 })();
