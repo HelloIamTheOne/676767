@@ -3976,7 +3976,6 @@ function formatElapsed(value) {
                 time: {
     label: "TIEMPO DESDE EL REGISTRO",
     value: formatElapsed(record.created_at)
-},
                 },
                 classification: {
                     label: "NIVEL HISTÓRICO MÁXIMO",
