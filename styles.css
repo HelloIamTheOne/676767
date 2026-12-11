@@ -5475,8 +5475,8 @@ padding: clamp(20px, 4vw, 38px);
 .secret57-scene.resolved .secret57-fire-area .secret57-input,
 .secret57-scene.resolved .secret57-fire-area .secret57-submit,
 .secret57-scene.resolved .secret57-fire-area .secret57-extra-symbol {
-    opacity: 0;
-    visibility: hidden;
+    opacity: 1;
+    visibility: visible;
 }
 
 .secret57-fire-ring {
