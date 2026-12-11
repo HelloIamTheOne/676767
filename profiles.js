@@ -3931,6 +3931,24 @@ function clearAccountCodeData() {
         });
     }
 
+function formatElapsed(value) {
+    if (!value) return "No disponible";
+
+    const created = new Date(value).getTime();
+
+    if (!Number.isFinite(created)) return "No disponible";
+
+    const totalMinutes = Math.floor(
+        Math.max(0, Date.now() - created) / 60000
+    );
+
+    const days = Math.floor(totalMinutes / 1440);
+    const hours = Math.floor((totalMinutes % 1440) / 60);
+    const minutes = totalMinutes % 60;
+
+    return `${days} días, ${hours} horas y ${minutes} minutos`;
+}
+
     async function showPublicDetail(accountCode, detailType, panel, button) {
         button.disabled = true;
         panel.textContent = "CONSULTANDO INFORMACIÓN...";
