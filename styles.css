@@ -5760,7 +5760,7 @@ padding: clamp(20px, 4vw, 38px);
     top: 50%;
     left: 50%;
     z-index: 5;
-    width: min(360px, 80vw);
+    width: min(220px, 58vw);
     margin: 0;
     transform: translate(-50%, -50%);
     animation:
