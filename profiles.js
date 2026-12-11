@@ -3425,80 +3425,23 @@ function clearAccountCodeData() {
 }
 
 
+
 /* =========================================
    DESBLOQUEO DE BÚSQUEDA GLOBAL
-   TRES ETAPAS INDEPENDIENTES
+   PROGRESO GUARDADO EN SUPABASE
 ========================================= */
 
 (function () {
-    const STORAGE_KEY = "archivo_clasificado_global_search";
     const LIMIT = 9;
-    const TIME_LIMIT = 5 * 60 * 1000;
 
     const state = {
-        docs: { count: 0, last: 0, completed: false },
-        admin: { count: 0, last: 0, completed: false },
-        classification: { count: 0, last: 0, completed: false }
+        docs: { count: 0, completed: false },
+        admin: { count: 0, completed: false },
+        classification: { count: 0, completed: false }
     };
 
-    function loadState() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-            if (!saved) return;
-
-            Object.keys(state).forEach(key => {
-                if (saved[key]) {
-                    state[key].count = Math.min(
-                        LIMIT,
-                        Math.max(0, Number(saved[key].count) || 0)
-                    );
-
-                    state[key].last =
-                        Number(saved[key].last) || 0;
-
-                    state[key].completed =
-                        saved[key].completed === true;
-                }
-            });
-        } catch (error) {
-            console.error("Error leyendo progreso:", error);
-        }
-    }
-
-    function saveState() {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(state)
-        );
-
-        updateGlobalSearchStar();
-    }
-
-    function registerAction(stage) {
-        const item = state[stage];
-
-        if (!item || item.completed) return;
-
-        const now = Date.now();
-
-        if (
-            item.last &&
-            now - item.last > TIME_LIMIT
-        ) {
-            item.count = 0;
-        }
-
-        item.count++;
-        item.last = now;
-
-        if (item.count >= LIMIT) {
-            item.count = LIMIT;
-            item.completed = true;
-        }
-
-        saveState();
-    }
+    let progressLoaded = false;
+    let activeUserId = null;
 
     function updateGlobalSearchStar() {
         const star = document.getElementById(
@@ -3510,17 +3453,162 @@ function clearAccountCodeData() {
         const allCompleted = Object.values(state)
             .every(item => item.completed);
 
-        star.hidden = !allCompleted;
+        star.hidden = !progressLoaded || !activeUserId || !allCompleted;
     }
 
-    loadState();
+    function resetState() {
+        Object.keys(state).forEach(key => {
+            state[key].count = 0;
+            state[key].completed = false;
+        });
+
+        progressLoaded = false;
+        updateGlobalSearchStar();
+    }
+
+    async function loadState(user) {
+        if (!user) {
+            activeUserId = null;
+            resetState();
+            return;
+        }
+
+        activeUserId = user.id;
+        progressLoaded = false;
+        updateGlobalSearchStar();
+
+        const { data, error } = await profileDB
+            .from("global_search_progress")
+            .select(
+                "docs_count, docs_last_action, docs_completed_at, " +
+                "admin_count, admin_last_action, admin_completed_at, " +
+                "classification_count, classification_last_action, classification_completed_at"
+            )
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (error) {
+            console.error(
+                "Error cargando progreso de Búsqueda Global:",
+                error
+            );
+            return;
+        }
+
+        if (activeUserId !== user.id) return;
+
+        if (data) {
+            state.docs.count = data.docs_count || 0;
+            state.docs.completed = !!data.docs_completed_at;
+
+            state.admin.count = data.admin_count || 0;
+            state.admin.completed = !!data.admin_completed_at;
+
+            state.classification.count =
+                data.classification_count || 0;
+            state.classification.completed =
+                !!data.classification_completed_at;
+        } else {
+            Object.keys(state).forEach(key => {
+                state[key].count = 0;
+                state[key].completed = false;
+            });
+        }
+
+        progressLoaded = true;
+        updateGlobalSearchStar();
+    }
+
+    async function registerAction(stage) {
+        if (
+            !activeUserId ||
+            !progressLoaded ||
+            !state[stage] ||
+            state[stage].completed
+        ) return;
+
+        try {
+            const { data, error } = await profileDB.rpc(
+                "register_global_search_action",
+                { p_stage: stage }
+            );
+
+            if (error) throw error;
+
+            if (activeUserId !== window.currentProfileUser?.id) {
+                return;
+            }
+
+            const result = Array.isArray(data) ? data[0] : data;
+
+            if (!result) {
+                throw new Error("No se recibió el progreso actualizado.");
+            }
+
+            if (stage === "docs") {
+                state.docs.count = result.docs_count || 0;
+                state.docs.completed = !!result.docs_completed_at;
+            }
+
+            if (stage === "admin") {
+                state.admin.count = result.admin_count || 0;
+                state.admin.completed = !!result.admin_completed_at;
+            }
+
+            if (stage === "classification") {
+                state.classification.count =
+                    result.classification_count || 0;
+
+                state.classification.completed =
+                    !!result.classification_completed_at;
+            }
+
+            updateGlobalSearchStar();
+
+        } catch (error) {
+            console.error(
+                "Error registrando etapa de Búsqueda Global:",
+                error
+            );
+        }
+    }
+
+    /* CARGAR PROGRESO DE LA SESIÓN */
+
+    async function refreshProgress() {
+        const { data, error } = await profileDB.auth.getSession();
+
+        if (error) {
+            console.error("Error comprobando sesión:", error);
+            return;
+        }
+
+        await loadState(data.session?.user || null);
+    }
+
+    profileDB.auth.onAuthStateChange((event, session) => {
+        if (
+            event === "SIGNED_IN" ||
+            event === "TOKEN_REFRESHED" ||
+            event === "INITIAL_SESSION"
+        ) {
+            loadState(session?.user || null);
+        }
+
+        if (event === "SIGNED_OUT") {
+            activeUserId = null;
+            resetState();
+        }
+    });
+
+    refreshProgress();
 
     /* ETAPA 1: ENTRAR Y SALIR DE DOCUMENTOS */
 
     let currentPage =
         document.querySelector(".page.active")?.id || "home";
 
-    let docsEnteredAt = 0;
+    let docsEntered = false;
 
     const originalShow = window.show;
 
@@ -3532,17 +3620,16 @@ function clearAccountCodeData() {
                 page === "docs" &&
                 previousPage !== "docs"
             ) {
-                docsEnteredAt = Date.now();
+                docsEntered = true;
             }
 
             if (
                 previousPage === "docs" &&
                 page !== "docs" &&
-                docsEnteredAt
+                docsEntered
             ) {
                 registerAction("docs");
-
-                docsEnteredAt = 0;
+                docsEntered = false;
             }
 
             currentPage = page;
@@ -3553,7 +3640,7 @@ function clearAccountCodeData() {
 
     /* ETAPA 2: ABRIR Y CERRAR ADMINISTRADOR */
 
-    let adminPanelOpenedAt = 0;
+    let adminPanelOpened = false;
 
     document.addEventListener("click", function (event) {
         const button = event.target.closest("button");
@@ -3578,19 +3665,18 @@ function clearAccountCodeData() {
                 getComputedStyle(panel).display !== "none";
 
             if (isVisible) {
-                adminPanelOpenedAt = Date.now();
+                adminPanelOpened = true;
                 return;
             }
 
-            if (adminPanelOpenedAt) {
+            if (adminPanelOpened) {
                 registerAction("admin");
-
-                adminPanelOpenedAt = 0;
+                adminPanelOpened = false;
             }
         });
     });
 
-    /* ETAPA 3: BOTÓN BLOQUEADO DE CLASIFICACIÓN 3 */
+    /* ETAPA 3: CLASIFICACIÓN 3 */
 
     document.addEventListener("click", function (event) {
         const button = event.target.closest(
@@ -3609,8 +3695,6 @@ function clearAccountCodeData() {
             registerAction("classification");
         }
     });
-
-    /* ESTADO INICIAL DE LA ESTRELLA */
 
     updateGlobalSearchStar();
 
