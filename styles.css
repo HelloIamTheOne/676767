@@ -7450,9 +7450,9 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 .secret-history-entry {
     margin-bottom: 9px;
     padding: 12px 13px;
-    border: 1px solid rgba(57, 255, 20, .18);
+    border: 1px solid color-mix(in srgb, var(--history-accent, #39ff14) 22%, transparent);
     border-radius: 9px;
-    background: rgba(57, 255, 20, .045);
+    background: color-mix(in srgb, var(--history-accent, #39ff14) 5%, transparent);
 }
 
 .secret-history-entry strong {
