@@ -3699,3 +3699,124 @@ function clearAccountCodeData() {
     updateGlobalSearchStar();
 
 })();
+
+
+/* =========================================
+   VERIFICACIÓN DE ACCESO — BÚSQUEDA GLOBAL
+========================================= */
+
+(function () {
+    const star = document.getElementById(
+        "secret57GlobalSearchStar"
+    );
+
+    const overlay = document.getElementById(
+        "globalSearchCodeOverlay"
+    );
+
+    const closeButton = document.getElementById(
+        "globalSearchCodeClose"
+    );
+
+    const input = document.getElementById(
+        "globalSearchCodeInput"
+    );
+
+    const verifyButton = document.getElementById(
+        "globalSearchCodeVerify"
+    );
+
+    const message = document.getElementById(
+        "globalSearchCodeMessage"
+    );
+
+    if (
+        !star ||
+        !overlay ||
+        !closeButton ||
+        !input ||
+        !verifyButton ||
+        !message
+    ) return;
+
+    function openWindow() {
+        overlay.hidden = false;
+        message.textContent = "";
+        input.value = "";
+
+        setTimeout(() => input.focus(), 100);
+    }
+
+    function closeWindow() {
+        overlay.hidden = true;
+        message.textContent = "";
+        input.value = "";
+    }
+
+    star.addEventListener("click", openWindow);
+    closeButton.addEventListener("click", closeWindow);
+
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+            closeWindow();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !overlay.hidden) {
+            closeWindow();
+        }
+    });
+
+    verifyButton.addEventListener("click", async function () {
+        const accountCode = input.value.trim().toUpperCase();
+
+        if (!/^KC-[0-9]{4}-[0-9]{4}$/.test(accountCode)) {
+            message.textContent = "Introduce un Código de Cuenta válido.";
+            return;
+        }
+
+        verifyButton.disabled = true;
+        message.textContent = "VERIFICANDO...";
+
+        try {
+            const { data: sessionData, error: sessionError } =
+                await profileDB.auth.getSession();
+
+            if (sessionError) throw sessionError;
+
+            if (!sessionData.session?.user) {
+                throw new Error("Debes iniciar sesión.");
+            }
+
+            const { data, error } = await profileDB.rpc(
+                "verify_global_search_code",
+                {
+                    p_account_code: accountCode
+                }
+            );
+
+            if (error) throw error;
+
+            if (data !== true) {
+                message.textContent = "Código de Cuenta incorrecto.";
+                return;
+            }
+
+            window.globalSearchAccessGranted = true;
+
+            message.textContent = "Código verificado correctamente.";
+
+        } catch (error) {
+            console.error(
+                "Error verificando Código de Cuenta:",
+                error
+            );
+
+            message.textContent =
+                error.message || "No se pudo verificar el código.";
+        } finally {
+            verifyButton.disabled = false;
+        }
+    });
+})();
