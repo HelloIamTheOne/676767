@@ -4091,7 +4091,7 @@ function formatElapsed(value) {
         } catch (error) {
             console.error("Error en Búsqueda Global:", error);
             message.textContent =
-                error.message || "No se pudo completar la búsqueda.";
+    "No se pudo completar la búsqueda. Inténtalo nuevamente.";
         } finally {
             searchButton.disabled = false;
         }
