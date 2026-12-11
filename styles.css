@@ -7346,3 +7346,145 @@ body.secret57-desktop-phone #secret57 .secret57-input {
         font-size: 16px;
     }
 }
+
+
+
+/* =====================================
+   VENTANA FLOTANTE — HISTORIAL SECRETOS
+===================================== */
+
+.profile-secret-history-overlay[hidden] {
+    display: none !important;
+}
+
+.profile-secret-history-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 5, 10, .78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: secretHistoryFade .25s ease;
+}
+
+.profile-secret-history-modal {
+    width: min(440px, 94vw);
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(57, 255, 20, .7);
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(57, 255, 20, .12),
+            transparent 55%
+        ),
+        rgba(3, 12, 16, .97);
+    box-shadow:
+        0 0 18px rgba(57, 255, 20, .25),
+        0 0 45px rgba(57, 255, 20, .12),
+        inset 0 0 25px rgba(57, 255, 20, .04);
+    animation: secretHistoryAppear .35s ease;
+}
+
+.profile-secret-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 18px;
+    border-bottom: 1px solid rgba(57, 255, 20, .25);
+}
+
+.profile-secret-history-header h3 {
+    margin: 0;
+    color: #baffad;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, .5);
+}
+
+.profile-secret-history-close {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(57, 255, 20, .5);
+    border-radius: 9px;
+    background: rgba(57, 255, 20, .08);
+    color: #baffad;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.profile-secret-history-content {
+    padding: 17px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.secret-history-total {
+    margin: 0 0 15px;
+    color: #39ff14;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.secret-history-entry {
+    margin-bottom: 9px;
+    padding: 12px 13px;
+    border: 1px solid rgba(57, 255, 20, .18);
+    border-radius: 9px;
+    background: rgba(57, 255, 20, .045);
+}
+
+.secret-history-entry strong {
+    color: #aaff99;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.secret-history-entry p {
+    margin: 6px 0 0;
+    color: #d2e8d0;
+    font-size: 13px;
+}
+
+.secret-history-button {
+    margin-top: 9px;
+    padding: 8px 12px;
+    border: 1px solid rgba(57, 255, 20, .55);
+    border-radius: 7px;
+    background: rgba(57, 255, 20, .08);
+    color: #baffad;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.secret-history-button:hover {
+    background: rgba(57, 255, 20, .17);
+    box-shadow: 0 0 12px rgba(57, 255, 20, .2);
+}
+
+@keyframes secretHistoryFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes secretHistoryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
