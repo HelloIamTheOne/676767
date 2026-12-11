@@ -7486,10 +7486,6 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     box-shadow: 0 0 12px color-mix(in srgb, var(--history-accent, #39ff14) 20%, transparent);
 }
 
-.secret-history-button:hover {
-    background: rgba(57, 255, 20, .17);
-    box-shadow: 0 0 12px rgba(57, 255, 20, .2);
-}
 
 @keyframes secretHistoryFade {
     from { opacity: 0; }
