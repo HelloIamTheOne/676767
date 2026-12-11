@@ -6264,11 +6264,14 @@ padding: clamp(20px, 4vw, 38px);
 }
 
 
-/* BOTÓN DE ENVÍO — SECRETO 57 */
+/* BOTÓN DE ENVÍO */
 
 .secret57-fire-area {
     flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    height: 230px;
 }
 
 .secret57-submit {
