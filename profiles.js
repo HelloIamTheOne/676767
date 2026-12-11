@@ -20,7 +20,8 @@ window.profileHistoryReady = false;
 const PROFILE_SECRETS = {
     secret1: { name: "SECRETO 1", emblem: "🔴" },
     secret2: { name: "SECRETO 2", emblem: "🔵" },
-    secret3: { name: "SECRETO 3", emblem: "⚪" }
+    secret3: { name: "SECRETO 3", emblem: "⚪" },
+    secret4: { name: "SECRETO 4", emblem: "🔥" }
 };
 
 function profileEmail(username) {
