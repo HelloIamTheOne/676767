@@ -3796,10 +3796,10 @@ function clearAccountCodeData() {
     verifyButton.addEventListener("click", async function () {
         const accountCode = input.value.trim().toUpperCase();
 
-        if (!/^KC-[0-9]{4}-[0-9]{4}$/.test(accountCode)) {
-            message.textContent = "Introduce un Código de Cuenta válido.";
-            return;
-        }
+       if (!/^KC[1-5]-[0-9]{4}-[0-9]{4}$/.test(accountCode)) {
+    message.textContent = "Introduce un Código de Cuenta válido.";
+    return;
+}
 
         verifyButton.disabled = true;
         message.textContent = "VERIFICANDO...";
