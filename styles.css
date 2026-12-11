@@ -7103,3 +7103,246 @@ body.secret57-desktop-phone #secret57 .secret57-input {
         transform: translateY(0) scale(1);
     }
 }
+
+
+
+/* =====================================
+   DIÁLOGO DE ACCESO — SECRET57
+===================================== */
+
+.secret57-access-overlay[hidden],
+.secret57-access-state[hidden] {
+    display: none !important;
+}
+
+.secret57-access-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 0, 0, .82);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    animation: secret57AccessFade .45s ease both;
+}
+
+.secret57-access-dialogue {
+    position: relative;
+    isolation: isolate;
+    width: min(430px, 92vw);
+    min-height: 260px;
+    padding: 45px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 75, 25, .8);
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at center, rgba(95, 15, 0, .65), transparent 75%),
+        linear-gradient(145deg, #160604, #080101 75%);
+    box-shadow:
+        0 0 15px rgba(255, 45, 0, .55),
+        0 0 45px rgba(255, 35, 0, .25),
+        inset 0 0 30px rgba(255, 45, 0, .12);
+    animation: secret57AccessAppear .7s ease both;
+}
+
+.secret57-access-fire {
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .75;
+}
+
+.secret57-access-fire .secret57-fire-ring {
+    inset: 0;
+    border-width: 3px;
+    background:
+        linear-gradient(#180303, #180303) padding-box,
+        conic-gradient(
+            from 0deg,
+            #ff2300,
+            #ffb000,
+            #ff3b00,
+            #650000,
+            #ff7300,
+            #ff2300
+        ) border-box;
+}
+
+.secret57-access-fire .secret57-fire-ring + .secret57-fire-ring {
+    inset: 9px;
+    border-width: 2px;
+    opacity: .65;
+    animation-duration: 11s;
+}
+
+.secret57-access-state {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    color: #ffb18a;
+    font-size: clamp(16px, 4vw, 20px);
+    font-weight: 800;
+    line-height: 1.6;
+    text-align: center;
+    text-shadow:
+        0 0 8px #ff3900,
+        0 0 18px rgba(255, 45, 0, .7);
+    animation: secret57AccessText .6s ease both;
+}
+
+.secret57-access-state p {
+    margin: 0 0 24px;
+}
+
+.secret57-access-input-frame {
+    position: relative;
+    width: 170px;
+    height: 85px;
+    margin: 10px auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.secret57-access-input-frame .secret57-fire-ring {
+    inset: 0;
+}
+
+#secret57AccessCode {
+    position: relative;
+    z-index: 2;
+    width: 105px;
+    height: 40px;
+    border: 1px solid #ff592b;
+    border-radius: 5px;
+    outline: none;
+    background: rgba(10, 0, 0, .9);
+    color: #ffb18a;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255, 45, 0, .6);
+}
+
+#secret57AccessSubmit,
+#secret57AccessGranted button {
+    min-width: 115px;
+    padding: 11px 20px;
+    border: 1px solid #ff542b;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #650f00, #210400);
+    color: #ffd0ad;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow:
+        0 0 12px rgba(255, 45, 0, .6),
+        inset 0 0 10px rgba(255, 100, 0, .2);
+    transition: transform .2s ease, filter .2s ease;
+}
+
+#secret57AccessSubmit:hover,
+#secret57AccessGranted button:hover {
+    transform: scale(1.06);
+    filter: brightness(1.4);
+}
+
+#secret57AccessDenied {
+    color: #ff583b;
+    text-shadow:
+        0 0 8px #ff1800,
+        0 0 22px #ff3b00,
+        0 0 35px rgba(255, 0, 0, .7);
+}
+
+#secret57AccessBurned {
+    color: #ff4a18;
+    font-size: clamp(30px, 8vw, 45px);
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 8px #ff2600,
+        0 0 20px #ff6500,
+        0 0 38px #ff1800;
+}
+
+#secret57AccessGranted {
+    color: #ffc08b;
+}
+
+.secret57-access-dialogue.burning {
+    animation: secret57AccessBurn .9s ease-in forwards;
+}
+
+.secret57-access-dialogue.burning .secret57-access-fire {
+    animation: secret57AccessFireOut .9s ease-in forwards;
+}
+
+@keyframes secret57AccessFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes secret57AccessAppear {
+    from {
+        opacity: 0;
+        transform: scale(.82) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes secret57AccessText {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes secret57AccessBurn {
+    0% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+    35% {
+        filter: brightness(2.8) sepia(1);
+        transform: scale(1.02);
+    }
+    100% {
+        filter: brightness(.55) sepia(1);
+        transform: scale(.96);
+    }
+}
+
+@keyframes secret57AccessFireOut {
+    to {
+        opacity: 0;
+        transform: scale(1.5);
+        filter: blur(12px);
+    }
+}
+
+@media (max-width: 480px) {
+    .secret57-access-dialogue {
+        min-height: 245px;
+        padding: 38px 18px;
+    }
+
+    .secret57-access-state {
+        font-size: 16px;
+    }
+}
