@@ -1194,6 +1194,66 @@
     aria-label="Entrada secreta"
 ></button>
 
+<!-- DIÁLOGO DE ACCESO A SECRET57 -->
+
+<div id="secret57AccessOverlay" class="secret57-access-overlay" hidden>
+
+    <div id="secret57AccessDialogue" class="secret57-access-dialogue">
+
+        <div class="secret57-access-fire">
+            <div class="secret57-fire-ring"></div>
+            <div class="secret57-fire-ring"></div>
+        </div>
+
+        <div id="secret57AccessDenied" class="secret57-access-state" hidden>
+            ¡JÃJÅ! ¿CRÊÌSTË QÜË PØDRÎÁS ËNTRÃR AQUÏ? ¡VÊTË!
+        </div>
+
+        <div id="secret57AccessChallenge" class="secret57-access-state" hidden>
+
+            <p>
+                Vãyå... Pårëcé quê më hås êncøntrádo...
+                Åñtês dê 3ntrãr, ¿Pødrías ayüdãrmê con ãlgō?
+            </p>
+
+            <div class="secret57-access-input-frame">
+                <div class="secret57-fire-ring"></div>
+
+                <input
+                    type="text"
+                    id="secret57AccessCode"
+                    autocomplete="off"
+                    aria-label="Código de acceso"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="secret57AccessSubmit"
+                onclick="submitSecret57AccessCode()">
+                ENVIAR
+            </button>
+
+        </div>
+
+        <div id="secret57AccessBurned" class="secret57-access-state" hidden>
+            ¡VÊTË!
+        </div>
+
+        <div id="secret57AccessGranted" class="secret57-access-state" hidden>
+            <p>¡Bìën! Ãhørá, sølãméntê të fáltå...</p>
+
+            <button
+                type="button"
+                onclick="enterSecret57()">
+                ENTRAR
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
 </section>
 
 <!-- NUEVA SECCIÓN SECRETA -->
