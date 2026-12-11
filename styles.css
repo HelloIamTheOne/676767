@@ -7471,14 +7471,19 @@ body.secret57-desktop-phone #secret57 .secret57-input {
 .secret-history-button {
     margin-top: 9px;
     padding: 8px 12px;
-    border: 1px solid rgba(57, 255, 20, .55);
+    border: 1px solid color-mix(in srgb, var(--history-accent, #39ff14) 55%, transparent);
     border-radius: 7px;
-    background: rgba(57, 255, 20, .08);
-    color: #baffad;
+    background: color-mix(in srgb, var(--history-accent, #39ff14) 8%, transparent);
+    color: var(--history-accent, #baffad);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
+}
+
+.secret-history-button:hover {
+    background: color-mix(in srgb, var(--history-accent, #39ff14) 17%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--history-accent, #39ff14) 20%, transparent);
 }
 
 .secret-history-button:hover {
