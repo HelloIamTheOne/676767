@@ -591,6 +591,7 @@ window.recordSecretUnlock = async function(secretKey) {
    SECCIÓN SECRETOS
 ================================= */
 
+
 function renderProfileSecrets() {
     const container =
         document.getElementById("profileSecretsList");
@@ -598,6 +599,60 @@ function renderProfileSecrets() {
     if (!container) return;
 
     container.replaceChildren();
+
+    let overlay = document.getElementById(
+        "profileSecretHistoryOverlay"
+    );
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "profileSecretHistoryOverlay";
+        overlay.className = "profile-secret-history-overlay";
+        overlay.hidden = true;
+
+        const modal = document.createElement("div");
+        modal.className = "profile-secret-history-modal";
+
+        const header = document.createElement("div");
+        header.className = "profile-secret-history-header";
+
+        const title = document.createElement("h3");
+        title.id = "profileSecretHistoryTitle";
+        title.textContent = "HISTORIAL DE DESBLOQUEOS";
+
+        const close = document.createElement("button");
+        close.type = "button";
+        close.textContent = "×";
+        close.className = "profile-secret-history-close";
+        close.setAttribute("aria-label", "Cerrar historial");
+
+        const content = document.createElement("div");
+        content.id = "profileSecretHistoryContent";
+        content.className = "profile-secret-history-content";
+
+        close.addEventListener("click", () => {
+            overlay.hidden = true;
+        });
+
+        overlay.addEventListener("click", event => {
+            if (event.target === overlay) {
+                overlay.hidden = true;
+            }
+        });
+
+        header.append(title, close);
+        modal.append(header, content);
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+    }
+
+    const modalTitle = document.getElementById(
+        "profileSecretHistoryTitle"
+    );
+
+    const modalContent = document.getElementById(
+        "profileSecretHistoryContent"
+    );
 
     Object.entries(PROFILE_SECRETS).forEach(([key, secret]) => {
         const records = profileHistory.filter(
@@ -612,32 +667,58 @@ function renderProfileSecrets() {
         title.textContent =
             secret.emblem + " " + secret.name;
 
-        card.appendChild(title);
-
         const status = document.createElement("span");
-
-status.className = "secret-status";
-
-status.textContent = records.length
-    ? "DESBLOQUEADO"
-    : "BLOQUEADO";
-
-card.appendChild(status);
+        status.className = "secret-status";
+        status.textContent = records.length
+            ? "DESBLOQUEADO"
+            : "BLOQUEADO";
 
         const count = document.createElement("p");
+        count.className = "secret-count";
         count.textContent =
             records.length + " desbloqueo(s)";
 
-        count.className = "secret-count";
-
-        card.appendChild(count);
+        card.append(title, status, count);
 
         if (records.length) {
-            records.forEach(record => {
-                const date = document.createElement("p");
-                date.textContent = profileDate(record.unlocked_at);
-                card.appendChild(date);
+            const historyButton = document.createElement("button");
+            historyButton.type = "button";
+            historyButton.className = "secret-history-button";
+            historyButton.textContent = "VER HISTORIAL";
+
+            historyButton.addEventListener("click", () => {
+                modalTitle.textContent =
+                    secret.emblem + " " + secret.name;
+
+                modalContent.replaceChildren();
+
+                const total = document.createElement("p");
+                total.className = "secret-history-total";
+                total.textContent =
+                    "Total: " + records.length + " desbloqueo(s)";
+
+                modalContent.appendChild(total);
+
+                records.forEach((record, index) => {
+                    const entry = document.createElement("div");
+                    entry.className = "secret-history-entry";
+
+                    const number = document.createElement("strong");
+                    number.textContent =
+                        "DESBLOQUEO #" + (index + 1);
+
+                    const date = document.createElement("p");
+                    date.textContent =
+                        profileDate(record.unlocked_at);
+
+                    entry.append(number, date);
+                    modalContent.appendChild(entry);
+                });
+
+                overlay.hidden = false;
             });
+
+            card.appendChild(historyButton);
         } else {
             const locked = document.createElement("p");
             locked.textContent = "Aún no descubierto";
@@ -647,6 +728,7 @@ card.appendChild(status);
         container.appendChild(card);
     });
 }
+
 
 /* =================================
    SECCIÓN TIEMPO
