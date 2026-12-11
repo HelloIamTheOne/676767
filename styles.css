@@ -8145,3 +8145,20 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     left: calc(50% + 100px);
 }
+
+
+/* QUITAR CUADRADO AZUL AL TOCAR LA ESTRELLA */
+
+#secret57 .secret57-global-search-star {
+    -webkit-tap-highlight-color: transparent;
+    outline: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#secret57 .secret57-global-search-star:focus,
+#secret57 .secret57-global-search-star:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 9px rgba(57,255,20,.9),
+                inset 0 0 12px rgba(57,255,20,.35);
+}
