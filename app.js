@@ -3111,6 +3111,10 @@ setTimeout(function () {
 setTimeout(function () {
     sign.classList.add('revealed');
     finalMessage.classList.add('visible');
+
+    if (typeof window.recordSecretUnlock === "function") {
+        window.recordSecretUnlock("secret4");
+    }
 }, 6200);
 
     // Comprobar si el diálogo de la trampa ya apareció.
