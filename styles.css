@@ -7377,22 +7377,21 @@ body.secret57-desktop-phone #secret57 .secret57-input {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgba(57, 255, 20, .7);
+    border: 1px solid color-mix(in srgb, var(--history-accent, #39ff14) 70%, transparent);
     border-radius: 16px;
     background:
         radial-gradient(
             circle at top right,
-            rgba(57, 255, 20, .12),
+            color-mix(in srgb, var(--history-accent, #39ff14) 12%, transparent),
             transparent 55%
         ),
         rgba(3, 12, 16, .97);
     box-shadow:
-        0 0 18px rgba(57, 255, 20, .25),
-        0 0 45px rgba(57, 255, 20, .12),
-        inset 0 0 25px rgba(57, 255, 20, .04);
+        0 0 18px color-mix(in srgb, var(--history-accent, #39ff14) 25%, transparent),
+        0 0 45px color-mix(in srgb, var(--history-accent, #39ff14) 12%, transparent),
+        inset 0 0 25px color-mix(in srgb, var(--history-accent, #39ff14) 4%, transparent);
     animation: secretHistoryAppear .35s ease;
 }
-
 
 .profile-secret-history-header {
     position: relative;
