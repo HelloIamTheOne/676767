@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://wiwqnlhavvmhnwmoyjtw.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 </script>
-<link rel="stylesheet" href="styles.css?v=242">
+<link rel="stylesheet" href="styles.css?v=243">
 <script defer src="app.js?v=36"></script>
 <script defer src="profiles.js?v=33"></script>
 <script defer src="updates-admin.js?v=1"></script>
@@ -268,8 +268,85 @@
     style="display:none"
     onclick="openTesterMode()"
 >
-    <span class="tester-helmet">👷</span>
-    <span class="tester-hammer">🔨</span>
+    <!-- CASCO DE CONSTRUCTOR ROJO -->
+<svg class="tester-helmet-3d"
+     viewBox="0 0 120 90"
+     aria-hidden="true">
+
+    <defs>
+        <linearGradient id="testerHelmetRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff8585"/>
+            <stop offset="30%" stop-color="#f52235"/>
+            <stop offset="70%" stop-color="#b90020"/>
+            <stop offset="100%" stop-color="#680014"/>
+        </linearGradient>
+    </defs>
+
+    <path d="M17 61 C18 31 34 12 60 12
+             C86 12 102 31 103 61
+             Q60 73 17 61Z"
+          fill="url(#testerHelmetRed)"
+          stroke="#650014" stroke-width="3"/>
+
+    <path d="M60 14 L60 62"
+          stroke="#ffaaaa" stroke-width="5"
+          opacity=".65"/>
+
+    <path d="M36 23 Q29 39 30 59
+             M84 23 Q91 39 90 59"
+          fill="none" stroke="#ff7777"
+          stroke-width="4" opacity=".65"/>
+
+    <path d="M19 59 Q60 72 101 59"
+          fill="none" stroke="#ffb0b0"
+          stroke-width="4"/>
+
+    <path d="M25 67 Q60 78 95 67"
+          fill="none" stroke="#8c0018"
+          stroke-width="5"/>
+</svg>
+
+<!-- MARTILLO DE CONSTRUCCIÓN ROJO -->
+<svg class="tester-hammer-3d"
+     viewBox="0 0 110 110"
+     aria-hidden="true">
+
+    <defs>
+        <linearGradient id="testerHammerRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff9999"/>
+            <stop offset="30%" stop-color="#fa2639"/>
+            <stop offset="70%" stop-color="#bd001d"/>
+            <stop offset="100%" stop-color="#650012"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Mango -->
+    <path d="M48 37 L62 45 L32 99
+             Q28 106 21 101
+             L16 98 Q12 94 17 87Z"
+          fill="url(#testerHammerRed)"
+          stroke="#650014" stroke-width="3"/>
+
+    <path d="M45 51 L25 86"
+          stroke="#ffaaaa" stroke-width="4"
+          stroke-linecap="round" opacity=".75"/>
+
+    <!-- Cabeza -->
+    <path d="M14 22 L35 13 L47 23
+             L65 12 L91 25 L78 44
+             L57 34 L43 46 L25 36Z"
+          fill="url(#testerHammerRed)"
+          stroke="#650014" stroke-width="3"
+          stroke-linejoin="round"/>
+
+    <path d="M20 23 L36 17 L46 26"
+          fill="none" stroke="#ffbaba"
+          stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M57 34 L76 40"
+          fill="none" stroke="#850018"
+          stroke-width="4"/>
+</svg>
 
     <span class="tester-mode-content">
         <span class="tester-mode-kicker">SPECIAL ACCESS / KC TESTER</span>
