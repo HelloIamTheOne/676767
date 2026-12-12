@@ -8431,3 +8431,202 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     line-height: 1;
     text-align: center;
 }
+
+
+
+/* =========================================
+   CABECERA — BÚSQUEDA GLOBAL DE CUENTAS
+========================================= */
+
+.global-account-search-heading {
+    position: relative;
+    margin: 0 auto 30px;
+    padding: 25px 18px 22px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid rgba(57,255,20,.3);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(57,255,20,.13), transparent 65%),
+        linear-gradient(145deg, rgba(5,25,10,.82), rgba(1,10,5,.92));
+    box-shadow:
+        0 0 22px rgba(57,255,20,.12),
+        inset 0 0 25px rgba(57,255,20,.045);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: globalHeadingAppear .7s ease both;
+}
+
+.global-account-search-heading::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #39ff14, transparent);
+    box-shadow: 0 0 12px #39ff14;
+}
+
+.global-account-search-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 23px;
+    color: #aaff98;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.global-account-search-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: #39ff14;
+    box-shadow: 0 0 7px #39ff14, 0 0 15px #39ff14;
+    animation: globalStatusPulse 1.5s ease-in-out infinite alternate;
+}
+
+.global-account-search-status-code {
+    padding: 5px 9px;
+    border: 1px solid rgba(57,255,20,.35);
+    border-radius: 5px;
+    background: rgba(57,255,20,.07);
+    color: #d5ffca;
+    letter-spacing: 1px;
+}
+
+.global-account-search-heading .global-account-search-kicker {
+    margin-bottom: 12px;
+    color: #39ff14;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(57,255,20,.8);
+}
+
+.global-account-search-heading .global-account-search-title {
+    margin: 0;
+    color: #e2ffda;
+    font-size: clamp(25px, 6vw, 39px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 8px rgba(57,255,20,.8),
+        0 0 22px rgba(57,255,20,.4);
+}
+
+.global-account-search-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 17px auto;
+    color: #39ff14;
+    font-size: 19px;
+    text-shadow: 0 0 12px #39ff14;
+}
+
+.global-account-search-divider::before,
+.global-account-search-divider::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #39ff14);
+    box-shadow: 0 0 8px rgba(57,255,20,.7);
+}
+
+.global-account-search-divider::after {
+    transform: rotate(180deg);
+}
+
+.global-account-search-subtitle {
+    margin: 0 0 13px;
+    color: #9cff88;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 9px rgba(57,255,20,.4);
+}
+
+.global-account-search-heading .global-account-search-description {
+    max-width: 620px;
+    margin: 0 auto 21px;
+    color: #c2d8bc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.global-account-search-access {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.global-account-search-access span {
+    padding: 7px 10px;
+    border: 1px solid rgba(57,255,20,.27);
+    border-radius: 5px;
+    background: rgba(57,255,20,.055);
+    color: #aaff98;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+@keyframes globalHeadingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes globalStatusPulse {
+    from {
+        opacity: .55;
+        box-shadow: 0 0 4px #39ff14;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 8px #39ff14, 0 0 17px #39ff14;
+    }
+}
+
+@media (max-width: 480px) {
+    .global-account-search-heading {
+        padding: 22px 13px 19px;
+        border-radius: 14px;
+    }
+
+    .global-account-search-status {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .global-account-search-heading .global-account-search-title {
+        font-size: clamp(23px, 7vw, 31px);
+        letter-spacing: 1px;
+    }
+
+    .global-account-search-heading .global-account-search-description {
+        font-size: 12px;
+    }
+
+    .global-account-search-access {
+        gap: 6px;
+    }
+
+    .global-account-search-access span {
+        font-size: 7px;
+        padding: 6px 8px;
+    }
+}
