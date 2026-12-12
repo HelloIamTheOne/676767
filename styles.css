@@ -8894,6 +8894,9 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 /* RANGO ADMINISTRADOR — BRILLO CELESTE */
 
 .profile-rank-admin {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-block;
     margin-left: 0;
     padding: 4px 9px;
