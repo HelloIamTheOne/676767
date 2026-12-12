@@ -8387,3 +8387,47 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     max-width: 260px;
     margin: 20px auto 0;
 }
+
+
+/* AJUSTES DEL DIÁLOGO MISTERIOSO */
+
+/* Centrar los ??? */
+#globalSearchCodeTitle {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Iluminar y dar color a la frase */
+.global-search-code-window > p:first-of-type {
+    color: #baffaa;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 5px #39ff14,
+        0 0 12px rgba(57,255,20,.8),
+        0 0 24px rgba(57,255,20,.45);
+    animation: globalSearchPhraseGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes globalSearchPhraseGlow {
+    from {
+        text-shadow: 0 0 5px #39ff14, 0 0 12px rgba(57,255,20,.5);
+    }
+    to {
+        text-shadow: 0 0 9px #39ff14, 0 0 22px #39ff14, 0 0 35px rgba(57,255,20,.7);
+    }
+}
+
+/* Centrar la X dentro de su círculo */
+.global-search-code-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    text-align: center;
+}
