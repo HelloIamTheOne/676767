@@ -3547,21 +3547,24 @@ function clearAccountCodeData() {
 
                     if (error) throw error;
 
-                    if (action.userId !== activeUserId) {
-                          continue;
-                       }
+if (action.userId !== activeUserId) continue;
 
-                    const result = Array.isArray(data)
-                        ? data[0]
-                        : data;
+const result = Array.isArray(data) ? data[0] : data;
 
-                    if (!result) {
-                        throw new Error(
-                            "No se recibió el progreso actualizado."
-                        );
-                    }
+if (!result) {
+    throw new Error("No se recibió el progreso actualizado.");
+}
 
-                    applyProgress(result);
+applyProgress(result);
+
+showGlobalSearchDebug(
+    "Supabase confirmó la acción: " + stage +
+    "\nContador: " +
+    (stage === "docs" ? result.docs_count :
+     stage === "admin" ? result.admin_count :
+     result.classification_count) +
+    "/9"
+);
 
                 } catch (error) {
                     console.error(
