@@ -7753,16 +7753,25 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 
 .global-search-code-close {
     position: absolute;
-    top: 10px;
+    top: 12px;
     right: 13px;
     width: 34px;
     height: 34px;
-    border: 1px solid rgba(57, 255, 20, .45);
-    border-radius: 9px;
-    background: rgba(57, 255, 20, .08);
-    color: #9cff85;
-    font-size: 25px;
+    border: 1px solid rgba(57,255,20,.5);
+    border-radius: 50%;
+    background: rgba(57,255,20,.08);
+    color: #aaff98;
+    font-size: 24px;
     cursor: pointer;
+    transition: .25s ease;
+    box-shadow: 0 0 9px rgba(57,255,20,.15);
+}
+
+.global-search-code-close:hover {
+    background: rgba(57,255,20,.2);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(57,255,20,.65);
+    transform: rotate(90deg);
 }
 
 .global-search-code-kicker {
