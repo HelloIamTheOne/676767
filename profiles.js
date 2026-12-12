@@ -3584,6 +3584,35 @@ showGlobalSearchDebug(
         }
     }
 
+
+function showGlobalSearchDebug(message) {
+    let panel = document.getElementById("globalSearchDebug");
+
+    if (!panel) {
+        panel = document.createElement("div");
+        panel.id = "globalSearchDebug";
+
+        panel.style.cssText =
+            "position:fixed;" +
+            "left:10px;right:10px;bottom:10px;" +
+            "z-index:1000000;" +
+            "padding:12px 14px;" +
+            "background:rgba(3,12,24,.96);" +
+            "border:1px solid #87CEFA;" +
+            "border-radius:10px;" +
+            "color:#fff;" +
+            "font:12px/1.5 monospace;" +
+            "white-space:pre-wrap;" +
+            "box-shadow:0 0 18px rgba(135,206,250,.35)";
+
+        document.body.appendChild(panel);
+    }
+
+    panel.textContent =
+        "DIAGNÓSTICO BÚSQUEDA GLOBAL\n" + message;
+}
+
+
     async function loadState(user) {
         if (!user) {
     activeUserId = null;
