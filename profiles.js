@@ -3637,14 +3637,19 @@ function clearAccountCodeData() {
 
         if (!userId) return;
 
-        if (state[stage].completed) return;
+        if (state[stage].completed) {
+    showGlobalSearchDebug("Etapa ya completada: " + stage);
+    return;
+}
 
-        actionQueue.push({
-            stage,
-            userId
-        });
+showGlobalSearchDebug(
+    "Acción detectada: " + stage +
+    "\nPreparando envío a Supabase..."
+);
 
-        flushActionQueue();
+actionQueue.push({ stage, userId });
+flushActionQueue();
+
     }
 
     async function refreshProgress() {
