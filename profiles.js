@@ -3567,16 +3567,17 @@ showGlobalSearchDebug(
 );
 
                 } catch (error) {
-                    console.error(
-                        "Error registrando etapa " + stage + ":",
-                        error
-                    );
+    console.error("Error registrando etapa " + stage + ":", error);
 
-                    // Conserva el intento para poder reintentarlo.
-                    actionQueue.unshift(action);
+    showGlobalSearchDebug(
+        "ERROR AL REGISTRAR: " + stage +
+        "\nMotivo: " + (error.message || "Error desconocido")
+    );
 
-                    break;
-                }
+    // Conserva el intento para poder reintentarlo.
+    actionQueue.unshift(action);
+    break;
+}
             }
         } finally {
             processingQueue = false;
