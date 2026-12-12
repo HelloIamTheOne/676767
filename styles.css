@@ -8103,94 +8103,195 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 
 
 
+
 /* =========================================
    TARJETAS DE RESULTADOS — BÚSQUEDA GLOBAL
 ========================================= */
 
 .global-account-result-card {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 17px;
-    margin-bottom: 16px;
-    padding: 20px;
-    border: 1px solid rgba(57,255,20,.38);
-    border-radius: 13px;
+    gap: 20px;
+    margin-bottom: 19px;
+    padding: 23px;
+    overflow: hidden;
+    border: 1px solid rgba(57,255,20,.48);
+    border-radius: 17px;
     background:
-        radial-gradient(ellipse at 0% 0%, rgba(57,255,20,.09), transparent 65%),
-        rgba(3,17,8,.88);
-    box-shadow: 0 0 16px rgba(57,255,20,.08);
-    backdrop-filter: blur(10px);
+        radial-gradient(ellipse at 0% 0%, rgba(57,255,20,.15), transparent 58%),
+        radial-gradient(ellipse at 100% 100%, rgba(57,255,20,.07), transparent 55%),
+        linear-gradient(145deg, rgba(4,24,10,.96), rgba(1,9,4,.98));
+    box-shadow:
+        0 0 18px rgba(57,255,20,.13),
+        0 0 38px rgba(57,255,20,.055),
+        inset 0 0 22px rgba(57,255,20,.045);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: globalResultAppear .45s ease both;
+}
+
+.global-account-result-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #39ff14, transparent);
+    box-shadow: 0 0 10px rgba(57,255,20,.8);
+}
+
+.global-account-result-info {
+    position: relative;
+    min-width: 0;
+    padding: 4px 0 5px;
+}
+
+.global-account-result-info::before {
+    content: "CUENTA IDENTIFICADA";
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 9px;
+    border: 1px solid rgba(57,255,20,.3);
+    border-radius: 5px;
+    background: rgba(57,255,20,.07);
+    color: #9cff88;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
 }
 
 .global-account-result-info h3 {
-    margin: 0 0 14px;
-    color: #baffaa;
-    font-size: 19px;
+    margin: 0 0 17px;
+    color: #dfffda;
+    font-size: 22px;
+    font-weight: 900;
     overflow-wrap: anywhere;
-    text-shadow: 0 0 9px rgba(57,255,20,.4);
+    text-shadow:
+        0 0 8px rgba(57,255,20,.65),
+        0 0 19px rgba(57,255,20,.25);
 }
 
 .global-account-result-info p {
-    margin: 8px 0;
-    color: #b8cbb3;
-    font-size: 12px;
+    margin: 9px 0;
+    padding: 9px 11px;
+    border-left: 2px solid rgba(57,255,20,.55);
+    border-radius: 0 6px 6px 0;
+    background: rgba(57,255,20,.045);
+    color: #c4d9bd;
+    font-size: 11px;
+    line-height: 1.6;
     overflow-wrap: anywhere;
+}
+
+.global-account-result-details {
+    min-width: 0;
+    padding-top: 3px;
 }
 
 .global-account-result-buttons {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 9px;
+    gap: 10px;
 }
 
 .global-account-result-buttons button {
-    min-height: 42px;
-    padding: 10px;
-    border: 1px solid rgba(57,255,20,.45);
-    border-radius: 8px;
-    background: rgba(57,255,20,.07);
-    color: #baffaa;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .5px;
+    position: relative;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid rgba(57,255,20,.42);
+    border-radius: 9px;
+    background:
+        linear-gradient(110deg, rgba(57,255,20,.11), rgba(57,255,20,.025));
+    color: #caffbf;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: .2s ease;
+    transition: .25s ease;
 }
 
 .global-account-result-buttons button:hover:not(:disabled) {
-    background: rgba(57,255,20,.17);
+    transform: translateY(-2px);
     border-color: #39ff14;
-    box-shadow: 0 0 13px rgba(57,255,20,.2);
+    background: rgba(57,255,20,.16);
+    color: #efffeb;
+    box-shadow:
+        0 0 12px rgba(57,255,20,.25),
+        inset 0 0 12px rgba(57,255,20,.08);
+}
+
+.global-account-result-buttons button:active:not(:disabled) {
+    transform: scale(.97);
 }
 
 .global-account-result-buttons button:disabled {
-    opacity: .5;
+    opacity: .55;
     cursor: wait;
 }
 
 .global-account-result-detail {
     min-height: 20px;
-    margin-top: 13px;
-    padding: 12px;
-    border-left: 2px solid #39ff14;
-    background: rgba(57,255,20,.045);
-    color: #caffbd;
-    font-size: 12px;
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid rgba(57,255,20,.3);
+    border-radius: 9px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(57,255,20,.09), transparent 75%),
+        rgba(0,8,3,.7);
+    color: #caffbf;
+    font-size: 11px;
     line-height: 1.7;
     overflow-wrap: anywhere;
+}
+
+.global-account-result-detail strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #8dff76;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 8px rgba(57,255,20,.45);
 }
 
 .global-account-result-detail p {
     margin: 5px 0 0;
     color: #eaffdf;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+@keyframes globalResultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (min-width: 620px) {
     .global-account-result-card {
         grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
         align-items: start;
+        gap: 25px;
     }
 }
+
+@media (max-width: 480px) {
+    .global-account-result-card {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .global-account-result-info h3 {
+        font-size: 19px;
+    }
+}
+
 
 
 /* CORRECCIÓN: ESTRELLA INDEPENDIENTE DEL CAMPO DE ESCRITURA */
