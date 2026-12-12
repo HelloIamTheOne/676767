@@ -228,6 +228,17 @@ if (profileName && isTester) {
     profileName.appendChild(testerBadge);
 }
 
+const isAdministrator =
+    data.username.toLowerCase() === "paracetamolpromedio" &&
+    window.currentAccountCode?.account_code === "KC-2582-5366";
+
+if (profileName && isAdministrator) {
+    const adminBadge = document.createElement("span");
+    adminBadge.className = "profile-rank-admin";
+    adminBadge.textContent = "ADMINISTRADOR";
+    profileName.appendChild(adminBadge);
+}
+
 await loadProfileAvatar();
 await loadProfileHistory();
 await loadUserSettings();
