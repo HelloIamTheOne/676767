@@ -3594,7 +3594,8 @@ function showGlobalSearchDebug(message) {
 
         panel.style.cssText =
             "position:fixed;" +
-            "left:10px;right:10px;bottom:10px;" +
+            "left:10px;right:auto;top:10px;bottom:auto;" +
+"width:260px;max-width:calc(100vw - 40px);" +
             "z-index:9000;" +
             "padding:12px 14px;" +
             "background:rgba(3,12,24,.96);" +
