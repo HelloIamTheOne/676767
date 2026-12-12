@@ -214,29 +214,32 @@ document.body.classList.add("profile-session-active");
 
 await loadAccountCode();
 
+const profileRanks = document.getElementById("userProfileRanks");
 
-const profileName = document.getElementById("userProfileName");
+if (profileRanks) {
+    profileRanks.innerHTML = "";
 
-const isTester =
-    data.username.toLowerCase() === "sebastian" &&
-    window.currentAccountCode?.account_code === "KC-3011-6547";
+    const isTester =
+        data.username.toLowerCase() === "sebastian" &&
+        window.currentAccountCode?.account_code === "KC-3011-6547";
 
-if (profileName && isTester) {
-    const testerBadge = document.createElement("span");
-    testerBadge.className = "profile-rank-tester";
-    testerBadge.textContent = "TESTER";
-    profileName.appendChild(testerBadge);
-}
+    const isAdministrator =
+        data.username.toLowerCase() === "paracetamolpromedio" &&
+        window.currentAccountCode?.account_code === "KC-2582-5366";
 
-const isAdministrator =
-    data.username.toLowerCase() === "paracetamolpromedio" &&
-    window.currentAccountCode?.account_code === "KC-2582-5366";
+    if (isTester) {
+        const testerBadge = document.createElement("span");
+        testerBadge.className = "profile-rank-tester";
+        testerBadge.textContent = "TESTER";
+        profileRanks.appendChild(testerBadge);
+    }
 
-if (profileName && isAdministrator) {
-    const adminBadge = document.createElement("span");
-    adminBadge.className = "profile-rank-admin";
-    adminBadge.textContent = "ADMINISTRADOR";
-    profileName.appendChild(adminBadge);
+    if (isAdministrator) {
+        const adminBadge = document.createElement("span");
+        adminBadge.className = "profile-rank-admin";
+        adminBadge.textContent = "ADMINISTRADOR";
+        profileRanks.appendChild(adminBadge);
+    }
 }
 
 await loadProfileAvatar();
