@@ -3547,13 +3547,9 @@ function clearAccountCodeData() {
 
                     if (error) throw error;
 
-                    if (
-                        action.userId !== activeUserId ||
-                        action.userId !==
-                            window.currentProfileUser?.id
-                    ) {
-                        continue;
-                    }
+                    if (action.userId !== activeUserId) {
+                          continue;
+                       }
 
                     const result = Array.isArray(data)
                         ? data[0]
