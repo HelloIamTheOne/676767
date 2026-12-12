@@ -7774,10 +7774,31 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 }
 
 .global-search-code-window h2 {
-    margin: 0 0 13px;
-    color: #baffaa;
-    font-size: 34px;
-    text-shadow: 0 0 12px rgba(57, 255, 20, .7);
+    position: relative;
+    margin: 5px 0 17px;
+    color: #d5ffca;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-shadow:
+        0 0 7px #39ff14,
+        0 0 17px rgba(57,255,20,.9),
+        0 0 35px rgba(57,255,20,.65);
+    animation: globalSearchMysteryTitle 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes globalSearchMysteryTitle {
+    from {
+        text-shadow:
+            0 0 6px #39ff14,
+            0 0 14px rgba(57,255,20,.65);
+    }
+    to {
+        text-shadow:
+            0 0 10px #39ff14,
+            0 0 25px rgba(57,255,20,1),
+            0 0 42px rgba(57,255,20,.8);
+    }
 }
 
 .global-search-code-window p {
