@@ -3586,11 +3586,23 @@ showGlobalSearchDebug(
 
     async function loadState(user) {
         if (!user) {
-            activeUserId = null;
-            actionQueue = [];
-            resetState();
-            return;
-        }
+    activeUserId = null;
+    actionQueue = [];
+    resetState();
+
+    showGlobalSearchDebug(
+        "SIN SESIÓN DETECTADA" +
+        "\nNo se encontró una cuenta autenticada."
+    );
+
+    return;
+}
+
+showGlobalSearchDebug(
+    "SESIÓN DETECTADA" +
+    "\nCuenta autenticada correctamente." +
+    "\nCargando progreso..."
+);
 
         activeUserId = user.id;
         progressLoaded = false;
