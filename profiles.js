@@ -1,7 +1,7 @@
 
 window.profileScriptLoaded = true;
 
-const profileDB = window.supabase.createClient(
+var profileDB = window.supabase.createClient(
     "https://wiwqnlhavvmhnwmoyjtw.supabase.co",
     "sb_publishable_Gv_HEVvrHYarvp6Exf5OXQ_raWWq59s",
     {
