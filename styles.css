@@ -8891,24 +8891,47 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     }
 }
 
-/* RANGO ESPECIAL: ADMINISTRADOR */
+/* RANGO ADMINISTRADOR — BRILLO CELESTE */
 
 .profile-rank-admin {
     display: inline-block;
-    margin-left: 7px;
-    padding: 3px 7px;
+    margin-left: 0;
+    padding: 4px 9px;
     color: #ffffff;
-    background: rgba(80, 170, 220, 0.22);
+    background: linear-gradient(
+        135deg,
+        rgba(20, 90, 145, .85),
+        rgba(3, 20, 45, .96)
+    );
     border: 1px solid #87CEFA;
-    border-radius: 5px;
+    border-radius: 6px;
     font-size: 9px;
     font-weight: 900;
-    letter-spacing: 1px;
-    vertical-align: middle;
-    text-shadow: 0 0 7px #87CEFA;
-    box-shadow: 0 0 9px rgba(135, 206, 250, 0.45);
+    letter-spacing: 1.2px;
+    text-shadow:
+        0 0 5px #87CEFA,
+        0 0 12px #87CEFA;
+    box-shadow:
+        0 0 6px #87CEFA,
+        0 0 14px rgba(135, 206, 250, .7),
+        inset 0 0 9px rgba(135, 206, 250, .35);
+    animation: adminRankGlow 2.5s ease-in-out infinite alternate;
 }
 
+@keyframes adminRankGlow {
+    from {
+        box-shadow:
+            0 0 5px #87CEFA,
+            0 0 10px rgba(135, 206, 250, .5),
+            inset 0 0 6px rgba(135, 206, 250, .2);
+    }
+    to {
+        box-shadow:
+            0 0 10px #87CEFA,
+            0 0 24px rgba(135, 206, 250, .95),
+            inset 0 0 13px rgba(135, 206, 250, .5);
+    }
+}
 
 /* CONTENEDOR DE RANGOS DEL PERFIL */
 
