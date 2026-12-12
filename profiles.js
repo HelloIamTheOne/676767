@@ -213,6 +213,21 @@ document.body.classList.add("profile-session-active");
             data.username;
 
 await loadAccountCode();
+
+
+const profileName = document.getElementById("userProfileName");
+
+const isTester =
+    data.username.toLowerCase() === "sebastian" &&
+    window.currentAccountCode?.account_code === "KC-3011-6547";
+
+if (profileName && isTester) {
+    const testerBadge = document.createElement("span");
+    testerBadge.className = "profile-rank-tester";
+    testerBadge.textContent = "TESTER";
+    profileName.appendChild(testerBadge);
+}
+
 await loadProfileAvatar();
 await loadProfileHistory();
 await loadUserSettings();
