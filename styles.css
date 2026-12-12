@@ -8272,13 +8272,22 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 .global-search-code-input-frame input {
     position: relative;
     z-index: 1;
+    box-sizing: border-box;
     width: 100%;
-    background: rgba(0, 12, 3, .88);
+    padding: 15px 12px;
     border: 1px solid rgba(57,255,20,.85);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(0,12,3,.9);
+    color: #d5ffca;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 2px;
     box-shadow:
-        0 0 10px rgba(57,255,20,.35),
-        inset 0 0 12px rgba(57,255,20,.12);
-    transition: box-shadow .25s ease, border-color .25s ease;
+        0 0 12px rgba(57,255,20,.3),
+        inset 0 0 15px rgba(57,255,20,.16);
+    transition: .25s ease;
 }
 
 .global-search-code-input-frame input:focus {
