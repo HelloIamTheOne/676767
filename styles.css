@@ -7827,11 +7827,14 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 
 .global-search-code-window label {
     display: block;
-    margin: 22px 0 9px;
-    color: #79ff60;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+    margin: 24px 0 11px;
+    color: #8dff78;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-shadow:
+        0 0 7px rgba(57,255,20,.65),
+        0 0 15px rgba(57,255,20,.25);
 }
 
 .global-search-code-window input {
