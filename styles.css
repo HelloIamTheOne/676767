@@ -8843,3 +8843,24 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
         width: 92%;
     }
 }
+
+
+
+
+/* RANGO ESPECIAL: TESTER */
+
+.profile-rank-tester {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 3px 7px;
+    color: #ffffff;
+    background: rgba(150, 0, 20, 0.28);
+    border: 1px solid #ff3048;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    vertical-align: middle;
+    text-shadow: 0 0 7px #ff3048;
+    box-shadow: 0 0 9px rgba(255, 48, 72, 0.35);
+}
