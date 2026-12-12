@@ -7766,11 +7766,19 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 }
 
 .global-search-code-kicker {
-    margin-bottom: 12px;
-    color: #39ff14;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 6px 13px;
+    border: 1px solid rgba(57,255,20,.35);
+    border-radius: 5px;
+    background: rgba(57,255,20,.07);
+    color: #75ff59;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
+    text-shadow: 0 0 9px rgba(57,255,20,.8);
+    box-shadow: 0 0 13px rgba(57,255,20,.12);
 }
 
 .global-search-code-window h2 {
