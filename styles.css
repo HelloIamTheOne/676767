@@ -8989,3 +8989,35 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
         left: 140%;
     }
 }
+
+
+/* RANGOS EN BÚSQUEDA GLOBAL */
+
+.global-account-result-info .profile-rank-tester,
+.global-account-result-info .profile-rank-admin {
+    display: table;
+    width: fit-content;
+    margin: -7px 0 16px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.global-account-result-info .profile-rank-tester::after,
+.global-account-result-info .profile-rank-admin::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.65),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: rankHologram 4s ease-in-out infinite;
+    pointer-events: none;
+}
