@@ -7815,18 +7815,51 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     box-shadow: 0 0 13px rgba(57, 255, 20, .3);
 }
 
-.global-search-code-window > button#globalSearchCodeVerify {
+.global-search-code-window {
+    position: relative;
+    isolation: isolate;
     width: 100%;
-    margin-top: 17px;
-    padding: 13px;
-    border: 1px solid #39ff14;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #174d12, #071d08);
-    color: #caffbd;
-    font-weight: 800;
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 0 0 13px rgba(57, 255, 20, .2);
+    max-width: 410px;
+    padding: 38px 25px 29px;
+    overflow: hidden;
+    border: 1px solid rgba(57,255,20,.75);
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(57,255,20,.2), transparent 55%),
+        radial-gradient(ellipse at 50% 100%,
+            rgba(57,255,20,.08), transparent 60%),
+        rgba(1,10,4,.97);
+    color: #eaffdf;
+    text-align: center;
+    box-shadow:
+        0 0 15px rgba(57,255,20,.35),
+        0 0 45px rgba(57,255,20,.2),
+        inset 0 0 25px rgba(57,255,20,.09);
+    animation: globalSearchWindowAppear .45s ease;
+}
+
+.global-search-code-window::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    z-index: -1;
+    border: 1px solid rgba(57,255,20,.17);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.global-search-code-window::after {
+    content: "✦";
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    z-index: -1;
+    transform: translate(-50%,-50%);
+    color: rgba(57,255,20,.055);
+    font-size: 190px;
+    text-shadow: 0 0 35px rgba(57,255,20,.15);
+    pointer-events: none;
 }
 
 #globalSearchCodeMessage {
