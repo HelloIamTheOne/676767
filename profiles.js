@@ -3606,14 +3606,17 @@ showGlobalSearchDebug(
             )
             .eq("user_id", user.id)
             .maybeSingle();
-
+        
         if (error) {
-            console.error(
-                "Error cargando progreso de Búsqueda Global:",
-                error
-            );
-            return;
-        }
+    console.error("Error cargando progreso de Búsqueda Global:", error);
+
+    showGlobalSearchDebug(
+        "ERROR AL CARGAR EL PROGRESO" +
+        "\nMotivo: " + (error.message || "Error desconocido")
+    );
+
+    return;
+}
 
         if (activeUserId !== user.id) return;
 
