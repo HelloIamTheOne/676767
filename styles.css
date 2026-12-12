@@ -8162,3 +8162,67 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     box-shadow: 0 0 9px rgba(57,255,20,.9),
                 inset 0 0 12px rgba(57,255,20,.35);
 }
+
+/* ESTRELLA VERDE DETRÁS DEL CAMPO DE VERIFICACIÓN */
+
+.global-search-code-input-frame {
+    position: relative;
+    width: 100%;
+    margin: 12px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.global-search-code-input-star {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #39ff14;
+    font-size: 105px;
+    line-height: 1;
+    opacity: .75;
+    text-shadow:
+        0 0 8px #39ff14,
+        0 0 18px #39ff14,
+        0 0 35px #39ff14,
+        0 0 55px rgba(57,255,20,.8);
+    animation: globalSearchInputStarGlow 2s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.global-search-code-input-frame input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    background: rgba(0, 12, 3, .88);
+    border: 1px solid rgba(57,255,20,.85);
+    box-shadow:
+        0 0 10px rgba(57,255,20,.35),
+        inset 0 0 12px rgba(57,255,20,.12);
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.global-search-code-input-frame input:focus {
+    border-color: #39ff14;
+    box-shadow:
+        0 0 12px #39ff14,
+        0 0 25px rgba(57,255,20,.65),
+        inset 0 0 15px rgba(57,255,20,.2);
+}
+
+@keyframes globalSearchInputStarGlow {
+    from {
+        opacity: .45;
+        filter: brightness(.85);
+        transform: translate(-50%, -50%) scale(.88) rotate(-8deg);
+    }
+    to {
+        opacity: .95;
+        filter: brightness(1.4);
+        transform: translate(-50%, -50%) scale(1.08) rotate(8deg);
+    }
+}
