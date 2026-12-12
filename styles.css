@@ -8288,3 +8288,38 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
         transform: translate(-50%, -50%) scale(1.08) rotate(8deg);
     }
 }
+
+
+/* BOTÓN DE AUTORIZACIÓN — BÚSQUEDA GLOBAL */
+
+#globalSearchCodeVerify {
+    position: relative;
+    width: 100%;
+    margin-top: 19px;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid #39ff14;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #174d12, #061407);
+    color: #d5ffca;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow:
+        0 0 12px rgba(57,255,20,.3),
+        inset 0 0 12px rgba(57,255,20,.12);
+    transition: .25s ease;
+}
+
+#globalSearchCodeVerify:hover {
+    background: linear-gradient(135deg, #246d18, #0b2609);
+    box-shadow:
+        0 0 15px #39ff14,
+        0 0 30px rgba(57,255,20,.45);
+    transform: translateY(-2px);
+}
+
+#globalSearchCodeVerify:active {
+    transform: scale(.97);
+}
