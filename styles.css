@@ -7819,9 +7819,10 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 }
 
 .global-search-code-window p {
-    color: #c6d9c0;
+    color: #d2eccc;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
+    text-shadow: 0 0 8px rgba(57,255,20,.2);
 }
 
 .global-search-code-window label {
