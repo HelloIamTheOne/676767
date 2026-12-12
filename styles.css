@@ -8293,9 +8293,18 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 .global-search-code-input-frame input:focus {
     border-color: #39ff14;
     box-shadow:
+        0 0 15px #39ff14,
+        0 0 32px rgba(57,255,20,.8),
+        inset 0 0 18px rgba(57,255,20,.25);
+}
+
+.global-search-code-input-frame:focus-within .global-search-code-input-star {
+    opacity: 1;
+    filter: brightness(1.6);
+    text-shadow:
         0 0 12px #39ff14,
-        0 0 25px rgba(57,255,20,.65),
-        inset 0 0 15px rgba(57,255,20,.2);
+        0 0 28px #39ff14,
+        0 0 55px rgba(57,255,20,1);
 }
 
 @keyframes globalSearchInputStarGlow {
