@@ -4144,6 +4144,27 @@ function formatElapsed(value) {
             createElement("p", "", "NIVEL HISTÓRICO: " + record.highest_level)
         );
 
+const normalizedCode = String(record.account_code || "")
+    .replace(/^KC[1-5](?=-)/, "KC");
+
+const isTester =
+    String(record.username).toLowerCase() === "sebastian" &&
+    normalizedCode === "KC-3011-6547";
+
+const isAdministrator =
+    String(record.username).toLowerCase() === "paracetamolpromedio" &&
+    normalizedCode === "KC-2582-5366";
+
+if (isTester) {
+    const badge = createElement("span", "profile-rank-tester", "TESTER");
+    information.appendChild(badge);
+}
+
+if (isAdministrator) {
+    const badge = createElement("span", "profile-rank-admin", "ADMINISTRADOR");
+    information.appendChild(badge);
+}
+
         const details = createElement("div", "global-account-result-details");
 
         const buttons = createElement("div", "global-account-result-buttons");
