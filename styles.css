@@ -9178,31 +9178,41 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     letter-spacing: 2px;
 }
 
-/* CASCO Y MARTILLO */
+  /* ACCESORIOS 3D INTEGRADOS AL BOTÓN */
 
-.tester-helmet {
+#testerModeAccessButton .tester-helmet-3d {
     position: absolute;
-    top: -9px;
-    right: 9px;
-    z-index: 3;
+    top: 5px;
+    right: 7px;
+    width: 43px;
+    height: 34px;
+    z-index: 2;
 
-    font-size: 27px;
-    filter: drop-shadow(0 0 7px #ff5369);
+    filter:
+        drop-shadow(0 3px 2px #39000b)
+        drop-shadow(0 0 7px rgba(255, 35, 55, .8));
 
-    animation: testerHelmetFloat 2.8s ease-in-out infinite;
+    transform-origin: center bottom;
+    animation: testerHelmetFloat 3s ease-in-out infinite;
+    pointer-events: none;
 }
 
-.tester-hammer {
+#testerModeAccessButton .tester-hammer-3d {
     position: absolute;
-    bottom: -9px;
-    left: 9px;
-    z-index: 3;
+    bottom: 4px;
+    left: 6px;
+    width: 39px;
+    height: 39px;
+    z-index: 2;
 
-    font-size: 25px;
-    filter: drop-shadow(0 0 7px #ff5369);
+    filter:
+        drop-shadow(0 3px 2px #39000b)
+        drop-shadow(0 0 7px rgba(255, 35, 55, .8));
 
-    animation: testerHammerMove 3.2s ease-in-out infinite;
-}
+    transform-origin: center;
+    animation: testerHammerMove 3.5s ease-in-out infinite;
+    pointer-events: none;
+} 
 
 /* INDICADOR */
 
