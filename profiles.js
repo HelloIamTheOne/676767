@@ -214,6 +214,19 @@ document.body.classList.add("profile-session-active");
 
 await loadAccountCode();
 
+const testerModeButton = document.getElementById(
+    "testerModeAccessButton"
+);
+
+const isTesterAccount =
+    data.username.toLowerCase() === "sebastian" &&
+    window.currentAccountCode?.account_code === "KC-3011-6547";
+
+if (testerModeButton) {
+    testerModeButton.style.display =
+        isTesterAccount ? "flex" : "none";
+}
+
 const profileRanks = document.getElementById("userProfileRanks");
 
 if (profileRanks) {
