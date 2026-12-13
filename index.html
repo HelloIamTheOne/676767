@@ -1955,7 +1955,11 @@ crack-branch-one"
                         que no tengas desbloqueados.
                     </p>
                     <label class="tester-toggle">
-                        <input type="checkbox" id="testerUnlockSectionsToggle">
+                        <input
+    type="checkbox"
+    id="testerUnlockSectionsToggle"
+    onchange="toggleTesterUnlockSections(this.checked)"
+>
                         Activado / Desactivado
                     </label>
                 </div>
