@@ -3415,7 +3415,7 @@ window.renderTesterNavigation = function () {
         ["secret2", "SECRETO 2"],
         ["secret3", "SECRETO 3"],
         ["secret3Final", "SECCIÓN FINAL"],
-        ["secret57", "SECRETO 57"]
+        ["secret57", "SECRETO 4"]
     ];
 
     list.replaceChildren();
