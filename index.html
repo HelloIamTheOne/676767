@@ -1907,7 +1907,11 @@ crack-branch-one"
             <p>Desactivado por Default.</p>
 
             <label class="tester-toggle">
-                <input type="checkbox" id="testerSettingsToggle">
+                <input
+    type="checkbox"
+    id="testerSettingsToggle"
+    onchange="toggleTesterSettings(this.checked)"
+>
                 Activar configuraciones de Tester
             </label>
 
