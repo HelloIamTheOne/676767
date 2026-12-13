@@ -3239,6 +3239,7 @@ setTimeout(() => {
     closeTesterMode();
     window.scrollTo(0, 0);
 }, 700);
+};
 
 /* PANEL DE CONFIGURACIONES TESTER */
 
