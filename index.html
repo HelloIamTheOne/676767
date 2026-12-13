@@ -1858,5 +1858,78 @@ crack-branch-one"
 
 </section>
 
+<!-- VENTANA DE ACCESO DEL ESCRITOR ROJO -->
+<div id="testerAccessModal" class="tester-access-modal" hidden
+     role="dialog" aria-modal="true" aria-labelledby="testerAccessTitle">
+
+    <div class="tester-access-backdrop"
+         onclick="closeTesterMode()"></div>
+
+    <div class="tester-access-window">
+
+        <button type="button"
+                class="tester-access-close"
+                onclick="closeTesterMode()">×</button>
+
+        <div class="tester-access-sign">
+
+            <div class="tester-access-sign-kicker">
+                ESCRITOR ROJO / ACCESO ESPECIAL
+            </div>
+
+            <div class="tester-access-tools">
+                <!-- Casco -->
+                <svg viewBox="0 0 64 48" width="64">
+                    <path d="M7 34C8 17 18 7 32 7s24 10 25 27H7Z"
+                          fill="#d71932" stroke="#690817" stroke-width="3"/>
+                    <path d="M32 8v27M12 30h40M4 35h56v7H4z"
+                          fill="none" stroke="#ff8a96" stroke-width="3"/>
+                </svg>
+
+                <!-- Martillo -->
+                <svg viewBox="0 0 64 48" width="64">
+                    <path d="M25 20 32 24 16 46 9 41Z"
+                          fill="#b90e27" stroke="#690817" stroke-width="2"/>
+                    <path d="m10 8 13-5 8 7 12-6 12 9-8 12-12-6-8 8-12-8Z"
+                          fill="#e51d39" stroke="#690817" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <h2 id="testerAccessTitle">
+                Biënvēnïdø, Téstêr.
+            </h2>
+
+            <p>
+                Grãcïás pør hãbérmë libërádø, pêrō ãntēs dë éntrãr
+                ãcá, dêbés øfrëcérmê álgø...
+            </p>
+
+        </div>
+
+        <form id="testerAccessForm"
+              onsubmit="event.preventDefault(); verifyTesterAccess();">
+
+            <label for="testerAccessCode">CÓDIGO DE CUENTA</label>
+
+            <input
+                type="text"
+                id="testerAccessCode"
+                placeholder="KC-XXXX-XXXX"
+                maxlength="12"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+            >
+
+            <p id="testerAccessMessage" role="status"></p>
+
+            <button type="submit" id="testerAccessSubmit">
+                CONTINUAR
+            </button>
+
+        </form>
+    </div>
+</div>
+
 </body>
 </html>
