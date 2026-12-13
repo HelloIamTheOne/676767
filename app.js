@@ -3284,3 +3284,35 @@ window.resetTesterPermissions = function () {
     window.testerModeActive = false;
     window.testerUnlockedSections.clear();
 };
+
+
+/* =================================
+   DESBLOQUEO TEMPORAL DE SECCIONES
+================================= */
+
+window.toggleTesterUnlockSections = function (enabled) {
+    const toggle = document.getElementById(
+        "testerUnlockSectionsToggle"
+    );
+
+    if (!window.isTesterModeAuthorized()) {
+        if (toggle) toggle.checked = false;
+        return;
+    }
+
+    window.testerUnlockAllEnabled = Boolean(enabled);
+
+    window.testerUnlockedSections.clear();
+
+    if (enabled) {
+        [
+            "secret",
+            "secret2",
+            "secret3",
+            "secret3Final",
+            "secret57"
+        ].forEach(id => {
+            window.testerUnlockedSections.add(id);
+        });
+    }
+};
