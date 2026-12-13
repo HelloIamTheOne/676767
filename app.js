@@ -3220,4 +3220,19 @@ window.verifyTesterAccess = function () {
     }
 
     message.textContent = "Código aceptado. Acceso autorizado.";
-};
+
+setTimeout(() => {
+    const testerSection = document.getElementById("testerModeSection");
+
+    if (!testerSection) return;
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    testerSection.classList.add("active");
+    document.body.classList.remove("secret-mode", "secret2-mode");
+
+    closeTesterMode();
+    window.scrollTo(0, 0);
+}, 700);
