@@ -3236,3 +3236,13 @@ setTimeout(() => {
     closeTesterMode();
     window.scrollTo(0, 0);
 }, 700);
+
+/* PANEL DE CONFIGURACIONES TESTER */
+
+window.toggleTesterSettings = function (enabled) {
+    const panel = document.getElementById("testerSettingsPanel");
+
+    if (!panel) return;
+
+    panel.hidden = !enabled;
+};
