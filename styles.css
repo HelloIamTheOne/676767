@@ -9535,3 +9535,115 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     text-align: center;
     font-size: 13px;
 }
+
+
+/* =================================
+   MODO TESTER — ESCRITOR ROJO
+================================= */
+
+#testerModeSection {
+    min-height: 100vh;
+    padding: 25px 15px 50px;
+    background: #160307 !important;
+    color: #fff;
+}
+
+#testerModeSection h1,
+#testerModeSection h2,
+#testerModeSection h3 {
+    color: #ff263f !important;
+    text-shadow: 0 0 10px rgba(255, 20, 50, .65);
+}
+
+#testerModeSection p,
+#testerModeSection .tester-section-description,
+#testerModeSection label {
+    color: #ffdce1 !important;
+}
+
+.tester-section-header {
+    background: #29050d;
+    border: 1px solid #b91530;
+    border-radius: 12px;
+    margin: 0 auto 22px;
+    max-width: 750px;
+}
+
+.tester-section-header h1 {
+    letter-spacing: 4px;
+}
+
+.tester-section-description,
+.tester-section-intro,
+.tester-feature-panel {
+    width: min(750px, 100%);
+    margin: 18px auto;
+}
+
+.tester-section-description {
+    padding: 18px;
+    background: #260710;
+    border: 1px solid #8e1429;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.tester-feature-panel {
+    padding: 20px;
+    background: #20050b;
+    border: 1px solid #c51b36;
+    border-radius: 12px;
+}
+
+.tester-feature-item {
+    padding: 16px;
+    margin-top: 15px;
+    background: #310812;
+    border: 1px solid #701326;
+    border-radius: 9px;
+    text-align: left;
+}
+
+.tester-feature-item p {
+    line-height: 1.7;
+}
+
+.tester-feature-item button,
+#testerModeSection button {
+    background: #b91530;
+    color: white;
+    border: 1px solid #ff5268;
+}
+
+.tester-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    cursor: pointer;
+}
+
+.tester-toggle input {
+    display: inline-block;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #ed1938;
+}
+
+#testerSettingsPanel {
+    margin-top: 18px;
+}
+
+.tester-subfeature {
+    padding: 15px;
+    margin-top: 13px;
+    background: #260710;
+    border: 1px solid #8e1429;
+    border-radius: 9px;
+}
+
+#testerModeSection[hidden],
+#testerSettingsPanel[hidden] {
+    display: none !important;
+}
