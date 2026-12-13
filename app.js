@@ -3161,3 +3161,32 @@ window.confirmSecret57Animation = function () {
         trapButton.classList.add('secret57-return-restored');
     }
 };
+
+
+/* =================================
+   ACCESO AL MODO TESTER
+================================= */
+
+window.openTesterMode = function () {
+    const profile = window.currentProfile;
+    const account = window.currentAccountCode;
+
+    const isTester =
+        profile?.username?.toLowerCase() === "sebastian" &&
+        account?.account_code === "KC-3011-6547";
+
+    if (!isTester) return;
+
+    const modal = document.getElementById("testerAccessModal");
+    if (!modal) return;
+
+    modal.hidden = false;
+};
+
+window.closeTesterMode = function () {
+    const modal = document.getElementById("testerAccessModal");
+
+    if (modal) {
+        modal.hidden = true;
+    }
+};
