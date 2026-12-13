@@ -1858,6 +1858,107 @@ crack-branch-one"
 
 </section>
 
+<!-- SECCIÓN MODO TESTER -->
+<section id="testerModeSection" class="page tester-mode-section">
+
+    <header class="tester-section-header">
+        <h1>MODO TESTER</h1>
+    </header>
+
+    <div class="tester-section-description">
+        ¡Bïēnvênìdø, Téstér! Éstá sécciøn mê pértënécé a mï,
+        él éscrïtør Røjó, ásï qüé sérê tü guïá en ésté mødó.
+    </div>
+
+    <p class="tester-section-intro">
+        Pérmìtémè møstrárté tús nüevás funciónés y cárácterìstïcás:
+    </p>
+
+    <div class="tester-feature-panel">
+
+        <h2>Pérsønálïzáciøn Nïvél 1</h2>
+
+        <div class="tester-feature-item">
+            <h3>Cølørés gúíás dïspønïbles</h3>
+            <p>
+                Røjø, Vérdê, Azül, Bláncó, Célésté
+                <span>(Bløquéádo)</span>
+            </p>
+        </div>
+
+        <div class="tester-feature-item">
+            <h3>Cøløréar sécciønés</h3>
+            <p>
+                Rueda de Colores para seleccionar los colores de
+                preferencia, pero al seleccionar una tonalidad
+                parecida al Celeste o el mismo Celeste, se bloquea
+                y se reinicia por el último color usado.
+                También, se puede seleccionar las secciones
+                específicas que SE quieren colorear, mostrando
+                un panel de las secciones disponibles.
+            </p>
+            <button type="button" id="testerSectionColorsButton">
+                CONFIGURAR COLORES
+            </button>
+        </div>
+
+        <div class="tester-feature-item">
+            <h3>Áctïvár cønfïguráciønés dé Téstér</h3>
+            <p>Desactivado por Default.</p>
+
+            <label class="tester-toggle">
+                <input type="checkbox" id="testerSettingsToggle">
+                Activar configuraciones de Tester
+            </label>
+
+            <div id="testerSettingsPanel" hidden>
+
+                <div class="tester-subfeature">
+                    <h3>Navegar entre secciones</h3>
+                    <p>
+                        Esto hará que se muestre un panel en el cual
+                        podrás navegar entre todas las secciones,
+                        sin necesidad de ir manualmente a cada una.
+                    </p>
+                    <label class="tester-toggle">
+                        <input type="checkbox" id="testerNavigationToggle">
+                        Activado / Desactivado
+                    </label>
+                </div>
+
+                <div class="tester-subfeature">
+                    <h3>Coloreo General</h3>
+                    <p>
+                        Activa una Rueda de Colores que te deja
+                        seleccionar todo tipo de elementos de la
+                        página y colorearlos, pero sigue bloqueando
+                        el Celeste.
+                    </p>
+                    <label class="tester-toggle">
+                        <input type="checkbox" id="testerGeneralColorToggle">
+                        Activado / Desactivado
+                    </label>
+                </div>
+
+                <div class="tester-subfeature">
+                    <h3>Desbloquear Secciones</h3>
+                    <p>
+                        Te deja desbloquear las secciones o secretos
+                        que no tengas desbloqueados.
+                    </p>
+                    <label class="tester-toggle">
+                        <input type="checkbox" id="testerUnlockSectionsToggle">
+                        Activado / Desactivado
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- VENTANA DE ACCESO DEL ESCRITOR ROJO -->
 <div id="testerAccessModal" class="tester-access-modal" hidden
      role="dialog" aria-modal="true" aria-labelledby="testerAccessTitle">
