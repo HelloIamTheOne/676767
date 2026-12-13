@@ -3190,3 +3190,34 @@ window.closeTesterMode = function () {
         modal.hidden = true;
     }
 };
+
+
+/* =================================
+   VALIDACIÓN DEL ACCESO TESTER
+================================= */
+
+window.verifyTesterAccess = function () {
+    const profile = window.currentProfile;
+    const user = window.currentProfileUser;
+    const account = window.currentAccountCode;
+
+    const input = document.getElementById("testerAccessCode");
+    const message = document.getElementById("testerAccessMessage");
+
+    if (!input || !message) return;
+
+    const enteredCode = input.value.trim().toUpperCase();
+
+    const authorized =
+        user &&
+        profile?.username?.toLowerCase() === "sebastian" &&
+        account?.account_code === "KC-3011-6547" &&
+        enteredCode === account.account_code;
+
+    if (!authorized) {
+        message.textContent = "Código incorrecto o acceso no autorizado.";
+        return;
+    }
+
+    message.textContent = "Código aceptado. Acceso autorizado.";
+};
