@@ -3219,6 +3219,9 @@ window.verifyTesterAccess = function () {
         return;
     }
 
+window.testerModeActive = true;
+window.testerUnlockedSections.clear();
+
     message.textContent = "Código aceptado. Acceso autorizado.";
 
 setTimeout(() => {
