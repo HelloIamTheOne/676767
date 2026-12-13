@@ -3316,3 +3316,66 @@ window.toggleTesterUnlockSections = function (enabled) {
         });
     }
 };
+
+
+/* =================================
+   NAVEGACIÓN SEGURA DEL TESTER
+================================= */
+
+window.openTesterSection = function (sectionId) {
+    if (!window.isTesterModeAuthorized()) return;
+
+    if (!window.testerUnlockedSections.has(sectionId)) return;
+
+    const allowedSections = [
+        "secret",
+        "secret2",
+        "secret3",
+        "secret3Final",
+        "secret57"
+    ];
+
+    if (!allowedSections.includes(sectionId)) return;
+
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    target.classList.add("active");
+
+    document.body.classList.remove(
+        "secret-mode",
+        "secret2-mode",
+        "secret3-mode",
+        "secret3-final-mode"
+    );
+
+    if (sectionId === "secret") {
+        document.body.classList.add("secret-mode");
+    }
+
+    if (sectionId === "secret2") {
+        document.body.classList.add("secret2-mode");
+
+        if (typeof resetSecret2Challenge === "function") {
+            resetSecret2Challenge();
+        }
+    }
+
+    if (sectionId === "secret3") {
+        document.body.classList.add("secret3-mode");
+    }
+
+    if (sectionId === "secret3Final") {
+        document.body.classList.add("secret3-final-mode");
+    }
+
+    if (sectionId === "secret57") {
+        document.body.classList.add("secret-mode");
+    }
+
+    window.scrollTo(0, 0);
+};
