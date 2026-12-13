@@ -9361,13 +9361,49 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 }
 
 
-/* CORRECCIÓN DE ANCHURA EN MÓVILES */
+/* DIMENSIONES EQUILIBRADAS DE LOS BOTONES DEL INICIO */
+
+#home .home-action-layout {
+    width: min(700px, calc(100% - 32px));
+    justify-content: center;
+    gap: 40px;
+}
+
+/* BOTONES PRINCIPALES */
+
+#home .home-main-actions {
+    flex: 0 0 310px;
+    width: 310px;
+    align-items: center;
+}
+
+#home .home-main-actions .home-main-button {
+    width: 310px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 14px auto;
+}
+
+/* COLUMNA TESTER */
+
+#home .home-tester-column {
+    flex: 0 0 310px;
+    width: 310px;
+}
+
+#home #testerModeAccessButton {
+    width: 310px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* MÓVILES */
 
 @media (max-width: 600px) {
     #home .home-action-layout {
         flex-direction: column;
-        align-items: stretch;
-        width: calc(100% - 36px);
+        align-items: center;
+        width: calc(100% - 32px);
         gap: 18px;
     }
 
@@ -9377,8 +9413,8 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     }
 
     #home .home-main-actions .home-main-button {
-        width: 100%;
-        box-sizing: border-box;
+        width: min(310px, 100%);
+        margin: 14px auto;
     }
 
     #home .home-tester-column {
@@ -9387,7 +9423,6 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
     }
 
     #home #testerModeAccessButton {
-        width: 100%;
-        box-sizing: border-box;
+        width: min(310px, 100%);
     }
 }
