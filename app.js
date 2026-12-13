@@ -3379,3 +3379,58 @@ window.openTesterSection = function (sectionId) {
 
     window.scrollTo(0, 0);
 };
+
+
+/* =================================
+   NAVEGACIÓN ENTRE SECCIONES TESTER
+================================= */
+
+window.toggleTesterNavigation = function (enabled) {
+    const panel = document.getElementById("testerNavigationPanel");
+    const toggle = document.getElementById("testerNavigationToggle");
+
+    if (!window.isTesterModeAuthorized()) {
+        if (toggle) toggle.checked = false;
+        if (panel) panel.hidden = true;
+        return;
+    }
+
+    if (!panel) return;
+
+    panel.hidden = !enabled;
+
+    if (enabled) {
+        window.renderTesterNavigation();
+    }
+};
+
+window.renderTesterNavigation = function () {
+    if (!window.isTesterModeAuthorized()) return;
+
+    const list = document.getElementById("testerNavigationList");
+    if (!list) return;
+
+    const sections = [
+        ["secret", "SECRETO 1"],
+        ["secret2", "SECRETO 2"],
+        ["secret3", "SECRETO 3"],
+        ["secret3Final", "SECCIÓN FINAL"],
+        ["secret57", "SECRETO 57"]
+    ];
+
+    list.replaceChildren();
+
+    sections.forEach(([id, name]) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = name;
+        button.disabled = !window.testerUnlockedSections.has(id);
+
+        button.addEventListener("click", () => {
+            window.openTesterSection(id);
+        });
+
+        list.appendChild(button);
+    });
+};
