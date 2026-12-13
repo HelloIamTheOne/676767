@@ -9361,68 +9361,55 @@ body.secret57-desktop-phone #secret57 .secret57-global-search-star {
 }
 
 
-/* DIMENSIONES EQUILIBRADAS DE LOS BOTONES DEL INICIO */
+/* DISTRIBUCIÓN CENTRADA DEL INICIO */
 
 #home .home-action-layout {
-    width: min(700px, calc(100% - 32px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 40px;
+    width: 100%;
+    gap: 0;
+    margin: 25px auto;
 }
 
-/* BOTONES PRINCIPALES */
-
 #home .home-main-actions {
-    flex: 0 0 310px;
-    width: 310px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    flex: none;
+    width: 100%;
 }
 
 #home .home-main-actions .home-main-button {
-    width: 310px;
-    max-width: 100%;
+    width: min(310px, calc(100% - 36px));
+    max-width: 310px;
     box-sizing: border-box;
     margin: 14px auto;
 }
 
-/* COLUMNA TESTER */
-
 #home .home-tester-column {
-    flex: 0 0 310px;
-    width: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 100%;
+    margin-top: 28px;
 }
 
 #home #testerModeAccessButton {
-    width: 310px;
-    max-width: 100%;
+    width: min(310px, calc(100% - 36px));
+    max-width: 310px;
     box-sizing: border-box;
+    margin: 0 auto;
 }
-
-/* MÓVILES */
 
 @media (max-width: 600px) {
     #home .home-action-layout {
-        flex-direction: column;
-        align-items: center;
-        width: calc(100% - 32px);
-        gap: 18px;
-    }
-
-    #home .home-main-actions {
-        flex: none;
         width: 100%;
     }
 
     #home .home-main-actions .home-main-button {
-        width: min(310px, 100%);
-        margin: 14px auto;
-    }
-
-    #home .home-tester-column {
-        flex: none;
-        width: 100%;
-    }
-
-    #home #testerModeAccessButton {
-        width: min(310px, 100%);
+        width: min(310px, calc(100% - 36px));
     }
 }
