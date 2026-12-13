@@ -3246,3 +3246,38 @@ window.toggleTesterSettings = function (enabled) {
 
     panel.hidden = !enabled;
 };
+
+
+/* =================================
+   PERMISOS TEMPORALES DEL TESTER
+================================= */
+
+window.testerModeActive = false;
+
+window.testerUnlockedSections = new Set();
+
+window.isTesterModeAuthorized = function () {
+    const profile = window.currentProfile;
+    const user = window.currentProfileUser;
+    const account = window.currentAccountCode;
+
+    return Boolean(
+        window.testerModeActive &&
+        user &&
+        profile?.username?.toLowerCase() === "sebastian" &&
+        account?.account_code === "KC-3011-6547"
+    );
+};
+
+window.testerUnlockSection = function (sectionId) {
+    if (!window.isTesterModeAuthorized()) return false;
+
+    window.testerUnlockedSections.add(sectionId);
+
+    return true;
+};
+
+window.resetTesterPermissions = function () {
+    window.testerModeActive = false;
+    window.testerUnlockedSections.clear();
+};
