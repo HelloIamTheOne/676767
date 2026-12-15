@@ -3280,6 +3280,15 @@ const unlockSections = document.getElementById("testerUnlockSectionsPanel");
     if (generalColor) generalColor.hidden = true;
     if (unlockSections) unlockSections.hidden = true;
 
+[
+    "testerNavigationManageButton",
+    "testerGeneralColorManageButton",
+    "testerUnlockSectionsManageButton"
+].forEach(id => {
+    const button = document.getElementById(id);
+    if (button) button.hidden = true;
+});
+
     window.testerUnlockedSections.clear();
     window.testerUnlockAllEnabled = false;
 };
