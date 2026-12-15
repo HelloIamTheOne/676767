@@ -3297,6 +3297,13 @@ window.exitTesterMode = function () {
     if (!confirm("¿Deseas salir del Modo Tester?")) return;
 
     window.resetTesterPermissions();
+     document.body.classList.remove(
+    "secret-mode",
+    "secret2-mode",
+    "secret3-mode",
+    "secret3-final-mode"
+);
+
 
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
