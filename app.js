@@ -3529,3 +3529,16 @@ window.manageTesterNavigation = function () {
 
     panel.hidden = !panel.hidden;
 };
+
+
+window.manageTesterSettings = function () {
+    if (!window.isTesterModeAuthorized()) return;
+
+    const settings = document.getElementById("testerSettingsSection");
+    const mode = document.getElementById("testerModeSection");
+
+    if (!settings || !mode) return;
+
+    mode.hidden = true;
+    settings.hidden = false;
+};
