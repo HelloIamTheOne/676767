@@ -3251,6 +3251,21 @@ window.toggleTesterSettings = function (enabled) {
     panel.hidden = !enabled;
 };
 
+window.returnToNormalMode = function () {
+    if (!confirm("¿Deseas regresar al Modo Normal?")) return;
+
+    window.resetTesterPermissions();
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const home = document.getElementById("home");
+
+    if (home) home.classList.add("active");
+
+    window.scrollTo(0, 0);
+};
 
 /* =================================
    PERMISOS TEMPORALES DEL TESTER
