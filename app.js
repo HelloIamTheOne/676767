@@ -3474,20 +3474,20 @@ window.openTesterSection = function (sectionId) {
 
 /* COLOREO GENERAL TESTER */
 
-window.testerGeneralColorEnabled = false;
-
 window.toggleTesterGeneralColor = function (enabled) {
-    const toggle = document.getElementById(
-        "testerGeneralColorToggle"
-    );
+    const toggle = document.getElementById("testerGeneralColorToggle");
+    const button = document.getElementById("testerGeneralColorManageButton");
 
     if (!window.isTesterModeAuthorized()) {
         if (toggle) toggle.checked = false;
+        if (button) button.hidden = true;
         window.testerGeneralColorEnabled = false;
         return;
     }
 
     window.testerGeneralColorEnabled = Boolean(enabled);
+
+    if (button) button.hidden = !enabled;
 };
 
 /* =================================
