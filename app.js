@@ -3396,6 +3396,10 @@ window.toggleTesterUnlockSections = function (enabled) {
 
     window.testerUnlockedSections.clear();
 
+    document.querySelectorAll("[data-tester-section]").forEach(checkbox => {
+    checkbox.checked = Boolean(enabled);
+});
+
     if (enabled) {
         [
             "secret",
