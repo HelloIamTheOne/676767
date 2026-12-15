@@ -3415,6 +3415,17 @@ window.toggleTesterUnlockSections = function (enabled) {
     }
 };
 
+window.manageTesterUnlockSections = function () {
+    if (!window.isTesterModeAuthorized()) return;
+
+    const panel = document.getElementById("testerUnlockSectionsPanel");
+    const toggle = document.getElementById("testerUnlockSectionsToggle");
+
+    if (!panel || !toggle || !toggle.checked) return;
+
+    panel.hidden = !panel.hidden;
+};
+
 /* =================================
    NAVEGACIÓN SEGURA DEL TESTER
 ================================= */
