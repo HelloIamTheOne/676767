@@ -3225,7 +3225,7 @@ window.testerUnlockedSections.clear();
     message.textContent = "Código aceptado. Acceso autorizado.";
 
 setTimeout(() => {
-    const testerSection = document.getElementById("testerModeSection");
+    const testerSection = document.getElementById("testerSettingsSection");
 
     if (!testerSection) return;
 
