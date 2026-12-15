@@ -3497,49 +3497,30 @@ window.toggleTesterGeneralColor = function (enabled) {
 window.toggleTesterNavigation = function (enabled) {
     const panel = document.getElementById("testerNavigationPanel");
     const toggle = document.getElementById("testerNavigationToggle");
+    const button = document.getElementById("testerNavigationManageButton");
 
     if (!window.isTesterModeAuthorized()) {
         if (toggle) toggle.checked = false;
         if (panel) panel.hidden = true;
+        if (button) button.hidden = true;
         return;
     }
 
-    if (!panel) return;
-
-    panel.hidden = !enabled;
+    if (panel) panel.hidden = true;
+    if (button) button.hidden = !enabled;
 
     if (enabled) {
         window.renderTesterNavigation();
     }
 };
 
-window.renderTesterNavigation = function () {
+window.manageTesterNavigation = function () {
     if (!window.isTesterModeAuthorized()) return;
 
-    const list = document.getElementById("testerNavigationList");
-    if (!list) return;
+    const panel = document.getElementById("testerNavigationPanel");
+    const toggle = document.getElementById("testerNavigationToggle");
 
-    const sections = [
-        ["secret", "SECRETO 1"],
-        ["secret2", "SECRETO 2"],
-        ["secret3", "SECRETO 3"],
-        ["secret3Final", "SECCIÓN FINAL"],
-        ["secret57", "SECRETO 4"]
-    ];
+    if (!panel || !toggle || !toggle.checked) return;
 
-    list.replaceChildren();
-
-    sections.forEach(([id, name]) => {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.textContent = name;
-        button.disabled = !window.testerUnlockedSections.has(id);
-
-        button.addEventListener("click", () => {
-            window.openTesterSection(id);
-        });
-
-        list.appendChild(button);
-    });
+    panel.hidden = !panel.hidden;
 };
