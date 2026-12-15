@@ -3495,6 +3495,17 @@ window.toggleTesterGeneralColor = function (enabled) {
     if (button) button.hidden = !enabled;
 };
 
+window.manageTesterGeneralColor = function () {
+    if (!window.isTesterModeAuthorized()) return;
+
+    const panel = document.getElementById("testerGeneralColorPanel");
+    const toggle = document.getElementById("testerGeneralColorToggle");
+
+    if (!panel || !toggle || !toggle.checked) return;
+
+    panel.hidden = !panel.hidden;
+};
+
 /* =================================
    NAVEGACIÓN ENTRE SECCIONES TESTER
 ================================= */
