@@ -3293,6 +3293,22 @@ window.returnToTesterSettings = function () {
     window.scrollTo(0, 0);
 };
 
+window.exitTesterMode = function () {
+    if (!confirm("¿Deseas salir del Modo Tester?")) return;
+
+    window.resetTesterPermissions();
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const home = document.getElementById("home");
+
+    if (home) home.classList.add("active");
+
+    window.scrollTo(0, 0);
+};
+
 /* =================================
    PERMISOS TEMPORALES DEL TESTER
 ================================= */
