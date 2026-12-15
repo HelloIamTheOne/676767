@@ -3426,6 +3426,30 @@ window.manageTesterUnlockSections = function () {
     panel.hidden = !panel.hidden;
 };
 
+window.toggleTesterSectionAccess = function (checkbox) {
+    if (!window.isTesterModeAuthorized()) {
+        checkbox.checked = false;
+        return;
+    }
+
+    const sectionId = checkbox.dataset.testerSection;
+
+    if (!sectionId) return;
+
+    if (checkbox.checked) {
+        window.testerUnlockedSections.add(sectionId);
+    } else {
+        window.testerUnlockedSections.delete(sectionId);
+    }
+
+    window.testerUnlockAllEnabled =
+        window.testerUnlockedSections.size === 5;
+
+    if (typeof window.renderTesterNavigation === "function") {
+        window.renderTesterNavigation();
+    }
+};
+
 /* =================================
    NAVEGACIÓN SEGURA DEL TESTER
 ================================= */
