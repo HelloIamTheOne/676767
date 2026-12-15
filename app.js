@@ -3277,6 +3277,9 @@ const unlockSections = document.getElementById("testerUnlockSectionsPanel");
     if (panel) panel.hidden = true;
     if (navigation) navigation.hidden = true;
 
+    if (generalColor) generalColor.hidden = true;
+    if (unlockSections) unlockSections.hidden = true;
+
     window.testerUnlockedSections.clear();
     window.testerUnlockAllEnabled = false;
 };
