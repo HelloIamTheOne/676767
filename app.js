@@ -3281,6 +3281,18 @@ window.enterTesterMode = function () {
     window.scrollTo(0, 0);
 };
 
+window.returnToTesterSettings = function () {
+    const settings = document.getElementById("testerSettingsSection");
+    const tester = document.getElementById("testerModeSection");
+
+    if (!settings || !tester) return;
+
+    tester.classList.remove("active");
+    settings.classList.add("active");
+
+    window.scrollTo(0, 0);
+};
+
 /* =================================
    PERMISOS TEMPORALES DEL TESTER
 ================================= */
