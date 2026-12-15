@@ -3267,6 +3267,20 @@ window.returnToNormalMode = function () {
     window.scrollTo(0, 0);
 };
 
+window.enterTesterMode = function () {
+    if (!confirm("¿Deseas entrar al Modo Tester con las configuraciones seleccionadas?")) return;
+
+    const settings = document.getElementById("testerSettingsSection");
+    const tester = document.getElementById("testerModeSection");
+
+    if (!settings || !tester) return;
+
+    settings.classList.remove("active");
+    tester.classList.add("active");
+
+    window.scrollTo(0, 0);
+};
+
 /* =================================
    PERMISOS TEMPORALES DEL TESTER
 ================================= */
