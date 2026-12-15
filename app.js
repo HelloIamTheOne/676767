@@ -3383,12 +3383,12 @@ window.resetTesterPermissions = function () {
 ================================= */
 
 window.toggleTesterUnlockSections = function (enabled) {
-    const toggle = document.getElementById(
-        "testerUnlockSectionsToggle"
-    );
+    const toggle = document.getElementById("testerUnlockSectionsToggle");
+    const button = document.getElementById("testerUnlockSectionsManageButton");
 
     if (!window.isTesterModeAuthorized()) {
         if (toggle) toggle.checked = false;
+        if (button) button.hidden = true;
         return;
     }
 
@@ -3407,8 +3407,13 @@ window.toggleTesterUnlockSections = function (enabled) {
             window.testerUnlockedSections.add(id);
         });
     }
-};
 
+    if (button) button.hidden = !enabled;
+
+    if (typeof window.renderTesterNavigation === "function") {
+        window.renderTesterNavigation();
+    }
+};
 
 /* =================================
    NAVEGACIÓN SEGURA DEL TESTER
