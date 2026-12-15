@@ -3271,6 +3271,9 @@ window.resetTesterSettings = function () {
     const panel = document.getElementById("testerSettingsPanel");
     const navigation = document.getElementById("testerNavigationPanel");
 
+const generalColor = document.getElementById("testerGeneralColorPanel");
+const unlockSections = document.getElementById("testerUnlockSectionsPanel");
+
     if (panel) panel.hidden = true;
     if (navigation) navigation.hidden = true;
 
