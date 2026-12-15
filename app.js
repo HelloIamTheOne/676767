@@ -3251,6 +3251,33 @@ window.toggleTesterSettings = function (enabled) {
     panel.hidden = !enabled;
 };
 
+window.resetTesterSettings = function () {
+    if (!confirm("¿Deseas reiniciar todas las configuraciones de Tester?")) {
+        return;
+    }
+
+    const ids = [
+        "testerSettingsToggle",
+        "testerNavigationToggle",
+        "testerGeneralColorToggle",
+        "testerUnlockSectionsToggle"
+    ];
+
+    ids.forEach(id => {
+        const toggle = document.getElementById(id);
+        if (toggle) toggle.checked = false;
+    });
+
+    const panel = document.getElementById("testerSettingsPanel");
+    const navigation = document.getElementById("testerNavigationPanel");
+
+    if (panel) panel.hidden = true;
+    if (navigation) navigation.hidden = true;
+
+    window.testerUnlockedSections.clear();
+    window.testerUnlockAllEnabled = false;
+};
+
 window.returnToNormalMode = function () {
     if (!confirm("¿Deseas regresar al Modo Normal?")) return;
 
