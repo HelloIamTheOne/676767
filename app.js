@@ -3472,6 +3472,23 @@ window.openTesterSection = function (sectionId) {
     window.scrollTo(0, 0);
 };
 
+/* COLOREO GENERAL TESTER */
+
+window.testerGeneralColorEnabled = false;
+
+window.toggleTesterGeneralColor = function (enabled) {
+    const toggle = document.getElementById(
+        "testerGeneralColorToggle"
+    );
+
+    if (!window.isTesterModeAuthorized()) {
+        if (toggle) toggle.checked = false;
+        window.testerGeneralColorEnabled = false;
+        return;
+    }
+
+    window.testerGeneralColorEnabled = Boolean(enabled);
+};
 
 /* =================================
    NAVEGACIÓN ENTRE SECCIONES TESTER
