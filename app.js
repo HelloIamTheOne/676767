@@ -3291,6 +3291,7 @@ const unlockSections = document.getElementById("testerUnlockSectionsPanel");
 
     window.testerUnlockedSections.clear();
     window.testerUnlockAllEnabled = false;
+    window.testerGeneralColorEnabled = false;
 };
 
 window.returnToNormalMode = function () {
