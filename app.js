@@ -3249,6 +3249,20 @@ window.toggleTesterSettings = function (enabled) {
     if (!panel) return;
 
     panel.hidden = !enabled;
+
+    if (!enabled) {
+        [
+            "testerNavigationPanel",
+            "testerGeneralColorPanel",
+            "testerUnlockSectionsPanel"
+        ].forEach(id => {
+            const secondaryPanel = document.getElementById(id);
+
+            if (secondaryPanel) {
+                secondaryPanel.hidden = true;
+            }
+        });
+    }
 };
 
 window.resetTesterSettings = function () {
@@ -3268,36 +3282,54 @@ window.resetTesterSettings = function () {
         if (toggle) toggle.checked = false;
     });
 
-    const panel = document.getElementById("testerSettingsPanel");
-    const navigation = document.getElementById("testerNavigationPanel");
+    const panels = [
+        "testerSettingsPanel",
+        "testerNavigationPanel",
+        "testerGeneralColorPanel",
+        "testerUnlockSectionsPanel"
+    ];
 
-const generalColor = document.getElementById("testerGeneralColorPanel");
-const unlockSections = document.getElementById("testerUnlockSectionsPanel");
+    panels.forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = true;
+    });
 
-    if (panel) panel.hidden = true;
-    if (navigation) navigation.hidden = true;
+    const buttons = [
+        "testerNavigationManageButton",
+        "testerGeneralColorManageButton",
+        "testerUnlockSectionsManageButton"
+    ];
 
-    if (generalColor) generalColor.hidden = true;
-    if (unlockSections) unlockSections.hidden = true;
+    buttons.forEach(id => {
+        const button = document.getElementById(id);
+        if (button) button.hidden = true;
+    });
 
-[
-    "testerNavigationManageButton",
-    "testerGeneralColorManageButton",
-    "testerUnlockSectionsManageButton"
-].forEach(id => {
-    const button = document.getElementById(id);
-    if (button) button.hidden = true;
-});
+    document.querySelectorAll("[data-tester-section]").forEach(checkbox => {
+        checkbox.checked = false;
+    });
 
     window.testerUnlockedSections.clear();
     window.testerUnlockAllEnabled = false;
     window.testerGeneralColorEnabled = false;
+
+    if (typeof window.renderTesterNavigation === "function") {
+        window.renderTesterNavigation();
+    }
 };
 
 window.returnToNormalMode = function () {
     if (!confirm("¿Deseas regresar al Modo Normal?")) return;
 
     window.resetTesterPermissions();
+
+    document.body.classList.remove(
+        "secret-mode",
+        "secret2-mode",
+        "secret3-mode",
+        "secret3-final-mode",
+        "secret57-mode"
+    );
 
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
@@ -3313,13 +3345,24 @@ window.returnToNormalMode = function () {
 window.enterTesterMode = function () {
     if (!confirm("¿Deseas entrar al Modo Tester con las configuraciones seleccionadas?")) return;
 
+    if (typeof window.isTesterModeAuthorized !== "function" ||
+        !window.isTesterModeAuthorized()) {
+        return;
+    }
+
     const settings = document.getElementById("testerSettingsSection");
     const tester = document.getElementById("testerModeSection");
 
     if (!settings || !tester) return;
 
+    window.testerModeActive = true;
+
     settings.classList.remove("active");
     tester.classList.add("active");
+
+    if (typeof window.renderTesterNavigation === "function") {
+        window.renderTesterNavigation();
+    }
 
     window.scrollTo(0, 0);
 };
@@ -3329,6 +3372,30 @@ window.returnToTesterSettings = function () {
     const tester = document.getElementById("testerModeSection");
 
     if (!settings || !tester) return;
+
+    [
+        "testerNavigationPanel",
+        "testerGeneralColorPanel",
+        "testerUnlockSectionsPanel"
+    ].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = true;
+    });
+
+    const buttonSettings = {
+        testerNavigationManageButton: "testerNavigationToggle",
+        testerGeneralColorManageButton: "testerGeneralColorToggle",
+        testerUnlockSectionsManageButton: "testerUnlockSectionsToggle"
+    };
+
+    Object.entries(buttonSettings).forEach(([buttonId, toggleId]) => {
+        const button = document.getElementById(buttonId);
+        const toggle = document.getElementById(toggleId);
+
+        if (button) {
+            button.hidden = !toggle || !toggle.checked;
+        }
+    });
 
     tester.classList.remove("active");
     settings.classList.add("active");
@@ -3340,13 +3407,25 @@ window.exitTesterMode = function () {
     if (!confirm("¿Deseas salir del Modo Tester?")) return;
 
     window.resetTesterPermissions();
-     document.body.classList.remove(
-    "secret-mode",
-    "secret2-mode",
-    "secret3-mode",
-    "secret3-final-mode"
-);
 
+    window.testerModeActive = false;
+
+    document.body.classList.remove(
+        "secret-mode",
+        "secret2-mode",
+        "secret3-mode",
+        "secret3-final-mode",
+        "secret57-mode"
+    );
+
+    [
+        "testerNavigationPanel",
+        "testerGeneralColorPanel",
+        "testerUnlockSectionsPanel"
+    ].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = true;
+    });
 
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
@@ -3391,30 +3470,68 @@ window.testerUnlockSection = function (sectionId) {
 window.resetTesterPermissions = function () {
     window.testerModeActive = false;
     window.testerUnlockedSections.clear();
-};
+    window.testerUnlockAllEnabled = false;
+    window.testerGeneralColorEnabled = false;
 
+    document.querySelectorAll("[data-tester-section]").forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    [
+        "testerNavigationToggle",
+        "testerGeneralColorToggle",
+        "testerUnlockSectionsToggle"
+    ].forEach(id => {
+        const toggle = document.getElementById(id);
+        if (toggle) toggle.checked = false;
+    });
+
+    [
+        "testerNavigationManageButton",
+        "testerGeneralColorManageButton",
+        "testerUnlockSectionsManageButton",
+        "testerNavigationPanel",
+        "testerGeneralColorPanel",
+        "testerUnlockSectionsPanel"
+    ].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.hidden = true;
+    });
+};
 
 /* =================================
    DESBLOQUEO TEMPORAL DE SECCIONES
 ================================= */
 
-window.toggleTesterUnlockSections = function (enabled) {
+ window.toggleTesterUnlockSections = function (enabled) {
     const toggle = document.getElementById("testerUnlockSectionsToggle");
     const button = document.getElementById("testerUnlockSectionsManageButton");
+    const panel = document.getElementById("testerUnlockSectionsPanel");
 
     if (!window.isTesterModeAuthorized()) {
         if (toggle) toggle.checked = false;
         if (button) button.hidden = true;
+        if (panel) panel.hidden = true;
+
+        document.querySelectorAll("[data-tester-section]").forEach(checkbox => {
+            checkbox.checked = false;
+        });
+
+        window.testerUnlockAllEnabled = false;
+        window.testerUnlockedSections.clear();
         return;
     }
 
     window.testerUnlockAllEnabled = Boolean(enabled);
-
     window.testerUnlockedSections.clear();
 
+    if (!enabled && panel) {
+        panel.hidden = true;
+    }
+
     document.querySelectorAll("[data-tester-section]").forEach(checkbox => {
-    checkbox.checked = Boolean(enabled);
-});
+        checkbox.checked = Boolean(enabled);
+    });
 
     if (enabled) {
         [
@@ -3439,9 +3556,11 @@ window.manageTesterUnlockSections = function () {
     if (!window.isTesterModeAuthorized()) return;
 
     const panel = document.getElementById("testerUnlockSectionsPanel");
-    const toggle = document.getElementById("testerUnlockSectionsToggle");
 
-    if (!panel || !toggle || !toggle.checked) return;
+    if (!panel || window.testerUnlockedSections.size === 0) {
+        if (panel) panel.hidden = true;
+        return;
+    }
 
     panel.hidden = !panel.hidden;
 };
@@ -3454,7 +3573,18 @@ window.toggleTesterSectionAccess = function (checkbox) {
 
     const sectionId = checkbox.dataset.testerSection;
 
-    if (!sectionId) return;
+    const validSections = [
+        "secret",
+        "secret2",
+        "secret3",
+        "secret3Final",
+        "secret57"
+    ];
+
+    if (!validSections.includes(sectionId)) {
+        checkbox.checked = false;
+        return;
+    }
 
     if (checkbox.checked) {
         window.testerUnlockedSections.add(sectionId);
@@ -3465,11 +3595,16 @@ window.toggleTesterSectionAccess = function (checkbox) {
     window.testerUnlockAllEnabled =
         window.testerUnlockedSections.size === 5;
 
-const mainToggle = document.getElementById("testerUnlockSectionsToggle");
+    const manageButton = document.getElementById("testerUnlockSectionsManageButton");
+    const mainToggle = document.getElementById("testerUnlockSectionsToggle");
 
-if (mainToggle) {
-    mainToggle.checked = window.testerUnlockAllEnabled;
-}
+    if (manageButton) {
+        manageButton.hidden = window.testerUnlockedSections.size === 0;
+    }
+
+    if (mainToggle) {
+        mainToggle.checked = window.testerUnlockAllEnabled;
+    }
 
     if (typeof window.renderTesterNavigation === "function") {
         window.renderTesterNavigation();
@@ -3505,11 +3640,12 @@ window.openTesterSection = function (sectionId) {
     target.classList.add("active");
 
     document.body.classList.remove(
-        "secret-mode",
-        "secret2-mode",
-        "secret3-mode",
-        "secret3-final-mode"
-    );
+    "secret-mode",
+    "secret2-mode",
+    "secret3-mode",
+    "secret3-final-mode",
+    "secret57-mode"
+);
 
     if (sectionId === "secret") {
         document.body.classList.add("secret-mode");
@@ -3532,8 +3668,8 @@ window.openTesterSection = function (sectionId) {
     }
 
     if (sectionId === "secret57") {
-        document.body.classList.add("secret-mode");
-    }
+    document.body.classList.add("secret57-mode");
+}
 
     window.scrollTo(0, 0);
 };
@@ -3543,26 +3679,33 @@ window.openTesterSection = function (sectionId) {
 window.toggleTesterGeneralColor = function (enabled) {
     const toggle = document.getElementById("testerGeneralColorToggle");
     const button = document.getElementById("testerGeneralColorManageButton");
+    const panel = document.getElementById("testerGeneralColorPanel");
 
     if (!window.isTesterModeAuthorized()) {
         if (toggle) toggle.checked = false;
         if (button) button.hidden = true;
+        if (panel) panel.hidden = true;
+
         window.testerGeneralColorEnabled = false;
         return;
     }
 
     window.testerGeneralColorEnabled = Boolean(enabled);
 
+    if (panel && !enabled) panel.hidden = true;
     if (button) button.hidden = !enabled;
 };
 
 window.manageTesterGeneralColor = function () {
     if (!window.isTesterModeAuthorized()) return;
 
-    const panel = document.getElementById("testerGeneralColorPanel");
     const toggle = document.getElementById("testerGeneralColorToggle");
+    const panel = document.getElementById("testerGeneralColorPanel");
 
-    if (!panel || !toggle || !toggle.checked) return;
+    if (!toggle || !toggle.checked || !panel) {
+        if (panel) panel.hidden = true;
+        return;
+    }
 
     panel.hidden = !panel.hidden;
 };
@@ -3594,14 +3737,16 @@ window.toggleTesterNavigation = function (enabled) {
 window.manageTesterNavigation = function () {
     if (!window.isTesterModeAuthorized()) return;
 
-    const panel = document.getElementById("testerNavigationPanel");
     const toggle = document.getElementById("testerNavigationToggle");
+    const panel = document.getElementById("testerNavigationPanel");
 
-    if (!panel || !toggle || !toggle.checked) return;
+    if (!toggle || !toggle.checked || !panel) {
+        if (panel) panel.hidden = true;
+        return;
+    }
 
     panel.hidden = !panel.hidden;
 };
-
 
 window.manageTesterSettings = function () {
     if (!window.isTesterModeAuthorized()) return;
@@ -3613,4 +3758,56 @@ window.manageTesterSettings = function () {
 
     mode.hidden = true;
     settings.hidden = false;
+};
+
+
+/* NAVEGACIÓN DEL MODO TESTER */
+
+window.renderTesterNavigation = function () {
+    const list = document.getElementById("testerNavigationList");
+    const toggle = document.getElementById("testerNavigationToggle");
+
+    if (!list) return;
+
+    list.replaceChildren();
+
+    if (
+        !window.isTesterModeAuthorized() ||
+        !toggle ||
+        !toggle.checked
+    ) {
+        return;
+    }
+
+    const sections = [
+        { id: "secret", label: "SECRETO 1" },
+        { id: "secret2", label: "SECRETO 2" },
+        { id: "secret3", label: "SECRETO 3" },
+        { id: "secret3Final", label: "SECCIÓN FINAL" },
+        { id: "secret57", label: "SECRETO 4" }
+    ];
+
+    const unlocked = sections.filter(section =>
+        window.testerUnlockedSections.has(section.id)
+    );
+
+    if (unlocked.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No hay secciones desbloqueadas.";
+        list.appendChild(message);
+        return;
+    }
+
+    unlocked.forEach(section => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = section.label;
+
+        button.addEventListener("click", function () {
+            window.openTesterSection(section.id);
+        });
+
+        list.appendChild(button);
+    });
 };
