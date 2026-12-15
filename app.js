@@ -3449,6 +3449,12 @@ window.toggleTesterSectionAccess = function (checkbox) {
     window.testerUnlockAllEnabled =
         window.testerUnlockedSections.size === 5;
 
+const mainToggle = document.getElementById("testerUnlockSectionsToggle");
+
+if (mainToggle) {
+    mainToggle.checked = window.testerUnlockAllEnabled;
+}
+
     if (typeof window.renderTesterNavigation === "function") {
         window.renderTesterNavigation();
     }
